@@ -1,7 +1,7 @@
 import { Kysely, sql } from 'kysely';
 
 /**
- * OPEN-4: Foxalora saves a copy of each sent message to the Sent folder, except on
+ * OPEN-4: Mintmail saves a copy of each sent message to the Sent folder, except on
  * servers that do it themselves (for example Gmail). The administrator marks those.
  */
 export async function up(db: Kysely<unknown>): Promise<void> {

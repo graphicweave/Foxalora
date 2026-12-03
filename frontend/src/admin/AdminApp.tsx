@@ -43,7 +43,7 @@ function Card({ subtitle, children }: { subtitle: string; children: React.ReactN
       <section className="setup-card admin-auth">
         <header className="setup-head">
           <Logo size={34} className="brand" />
-          <div><div className="setup-product">Foxalora Mail</div><div className="muted small">{subtitle}</div></div>
+          <div><div className="setup-product">Mintmail</div><div className="muted small">{subtitle}</div></div>
         </header>
         {children}
       </section>
@@ -198,7 +198,7 @@ function Console({ me, onSignedOut }: { me: AdminMe; onSignedOut: () => void }) 
   return (
     <div className="admin-page">
       <header className="admin-top">
-        <div className="admin-brand"><Logo size={28} className="brand" /><span>Foxalora administration</span></div>
+        <div className="admin-brand"><Logo size={28} className="brand" /><span>Mintmail administration</span></div>
         <nav className="admin-tabs" aria-label="Sections">
           {(['domains', 'servers', 'audit'] as Tab[]).map((t) => (
             <button key={t} type="button" aria-current={tab === t ? 'page' : undefined} onClick={() => setTab(t)}>
@@ -312,7 +312,7 @@ function Servers({ servers, reload }: { servers: AdminServer[]; reload: () => Pr
         <h1 id="servers-h">Mail servers</h1>
         <button type="button" className="primary" onClick={() => setEditing({ id: null, form: EMPTY_SERVER })}>Add mail server</button>
       </div>
-      <p className="muted">The IMAP and SMTP servers your customers' mailboxes are on. Foxalora connects to them; it does not store mail.</p>
+      <p className="muted">The IMAP and SMTP servers your customers' mailboxes are on. Mintmail connects to them; it does not store mail.</p>
       <div className="admin-cards">
         {servers.length === 0 && <p className="muted">No mail servers yet.</p>}
         {servers.map((s) => (

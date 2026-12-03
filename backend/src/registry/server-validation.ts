@@ -10,7 +10,7 @@ export interface ServerInput {
   smtpPort: number;
   smtpTls: TlsPolicy;
   allowPrivate: boolean;
-  /** The server stores sent mail itself (Gmail, Microsoft 365): Foxalora does not add a Sent copy. */
+  /** The server stores sent mail itself (Gmail, Microsoft 365): Mintmail does not add a Sent copy. */
   savesSent?: boolean;
 }
 

@@ -5,12 +5,12 @@ interface Step { target?: string; title: string; body: string }
 
 // Plain words, one idea per step. Targets are elements with a matching data-guide attribute.
 const STEPS: Step[] = [
-  { title: 'Welcome to Foxalora Mail', body: 'This short tour shows you around. It takes about a minute. You can skip it and open it again from Help.' },
+  { title: 'Welcome to Mintmail', body: 'This short tour shows you around. It takes about a minute. You can skip it and open it again from Help.' },
   { target: 'compose', title: 'Write an email', body: 'Press Compose to start a new message. If you close it before sending, it is kept safe in Drafts.' },
   { target: 'folders', title: 'Your folders', body: 'New mail arrives in Inbox. Sent, Drafts, Junk and Trash are below it. A number shows how many messages are unread.' },
   { target: 'search', title: 'Find a message', body: 'Type a name, an address or words from the subject, then press Enter.' },
   { target: 'toolbar', title: 'Reply, forward or delete', body: 'Open a message, then use these buttons. Point at any button, or move to it with the Tab key, to see what it does.' },
-  { target: 'contacts', title: 'People you write to', body: 'Keep your contacts here. When you type a name in the To box, Foxalora suggests the address for you.' },
+  { target: 'contacts', title: 'People you write to', body: 'Keep your contacts here. When you type a name in the To box, Mintmail suggests the address for you.' },
   { target: 'settings', title: 'Make it yours', body: 'Add your name and a signature, switch to dark mode, and more.' },
 ];
 
@@ -90,7 +90,7 @@ export default function Guide({ onDone }: { onDone: () => void }) {
           <span className="grow" />
           {i > 0 && <button type="button" className="ghost" onClick={() => setI(i - 1)}>{Icon.chevronLeft} Back</button>}
           <button type="button" className="primary" data-next onClick={() => (last ? onDone() : setI(i + 1))}>
-            {last ? 'Start using Foxalora' : i === 0 ? 'Show me around' : 'Next'}
+            {last ? 'Start using Mintmail' : i === 0 ? 'Show me around' : 'Next'}
           </button>
         </div>
       </div>

@@ -3,5 +3,5 @@
 services:
   web:
     volumes:
-      - ./testing/nginx/gate.conf:/etc/nginx/foxalora.d/gate.conf:ro
-      - ./testing/gate:/etc/nginx/foxalora-gate:ro # htpasswd (hashes only), managed by gate.sh
+      - ./testing/nginx/gate.conf:/etc/nginx/mintmail.d/gate.conf:ro
+      - ./testing/gate:/etc/nginx/mintmail-gate:ro # htpasswd (hashes only), managed by gate.sh

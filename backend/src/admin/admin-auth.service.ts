@@ -20,7 +20,7 @@ export class CodeRejected extends Error {}
 
 /**
  * Administrator sign-in (FOX-081) with required two-step verification (FOX-134).
- * The TOTP secret is stored envelope-encrypted with FOXALORA_MASTER_KEYS, bound to the admin row.
+ * The TOTP secret is stored envelope-encrypted with MINTMAIL_MASTER_KEYS, bound to the admin row.
  */
 @Injectable()
 export class AdminAuthService {
@@ -39,9 +39,9 @@ export class AdminAuthService {
   private masterRing(): Keyring {
     if (!this.ring) {
       try {
-        this.ring = Keyring.parse(process.env.FOXALORA_MASTER_KEYS, 'FOXALORA_MASTER_KEYS');
+        this.ring = Keyring.parse(process.env.MINTMAIL_MASTER_KEYS, 'MINTMAIL_MASTER_KEYS');
       } catch {
-        this.log.error('FOXALORA_MASTER_KEYS is not set: two-step verification cannot be used. Re-run deploy/install.sh.');
+        this.log.error('MINTMAIL_MASTER_KEYS is not set: two-step verification cannot be used. Re-run deploy/install.sh.');
         throw new ServiceUnavailableException('The admin console is not configured on this server.');
       }
     }

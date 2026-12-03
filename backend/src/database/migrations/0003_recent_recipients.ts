@@ -25,8 +25,8 @@ export async function up(db: Kysely<unknown>): Promise<void> {
   await sql`
     DO $$
     BEGIN
-      IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'foxalora_app') THEN
-        GRANT SELECT, INSERT, UPDATE, DELETE ON recent_recipients TO foxalora_app;
+      IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'mintmail_app') THEN
+        GRANT SELECT, INSERT, UPDATE, DELETE ON recent_recipients TO mintmail_app;
       END IF;
     END $$;
   `.execute(db);

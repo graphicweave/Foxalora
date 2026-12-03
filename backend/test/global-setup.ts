@@ -13,7 +13,7 @@ export default function setup() {
   const dir = mkdtempSync(join(tmpdir(), 'fx-tls-'));
   const ssl = (...args: string[]) => execFileSync('openssl', args, { cwd: dir, stdio: 'pipe' });
 
-  ssl('req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '2', '-subj', '/CN=Foxalora Test CA', '-keyout', 'ca-key.pem', '-out', 'ca.pem');
+  ssl('req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '2', '-subj', '/CN=Mintmail Test CA', '-keyout', 'ca-key.pem', '-out', 'ca.pem');
 
   // `openssl ca` (available in OpenSSL and LibreSSL) can set past validity dates.
   mkdirSync(join(dir, 'db'));
@@ -36,6 +36,6 @@ export default function setup() {
   ssl('req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '2', '-subj', '/CN=localhost', '-addext', 'subjectAltName=DNS:localhost', '-keyout', 'selfsigned-key.pem', '-out', 'selfsigned.pem');
 
   process.env.NODE_EXTRA_CA_CERTS = join(dir, 'ca.pem');
-  process.env.FOXALORA_TEST_CERTS_DIR = dir;
+  process.env.MINTMAIL_TEST_CERTS_DIR = dir;
   return () => rmSync(dir, { recursive: true, force: true });
 }

@@ -24,7 +24,7 @@ case "$cmd" in
   enable)
     [ -f ../.env ] || { echo "Run deploy/install.sh first." >&2; exit 1; }
     [ -s "$FILE" ] || setpass tester
-    grep -qx 'FOXALORA_GATE=1' ../.env || echo 'FOXALORA_GATE=1' >> ../.env
+    grep -qx 'MINTMAIL_GATE=1' ../.env || echo 'MINTMAIL_GATE=1' >> ../.env
     ../compose.sh up -d web >/dev/null
     echo "Password gate is on. Logins: $(cut -d: -f1 "$FILE" | paste -sd, -)"
     ;;

@@ -34,7 +34,7 @@ const tenantIndex = (tenantId: string) => `fx:t:${tenantId}:sessions`;
  */
 @Injectable()
 export class VaultService {
-  private readonly ring = Keyring.parse(process.env.FOXALORA_VAULT_KEYS ?? process.env.SESSION_KEY, 'FOXALORA_VAULT_KEYS');
+  private readonly ring = Keyring.parse(process.env.MINTMAIL_VAULT_KEYS ?? process.env.SESSION_KEY, 'MINTMAIL_VAULT_KEYS');
   readonly idleMs = Number(process.env.SESSION_IDLE_MINUTES ?? 30) * 60_000;
   readonly absoluteMs = Number(process.env.SESSION_MAX_HOURS ?? 12) * 3_600_000;
 

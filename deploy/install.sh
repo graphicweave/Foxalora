@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Foxalora Mail installer.
+# Mintmail installer.
 # Usage:
 #   ./deploy/install.sh webmail.yourdomain.com --letsencrypt you@yourdomain.com   # real certificate
 #   ./deploy/install.sh webmail.yourdomain.com --letsencrypt                      # same, no expiry emails
@@ -136,11 +136,17 @@ elif [ "$CERT_MODE" = letsencrypt ]; then
   docker run --rm -v "$PWD/letsencrypt:/etc/letsencrypt:ro" -v "$PWD/certs:/certs" --entrypoint sh certbot/certbot:v5.9.0 -c \
     "cp -L /etc/letsencrypt/live/$DOMAIN/fullchain.pem /certs/fullchain.pem && umask 077 && cp -L /etc/letsencrypt/live/$DOMAIN/privkey.pem /certs/privkey.pem"
   echo "Let's Encrypt certificate installed. It expires in 90 days: set up daily renewal as root:"
-  echo "  ( sudo crontab -l 2>/dev/null; echo \"17 3 * * * $PWD/renew-cert.sh >> /var/log/foxalora-cert.log 2>&1\" ) | sudo crontab -"
+  echo "  ( sudo crontab -l 2>/dev/null; echo \"17 3 * * * $PWD/renew-cert.sh >> /var/log/mintmail-cert.log 2>&1\" ) | sudo crontab -"
 else
   echo "No certificate in deploy/certs/ (fullchain.pem and privkey.pem)." >&2
   echo "Re-run with --letsencrypt [you@yourdomain.com], or --self-signed for a quick test." >&2
   exit 1
+fi
+
+# Installs from before the project was renamed from Foxalora (2026-12): move the database once.
+if docker volume inspect foxalora_pgdata >/dev/null 2>&1 && ! docker volume inspect mintmail_pgdata >/dev/null 2>&1; then
+  step "Moving the old Foxalora install to the Mintmail names"
+  ./migrate-from-foxalora.sh
 fi
 
 step "Build and start (the first build takes a few minutes)"
@@ -172,9 +178,11 @@ fi
 echo "$SETUP"
 
 MINUTES=$(( ($(date +%s) - START + 59) / 60 ))
+# Release packages carry a VERSION file; a git checkout names its commit.
+VERSION=$(cat ../VERSION 2>/dev/null || git -C .. describe --tags --always 2>/dev/null || echo unknown)
 cat <<EOF
 
-Foxalora is running at https://${DOMAIN}   (install took about ${MINUTES} min)
+Mintmail ${VERSION} is running at https://${DOMAIN}   (install took about ${MINUTES} min)
 ${RENDER_DOMAIN:+Email content is shown from https://${RENDER_DOMAIN} (its DNS record must point at this server too).}
 
 ${NEXT}

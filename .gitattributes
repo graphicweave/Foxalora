@@ -1,0 +1,5 @@
+# Left out of release packages (git archive): development-only material.
+/spikes export-ignore
+/dev export-ignore
+/.github export-ignore
+/CLAUDE.md export-ignore

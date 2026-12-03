@@ -1,0 +1,60 @@
+# Publishes a release when a version tag is pushed, for example:
+#   git tag -a v0.9.0 -m "Mintmail 0.9.0" && git push origin v0.9.0
+# The tag must point at a commit on dev that passed CI. The release gets the source package
+# mintmail-<version>.tar.gz, its SHA-256 checksum and notes generated from the merged pull requests.
+# Versions with a suffix (1.0.0-beta.1) are marked as pre-releases.
+name: Release
+
+on:
+  push:
+    tags: ['v[0-9]*.[0-9]*.[0-9]*']
+
+permissions: {}
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # create the release
+      actions: read   # check that CI passed on the tagged commit
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Check the tag
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="$GITHUB_REF_NAME"
+          [[ "$tag" =~ ^v([0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?)$ ]] || { echo "::error::Not a version tag: $tag"; exit 1; }
+          version="${BASH_REMATCH[1]}"
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/dev \
+            || { echo "::error::$tag does not point at a commit on dev"; exit 1; }
+          passed=$(gh run list --workflow ci.yml --commit "$GITHUB_SHA" --json conclusion \
+            --jq '[.[] | select(.conclusion == "success")] | length')
+          [ "${passed:-0}" -gt 0 ] || { echo "::error::CI has not passed on $GITHUB_SHA"; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Build the package
+        env:
+          VERSION: ${{ steps.check.outputs.version }}
+        run: |
+          name="mintmail-$VERSION"
+          git archive --format=tar.gz --prefix="$name/" --add-virtual-file="$name/VERSION:$VERSION" \
+            -o "$name.tar.gz" "$GITHUB_SHA"
+          sha256sum "$name.tar.gz" > "$name.tar.gz.sha256"
+          cat "$name.tar.gz.sha256"
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.check.outputs.version }}
+        run: |
+          name="mintmail-$VERSION"
+          pre=()
+          [[ "$VERSION" == *-* ]] && pre=(--prerelease)
+          gh release create "$GITHUB_REF_NAME" "$name.tar.gz" "$name.tar.gz.sha256" \
+            --verify-tag --title "Mintmail $VERSION" --generate-notes "${pre[@]}"

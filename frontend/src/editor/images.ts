@@ -19,7 +19,7 @@ export class ImageStore {
 
   add(blob: Blob, name = 'image'): InlineImage | null {
     if (!IMAGE_TYPES.includes(blob.type) || blob.size > MAX_INLINE_IMAGE_BYTES) return null;
-    const contentId = `${crypto.randomUUID()}@foxalora`;
+    const contentId = `${crypto.randomUUID()}@mintmail`;
     const img = { contentId, previewUrl: this.createUrl(blob), blob, name };
     this.images.set(contentId, img);
     return img;

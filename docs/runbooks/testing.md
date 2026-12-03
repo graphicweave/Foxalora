@@ -1,17 +1,17 @@
-# Testing Foxalora Mail: guide for testers
+# Testing Mintmail: guide for testers
 
-Thank you for testing. Foxalora is a webmail app that hosting companies will give their customers. This is an **early test version** on a private test server.
+Thank you for testing. Mintmail is a webmail app that hosting companies will give their customers. This is an **early test version** on a private test server.
 
 ## What you get
 
 From the person running the test you receive:
-- **Site address**, e.g. `https://foxalora-test.duckdns.org`
+- **Site address**, e.g. `https://mintmail-test.duckdns.org`
 - **Gate login**: a shared user name and password. Your browser asks for it before the site opens.
-- **Your mailbox**: e.g. `tester2@foxalora.test` and its password. You sign in to Foxalora with this.
+- **Your mailbox**: e.g. `tester2@mintmail.test` and its password. You sign in to Mintmail with this.
 
 ## Rules of the test
 
-- The mailboxes are **test mailboxes on a test server**. Mail between `@foxalora.test` addresses is delivered normally.
+- The mailboxes are **test mailboxes on a test server**. Mail between `@mintmail.test` addresses is delivered normally.
 - Mail to **any other address** (Gmail, your work email) is **not delivered**. It is caught in a shared test inbox at `https://<site>/mailpit/`, where everyone with the gate login can read it. Do not send anything private.
 - Do not use your real email passwords anywhere in this test.
 
