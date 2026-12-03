@@ -1,9 +1,9 @@
-/* Foxalora Mail. Plain CSS with design tokens (docs/DECISIONS.md D-005). */
+/* Mintmail. Plain CSS with design tokens (docs/DECISIONS.md D-005). */
 :root {
   color-scheme: light;
   --bg: #f3f4f6; --surface: #ffffff; --hover: #f0f2f5; --line: #e3e6ea;
   --text: #1d2025; --muted: #626a75;
-  --accent: #c2410c; --accent-hover: #9a3412; --accent-text: #b13a0a; --accent-soft: #fdece3;
+  --accent: #0e7c66; --accent-hover: #0a6453; --accent-text: #0b6e5b; --accent-soft: #e1f5ef;
   --danger: #c62828; --star: #d99a00;
   --shadow: 0 10px 30px rgb(15 20 30 / .16), 0 2px 6px rgb(15 20 30 / .08);
   --logo-cut: #ffffff;
@@ -13,7 +13,7 @@
     color-scheme: dark;
     --bg: #101215; --surface: #181b1f; --hover: #23272d; --line: #2b3037;
     --text: #e7e9ec; --muted: #9ca3ad;
-    --accent: #c2410c; --accent-hover: #d9480f; --accent-text: #ff9d63; --accent-soft: rgb(232 89 12 / .17);
+    --accent: #0e7c66; --accent-hover: #0b735f; --accent-text: #5fd9bd; --accent-soft: rgb(16 185 129 / .16);
     --danger: #ff7b72; --star: #f5c542;
     --shadow: 0 10px 30px rgb(0 0 0 / .55);
     --logo-cut: #181b1f;
@@ -23,7 +23,7 @@
   color-scheme: dark;
   --bg: #101215; --surface: #181b1f; --hover: #23272d; --line: #2b3037;
   --text: #e7e9ec; --muted: #9ca3ad;
-  --accent: #c2410c; --accent-hover: #d9480f; --accent-text: #ff9d63; --accent-soft: rgb(232 89 12 / .17);
+  --accent: #0e7c66; --accent-hover: #0b735f; --accent-text: #5fd9bd; --accent-soft: rgb(16 185 129 / .16);
   --danger: #ff7b72; --star: #f5c542;
   --shadow: 0 10px 30px rgb(0 0 0 / .55);
   --logo-cut: #181b1f;
@@ -459,3 +459,6 @@ button.primary.danger:hover:not(:disabled) { background: #8f1d14; }
 }
 @media (prefers-reduced-motion: reduce) { .folders { transition: none; } }
 
+
+/* The composer takes the brand colour (its tokens are meant for the host app to set). */
+:root .fx-composer { --fx-primary: var(--accent); --fx-active: var(--accent-soft); --fx-active-text: var(--accent-text); }

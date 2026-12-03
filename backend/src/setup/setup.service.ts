@@ -25,7 +25,7 @@ const digest = (s: string) => createHash('sha256').update(s).digest();
 /**
  * First-run setup wizard (FOX-099) and its lock (FOX-100).
  *
- * Open only while (1) the operator started the API with FOXALORA_SETUP_TOKEN (written by
+ * Open only while (1) the operator started the API with MINTMAIL_SETUP_TOKEN (written by
  * deploy/install.sh, so only someone with file-system access has it) and (2) no
  * administrator exists. Every endpoint answers 404 otherwise, including for a wrong token.
  */
@@ -41,7 +41,7 @@ export class SetupService {
   ) {}
 
   private configuredToken(): string | null {
-    const t = process.env.FOXALORA_SETUP_TOKEN ?? '';
+    const t = process.env.MINTMAIL_SETUP_TOKEN ?? '';
     return t.length >= 32 ? t : null; // a short or missing token keeps setup closed
   }
 

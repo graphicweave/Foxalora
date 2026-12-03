@@ -6,7 +6,7 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
 const JPEG = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(20)]);
 const GIF = Buffer.from('GIF89a\x01\x00\x01\x00\x00\x00\x00;', 'latin1');
 const WEBP = Buffer.concat([Buffer.from('RIFF'), Buffer.alloc(4), Buffer.from('WEBPVP8 '), Buffer.alloc(8)]);
-const cid = (n: number) => `0b1a2c3d-4e5f-4a6b-8c7d-${String(n).padStart(12, '0')}@foxalora`;
+const cid = (n: number) => `0b1a2c3d-4e5f-4a6b-8c7d-${String(n).padStart(12, '0')}@mintmail`;
 const img = (n: number, data: Buffer, contentType = 'image/png', filename = 'a.png') => ({ contentId: cid(n), filename, contentType, data: data.toString('base64') });
 const html = (...ns: number[]) => ns.map((n) => `<img src="cid:${cid(n)}">`).join('');
 

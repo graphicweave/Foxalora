@@ -7,7 +7,7 @@ mkdir -p certs
 cd certs
 [ -f ca.pem ] && { echo "certs/ already exists; delete it to regenerate."; exit 0; }
 
-openssl req -x509 -newkey rsa:2048 -nodes -days 365 -subj "/CN=Foxalora Dev Test CA" \
+openssl req -x509 -newkey rsa:2048 -nodes -days 365 -subj "/CN=Mintmail Dev Test CA" \
   -keyout ca-key.pem -out ca.pem 2>/dev/null
 openssl req -newkey rsa:2048 -nodes -subj "/CN=localhost" -keyout server-key.pem -out server.csr 2>/dev/null
 printf 'subjectAltName=DNS:localhost\nextendedKeyUsage=serverAuth\nkeyUsage=digitalSignature,keyEncipherment\n' > ext.cnf

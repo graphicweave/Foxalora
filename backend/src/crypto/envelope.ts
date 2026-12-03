@@ -4,7 +4,7 @@ import { Keyring, open, seal } from './keyring';
 /**
  * Envelope encryption for sensitive configuration (FOX-012).
  * Each value gets its own random data key (DEK); the DEK is wrapped by a master key
- * from FOXALORA_MASTER_KEYS, which lives outside the repository, image and database.
+ * from MINTMAIL_MASTER_KEYS, which lives outside the repository, image and database.
  * `context` (for example "panel_credentials.api_token:<row id>") is authenticated, so
  * a ciphertext copied to another row or column does not decrypt.
  *

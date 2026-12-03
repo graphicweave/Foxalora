@@ -163,7 +163,7 @@ export default function SetupWizard() {
       <div className="setup-card">
         <header className="setup-head">
           <Logo size={34} className="brand" />
-          <div><div className="setup-product">Foxalora Mail</div><div className="muted small">Setup</div></div>
+          <div><div className="setup-product">Mintmail</div><div className="muted small">Setup</div></div>
         </header>
         {showSteps && (
           <ol className="setup-steps" aria-label="Setup steps">
@@ -203,7 +203,7 @@ export default function SetupWizard() {
 
   if (done) {
     const url = `${window.location.origin}/`;
-    return shell('Foxalora is ready', (
+    return shell('Mintmail is ready', (
       <>
         <div className="setup-success">{Icon.check}<span>Setup is complete and this setup page is now locked.</span></div>
         <p>Your customers can sign in with their normal email address and password at:</p>
@@ -223,7 +223,7 @@ export default function SetupWizard() {
     const failed = checks?.some((c) => c.status === 'fail');
     return shell('Check the installation', (
       <>
-        <p className="muted">Foxalora checks that everything the installer started is working.</p>
+        <p className="muted">Mintmail checks that everything the installer started is working.</p>
         {checks === null ? <p className="muted">Checking…</p> : (
           <ul className="setup-checks" aria-live="polite">
             {checks.map((c) => (
@@ -259,7 +259,7 @@ export default function SetupWizard() {
   if (step === 2) {
     return shell('Your mail server', (
       <form className="setup-form" onSubmit={submitServer}>
-        <p className="muted">The IMAP and SMTP server your customers' mailboxes are on. Foxalora connects to it; it does not store mail.</p>
+        <p className="muted">The IMAP and SMTP server your customers' mailboxes are on. Mintmail connects to it; it does not store mail.</p>
         <div className="setup-row">
           <label>IMAP server (incoming)<input value={imapHost} onChange={(e) => setImapHost(e.target.value)} required autoFocus placeholder="mail.hostco.com" spellCheck={false} autoCapitalize="off" /></label>
           <label>Security<select value={imapMode} onChange={(e) => setImapMode(e.target.value as ImapMode)}>{Object.entries(IMAP_MODES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
@@ -345,7 +345,7 @@ export default function SetupWizard() {
         <dt>IMAP</dt><dd>{server.imapHost}:{server.imapPort} ({server.imapTls === 'tls' ? 'SSL/TLS' : 'STARTTLS'})</dd>
         <dt>SMTP</dt><dd>{server.smtpHost}:{server.smtpPort} ({server.smtpTls === 'tls' ? 'SSL/TLS' : 'STARTTLS'})</dd>
         <dt>Connection test</dt><dd className={testPassed ? '' : 'setup-failed'}>{testPassed ? 'Passed' : `Failed: ${failedParts.map((k) => k.toUpperCase()).join(' and ')}${failedParts.includes('smtp') ? ' (sending will not work)' : ''}`}</dd>
-        <dt>Sent mail</dt><dd>{savesSent ? 'Saved by the mail server' : 'Saved by Foxalora'}</dd>
+        <dt>Sent mail</dt><dd>{savesSent ? 'Saved by the mail server' : 'Saved by Mintmail'}</dd>
         <dt>Domains</dt><dd>{domains.join(', ')}</dd>
       </dl>
       <p className="muted small">Finishing saves these settings and locks this setup page for good.</p>

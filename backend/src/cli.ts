@@ -46,7 +46,7 @@ function sampleMessages(): Array<{ from: string; to: string; subject: string; te
   const carol = 'carol@dovecot.test', dave = 'dave@dovecot.test';
   return [
     {
-      from: dave, to: carol, subject: 'Welcome to the Foxalora dev mailbox',
+      from: dave, to: carol, subject: 'Welcome to the Mintmail dev mailbox',
       text: 'Hi Carol,\n\nThis mailbox is seeded for development.\n\n- Formatting\n- Tables\n- Attachments\n\nDave',
       html: '<p>Hi Carol,</p><p>This mailbox is seeded for <b>development</b>. It shows:</p><ul><li><i>Formatting</i></li><li>Tables</li><li>Attachments</li></ul>' +
         '<table border="1" cellpadding="6" style="border-collapse:collapse"><tr><th>Month</th><th>Visits</th></tr><tr><td>Oct</td><td>1200</td></tr><tr><td>Nov</td><td>1350</td></tr></table><p>Dave</p>',
@@ -54,10 +54,10 @@ function sampleMessages(): Array<{ from: string; to: string; subject: string; te
     {
       from: dave, to: carol, subject: 'Quarterly report (attachments and an inline image)',
       text: 'Report attached. The logo is an inline image.',
-      html: '<p><img src="cid:logo@seed.foxalora" alt="Logo" width="16" height="16"> Report attached.</p>',
+      html: '<p><img src="cid:logo@seed.mintmail" alt="Logo" width="16" height="16"> Report attached.</p>',
       attachments: [
-        { filename: 'logo.png', content: PNG, contentType: 'image/png', cid: 'logo@seed.foxalora' },
-        { filename: 'q3-report.pdf', content: Buffer.from('%PDF-1.4\n% Foxalora sample\n'), contentType: 'application/pdf' },
+        { filename: 'logo.png', content: PNG, contentType: 'image/png', cid: 'logo@seed.mintmail' },
+        { filename: 'q3-report.pdf', content: Buffer.from('%PDF-1.4\n% Mintmail sample\n'), contentType: 'application/pdf' },
         { filename: 'chart.png', content: PNG, contentType: 'image/png' },
       ],
     },
@@ -140,7 +140,7 @@ async function main(argv: string[]) {
       const { db, reg } = registry();
       await reg.setSavesSent(tenantId, name, value === 'on', ACTOR);
       await db.destroy();
-      out(`${name}: ${value === 'on' ? 'the server keeps sent mail itself; Foxalora adds no copy' : 'Foxalora saves a copy of sent mail to Sent'}`);
+      out(`${name}: ${value === 'on' ? 'the server keeps sent mail itself; Mintmail adds no copy' : 'Mintmail saves a copy of sent mail to Sent'}`);
       return;
     }
     case 'domain:map': {

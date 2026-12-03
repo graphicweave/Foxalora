@@ -45,7 +45,7 @@ export default function Settings({ email, signatures, onSignaturesChanged, onAbo
             </li>
           ))}
         </ul>
-        <button type="button" className="link about-link" onClick={onAbout}>{Icon.info} About Foxalora Mail</button>
+        <button type="button" className="link about-link" onClick={onAbout}>{Icon.info} About Mintmail</button>
       </nav>
       <section className="reader settings-body" aria-labelledby="settings-title">
         <div className="pane-head toolbar">
@@ -130,7 +130,7 @@ function General({ email, onGuide }: { email: string; onGuide: () => void }) {
 
       <div className="setting-card">
         <h3>Address suggestions</h3>
-        <p className="muted small">While you type a recipient, Foxalora suggests your contacts and the addresses you have written to before. Only the address is kept, never the message.</p>
+        <p className="muted small">While you type a recipient, Mintmail suggests your contacts and the addresses you have written to before. Only the address is kept, never the message.</p>
         <label className="checkbox">
           <input type="checkbox" checked={prefs.rememberRecipients} onChange={(e) => save({ rememberRecipients: e.target.checked }, e.target.checked ? 'Addresses you write to will be suggested.' : 'New addresses will not be remembered.')} />
           Remember the addresses I write to
@@ -154,7 +154,7 @@ function General({ email, onGuide }: { email: string; onGuide: () => void }) {
 
       <div className="setting-card">
         <h3>Getting started</h3>
-        <p className="muted small">A short tour of the main parts of Foxalora Mail.</p>
+        <p className="muted small">A short tour of the main parts of Mintmail.</p>
         <button type="button" className="ghost" onClick={onGuide}>Show the welcome guide again</button>
       </div>
 

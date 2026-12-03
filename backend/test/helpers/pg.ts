@@ -4,23 +4,23 @@ import { createDb, migrateToLatest } from '../../src/database/database';
 import type { Database } from '../../src/database/schema';
 
 /**
- * Integration tests need PostgreSQL. Set FOXALORA_TEST_PG_OWNER_URL to a superuser /
- * owner connection, e.g. postgres://foxalora:foxalora-dev-owner@127.0.0.1:5432/foxalora
+ * Integration tests need PostgreSQL. Set MINTMAIL_TEST_PG_OWNER_URL to a superuser /
+ * owner connection, e.g. postgres://mintmail:mintmail-dev-owner@127.0.0.1:5432/mintmail
  * (CI sets it). Each run gets its own throwaway database.
  */
-export const PG_OWNER_URL = process.env.FOXALORA_TEST_PG_OWNER_URL ?? '';
+export const PG_OWNER_URL = process.env.MINTMAIL_TEST_PG_OWNER_URL ?? '';
 export const hasPg = PG_OWNER_URL !== '';
 if (!hasPg) {
   // CI must never silently skip the isolation suite.
-  if (process.env.FOXALORA_REQUIRE_INTEGRATION_TESTS) throw new Error('FOXALORA_TEST_PG_OWNER_URL is required in CI');
-  console.warn('FOXALORA_TEST_PG_OWNER_URL not set: database integration tests are SKIPPED');
+  if (process.env.MINTMAIL_REQUIRE_INTEGRATION_TESTS) throw new Error('MINTMAIL_TEST_PG_OWNER_URL is required in CI');
+  console.warn('MINTMAIL_TEST_PG_OWNER_URL not set: database integration tests are SKIPPED');
 }
 
-const APP_PASSWORD = process.env.FOXALORA_TEST_PG_APP_PASSWORD ?? 'foxalora-dev-app';
+const APP_PASSWORD = process.env.MINTMAIL_TEST_PG_APP_PASSWORD ?? 'mintmail-dev-app';
 
 export interface TestDatabase {
   owner: Kysely<Database>;
-  /** Connected as foxalora_app: the runtime role, always subject to RLS. */
+  /** Connected as mintmail_app: the runtime role, always subject to RLS. */
   app: Kysely<Database>;
   name: string;
   appUrl: string;
@@ -41,19 +41,19 @@ export async function createTestDatabase(): Promise<TestDatabase> {
   // Test files run in parallel; role changes touch one shared catalog row, so take turns.
   await sql`SELECT pg_advisory_lock(727001)`.execute(admin);
   await sql`DO $$ BEGIN
-    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'foxalora_app') THEN
-      CREATE ROLE foxalora_app LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'mintmail_app') THEN
+      CREATE ROLE mintmail_app LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;
     END IF; END $$`.execute(admin);
-  await sql`ALTER ROLE foxalora_app PASSWORD ${sql.lit(APP_PASSWORD)}`.execute(admin);
+  await sql`ALTER ROLE mintmail_app PASSWORD ${sql.lit(APP_PASSWORD)}`.execute(admin);
   await sql`SELECT pg_advisory_unlock(727001)`.execute(admin);
   await sql`CREATE DATABASE ${sql.id(name)}`.execute(admin);
-  await sql`GRANT CONNECT ON DATABASE ${sql.id(name)} TO foxalora_app`.execute(admin);
+  await sql`GRANT CONNECT ON DATABASE ${sql.id(name)} TO mintmail_app`.execute(admin);
   await admin.destroy();
 
   const owner = createDb(withDatabase(PG_OWNER_URL, name), 2);
   const result = await migrateToLatest(owner);
   if (result.error) throw result.error;
-  const appUrl = withDatabase(PG_OWNER_URL, name, 'foxalora_app', APP_PASSWORD);
+  const appUrl = withDatabase(PG_OWNER_URL, name, 'mintmail_app', APP_PASSWORD);
   const app = createDb(appUrl, 4);
 
   return {

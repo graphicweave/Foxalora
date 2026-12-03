@@ -5,7 +5,7 @@ import { Test } from '@nestjs/testing';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createTestDatabase, hasPg, type TestDatabase } from './helpers/pg';
 
-const VALKEY = process.env.FOXALORA_TEST_VALKEY_URL ?? '';
+const VALKEY = process.env.MINTMAIL_TEST_VALKEY_URL ?? '';
 const TOKEN = randomBytes(32).toString('base64url');
 const ADMIN_PASSWORD = `Admin-${randomBytes(8).toString('hex')}`;
 
@@ -23,8 +23,8 @@ async function startApp(t: TestDatabase, logs: string[]) {
   Object.assign(process.env, {
     DATABASE_URL: t.appUrl,
     VALKEY_URL: valkeyUrl.toString(),
-    FOXALORA_VAULT_KEYS: `setup:${randomBytes(32).toString('base64')}`,
-    FOXALORA_SETUP_TOKEN: TOKEN,
+    MINTMAIL_VAULT_KEYS: `setup:${randomBytes(32).toString('base64')}`,
+    MINTMAIL_SETUP_TOKEN: TOKEN,
   });
   const logger: LoggerService = {
     log: (m) => logs.push(String(m)), error: (m, ...r) => logs.push([m, ...r].map(String).join(' ')),
@@ -46,7 +46,7 @@ function client(base: string, captured: string[]) {
     const res = await fetch(base + path, {
       method,
       headers: {
-        ...(opts.csrf === false ? {} : { 'X-Requested-With': 'foxalora' }),
+        ...(opts.csrf === false ? {} : { 'X-Requested-With': 'mintmail' }),
         ...(token ? { 'X-Setup-Token': token } : {}),
         ...(opts.body ? { 'Content-Type': 'application/json' } : {}),
       },
@@ -74,7 +74,7 @@ describe.skipIf(!hasPg || !VALKEY)('setup wizard (FOX-099, FOX-100)', () => {
 
   afterAll(async () => {
     await app?.close();
-    delete process.env.FOXALORA_SETUP_TOKEN;
+    delete process.env.MINTMAIL_SETUP_TOKEN;
     await t?.drop();
   });
 
@@ -163,7 +163,7 @@ describe.skipIf(!hasPg || !VALKEY)('setup wizard: all or nothing', () => {
 
   afterAll(async () => {
     await app?.close();
-    delete process.env.FOXALORA_SETUP_TOKEN;
+    delete process.env.MINTMAIL_SETUP_TOKEN;
     await t?.drop();
   });
 

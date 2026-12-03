@@ -101,7 +101,7 @@ export default function Shell({ email, onLogout }: { email: string; onLogout: ()
           {nav('contacts', 'Contacts', Icon.contacts, 'People you write to')}
           {nav('settings', 'Settings', Icon.settings, 'Your name, signature, theme and more')}
           <span className="grow" />
-          <button type="button" className="rail-btn secondary" data-tip="Show a short tour of Foxalora Mail" onClick={startGuide}>
+          <button type="button" className="rail-btn secondary" data-tip="Show a short tour of Mintmail" onClick={startGuide}>
             <span className="rail-icon">{Icon.help}</span>Help
           </button>
           <button type="button" className="rail-btn secondary" data-tip={dark ? 'Switch to a light background' : 'Switch to a dark background, easier on the eyes at night'} onClick={toggleTheme}>

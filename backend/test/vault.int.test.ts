@@ -4,8 +4,8 @@ import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { ipKey, LoginThrottleService } from '../src/auth/login-throttle.service';
 import { VaultService, type SessionData } from '../src/auth/vault.service';
 
-const URL_ = process.env.FOXALORA_TEST_VALKEY_URL ?? '';
-if (!URL_ && process.env.FOXALORA_REQUIRE_INTEGRATION_TESTS) throw new Error('FOXALORA_TEST_VALKEY_URL is required in CI');
+const URL_ = process.env.MINTMAIL_TEST_VALKEY_URL ?? '';
+if (!URL_ && process.env.MINTMAIL_REQUIRE_INTEGRATION_TESTS) throw new Error('MINTMAIL_TEST_VALKEY_URL is required in CI');
 
 const k = () => randomBytes(32).toString('base64');
 const TENANT = '11111111-2222-4333-8444-555555555555';
@@ -28,7 +28,7 @@ describe.skipIf(!URL_)('session vault in Valkey', () => {
   });
 
   const vault = (keys: string, extra: Record<string, string> = {}) => {
-    Object.assign(process.env, { FOXALORA_VAULT_KEYS: keys, ...extra });
+    Object.assign(process.env, { MINTMAIL_VAULT_KEYS: keys, ...extra });
     return new VaultService(redis);
   };
 
@@ -58,7 +58,7 @@ describe.skipIf(!URL_)('session vault in Valkey', () => {
     const rec = JSON.parse((await redis.get((await redis.keys('fx:s:*'))[0]))!);
     expect(rec.kid).toBe('new');
     // After the old key is removed, the re-sealed session still works.
-    expect(await vault(process.env.FOXALORA_VAULT_KEYS!.split(',')[0]).get(sid)).toEqual(DATA);
+    expect(await vault(process.env.MINTMAIL_VAULT_KEYS!.split(',')[0]).get(sid)).toEqual(DATA);
   });
 
   it('drops sessions whose key is no longer configured, or that were tampered with', async () => {

@@ -2,9 +2,9 @@
 # together with the password gate (docker-compose.gate.yml). Turned on by deploy/testing/enable.sh; used through
 # deploy/compose.sh. NOT for customer installs.
 #
-# testmail  Postfix + Dovecot for @foxalora.test accounts (deploy/testing/tester.sh). No host ports:
-#           only the Foxalora API can reach it, over TLS with a certificate from a private CA that is
-#           name-constrained to foxalora.test.
+# testmail  Postfix + Dovecot for @mintmail.test accounts (deploy/testing/tester.sh). No host ports:
+#           only the Mintmail API can reach it, over TLS with a certificate from a private CA that is
+#           name-constrained to mintmail.test.
 # mailpit   Catches mail sent to any outside address; web inbox at https://<domain>/mailpit/ behind
 #           the gate. Nothing reaches the internet.
 services:
@@ -16,17 +16,17 @@ services:
 
   web:
     volumes:
-      - ./testing/nginx/mailpit.conf:/etc/nginx/foxalora.d/mailpit.conf:ro
+      - ./testing/nginx/mailpit.conf:/etc/nginx/mintmail.d/mailpit.conf:ro
     depends_on:
       mailpit:
         condition: service_started
 
   testmail:
     image: mailserver/docker-mailserver:16.0.1
-    hostname: mail.foxalora.test
+    hostname: mail.mintmail.test
     networks:
       default:
-        aliases: [mail.foxalora.test]
+        aliases: [mail.mintmail.test]
     environment:
       SSL_TYPE: manual
       SSL_CERT_PATH: /tmp/certs/testmail-fullchain.pem

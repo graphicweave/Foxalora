@@ -1,6 +1,6 @@
-# Foxalora Mail: Claude Code handoff
+# Mintmail: Claude Code handoff
 
-You are building **Foxalora Mail**, a free and open-source webmail client for hosting companies. It is a secure email access platform, not just a webmail UI. Read this whole file before writing code, then follow the build plan in section 7.
+You are building **Mintmail**, a free and open-source webmail client for hosting companies. It is a secure email access platform, not just a webmail UI. Read this whole file before writing code, then follow the build plan in section 7.
 
 Dates in this file are from 2026-11-11. Nothing described as "drafted" below has been run yet.
 
@@ -25,8 +25,8 @@ A hosting company adopts this only if three things hold, so treat them as produc
 | --- | --- |
 | `docs/PRD-v1.0.pdf` | What the product must do. Requirement IDs (AUTH-001, MAIL-012, COMP-005 ...) are the source of truth for scope. |
 | `docs/SAD.md` | How it is built (architecture, data, API, security, deployment, ADRs). If missing, export the SAD from the Docs artifact as Markdown into this path. |
-| `docs/Foxalora-Development-Backlog.xlsx` | 147 stories in 23 epics (FOX-134 to FOX-147 added 2026-11-12, see `docs/DECISIONS.md` D-002) with acceptance criteria, PRD refs, priority, release, first-estimate points. |
-| `docs/Foxalora-Jira-Import.csv` | Same backlog for Jira import. |
+| `docs/Mintmail-Development-Backlog.xlsx` | 147 stories in 23 epics (FOX-134 to FOX-147 added 2026-11-12, see `docs/DECISIONS.md` D-002) with acceptance criteria, PRD refs, priority, release, first-estimate points. |
+| `docs/Mintmail-Jira-Import.csv` | Same backlog for Jira import. |
 | `README.md` | How to run the prototype. |
 | `docs/DEVELOPER_HANDOFF.md` | Onboarding for team developers: setup, test accounts, security and UX rules, decisions, how to contribute. Keep it current. |
 | `deploy/`, `backend/Dockerfile`, `frontend/Dockerfile` | Production install for test and pilot servers (`deploy/install.sh`, `deploy/cli.sh`, Compose with Nginx, API, PostgreSQL, Valkey; guide in `docs/runbooks/install.md`). Images built and the stack tested in production mode with plain docker on 2026-11-16; `install.sh` with Compose and the setup wizard run on a fresh Ubuntu 24.04 machine on 2026-11-17 (bare machine to setup link in 178 s, self-signed); real public server on 2026-11-18 (AceCloud, Let's Encrypt, Zoho Mail, about 6.5 min to the setup link, send and receive worked); every green push to `dev` deploys to that test server (`docs/runbooks/auto-deploy.md`). |
@@ -159,7 +159,7 @@ Roadmap epics E19 to E23 (rules, scheduling, multi-account, OpenPGP, AI) are out
 | OPEN-1 | How SSO obtains mailbox access (OAuth2, master auth, panel credential) | Run the spike on a real cPanel and Dovecot setup, then ask for approval |
 | OPEN-2 | Shared hosting without Docker | Assume Docker-only for v1.0 unless told otherwise |
 | OPEN-3 | Rich-text editor | **Decided 2026-11-12: Tiptap**, made email-specific; Squire is the fallback (`docs/DECISIONS.md` D-003). Spike FOX-051 proves the risky parts |
-| OPEN-4 | Append to Sent through IMAP or rely on the server | **Decided 2026-11-13: Foxalora appends the sent message to Sent through IMAP**, except on servers marked "saves sent mail itself" (Gmail) (`docs/DECISIONS.md` D-011) |
+| OPEN-4 | Append to Sent through IMAP or rely on the server | **Decided 2026-11-13: Mintmail appends the sent message to Sent through IMAP**, except on servers marked "saves sent mail itself" (Gmail) (`docs/DECISIONS.md` D-011) |
 
 Any deviation from the PRD or SAD needs a short written note: justification, security impact, operational impact.
 

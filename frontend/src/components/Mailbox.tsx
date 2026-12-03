@@ -16,7 +16,7 @@ type Dialog = { mode: 'create'; parent?: Folder } | { mode: 'rename'; folder: Fo
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // m.html was sanitized by the server; plain-text messages are escaped here.
 const quotedHtml = (m: MessageFull) => m.html ?? esc(m.text).replace(/\n/g, '<br>');
-const DRAG_TYPE = 'application/x-foxalora-messages';
+const DRAG_TYPE = 'application/x-mintmail-messages';
 const count = (n: number, one: string) => (n === 1 ? one : `${n} messages`);
 
 export default function Mailbox({ email, onCompose, version }: { email: string; onCompose: (init: ComposeInit) => void; version: number }) {

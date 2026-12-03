@@ -29,7 +29,7 @@ export default function Login({ onLogin }: { onLogin: (email: string) => void })
       <form className="login" onSubmit={submit}>
         <div className="login-brand">
           <Logo size={44} className="brand" />
-          <h1>Foxalora Mail</h1>
+          <h1>Mintmail</h1>
           <p className="muted">Sign in with your email address and password.</p>
         </div>
         <label>

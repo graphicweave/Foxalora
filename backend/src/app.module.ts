@@ -56,7 +56,7 @@ class Shutdown implements OnApplicationShutdown {
 @Module({
   controllers: [AuthController, MailController, ContactsController, PreferencesController, SetupController, RenderController, AdminAuthController, AdminController],
   providers: [
-    // Runtime role (foxalora_app): always subject to row-level security.
+    // Runtime role (mintmail_app): always subject to row-level security.
     { provide: DB, useFactory: () => createDb(requireEnv('DATABASE_URL')) },
     { provide: VALKEY, useFactory: createValkey },
     { provide: TenantDb, useFactory: (db: Kysely<Database>) => new TenantDb(db), inject: [DB] },

@@ -68,9 +68,9 @@ export async function up(db: Kysely<unknown>): Promise<void> {
   await sql`
     DO $$
     BEGIN
-      IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'foxalora_app') THEN
-        GRANT SELECT, INSERT, UPDATE, DELETE ON admin_users TO foxalora_app;
-        GRANT EXECUTE ON FUNCTION setup_is_open(), setup_bootstrap(text, text, text) TO foxalora_app;
+      IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'mintmail_app') THEN
+        GRANT SELECT, INSERT, UPDATE, DELETE ON admin_users TO mintmail_app;
+        GRANT EXECUTE ON FUNCTION setup_is_open(), setup_bootstrap(text, text, text) TO mintmail_app;
       END IF;
     END $$;
   `.execute(db);

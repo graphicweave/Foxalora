@@ -1,17 +1,17 @@
-# Foxalora production stack: Nginx (TLS) -> API -> PostgreSQL + Valkey.
+# Mintmail production stack: Nginx (TLS) -> API -> PostgreSQL + Valkey.
 # Install with:  ./deploy/install.sh webmail.yourdomain.com
 # Secrets come from deploy/.env, which install.sh generates (never commit it).
-name: foxalora
+name: mintmail
 
 x-api-image: &api-image
-  image: foxalora-api:local
+  image: mintmail-api:local
   build:
     context: ..
     dockerfile: backend/Dockerfile
 
 services:
   web:
-    image: foxalora-web:local
+    image: mintmail-web:local
     build:
       context: ..
       dockerfile: frontend/Dockerfile
@@ -35,17 +35,17 @@ services:
     environment:
       NODE_ENV: production
       PORT: "3000"
-      DATABASE_URL: postgres://foxalora_app:${APP_DB_PASSWORD:?}@postgres:5432/foxalora
+      DATABASE_URL: postgres://mintmail_app:${APP_DB_PASSWORD:?}@postgres:5432/mintmail
       VALKEY_URL: redis://:${VALKEY_PASSWORD:?}@valkey:6379
-      FOXALORA_VAULT_KEYS: ${VAULT_KEYS:?}
+      MINTMAIL_VAULT_KEYS: ${VAULT_KEYS:?}
       # Envelope key for stored secrets (admin two-step keys). Losing it means re-enrolling two-step.
-      FOXALORA_MASTER_KEYS: ${MASTER_KEYS:-}
+      MINTMAIL_MASTER_KEYS: ${MASTER_KEYS:-}
       ALLOWED_HOSTS: ${DOMAIN}
       # FOX-045: email bodies are served from this second host name (empty: sandboxed frame on the app origin).
-      FOXALORA_RENDER_DOMAIN: ${RENDER_DOMAIN:-}
-      FOXALORA_APP_ORIGIN: https://${DOMAIN}
+      MINTMAIL_RENDER_DOMAIN: ${RENDER_DOMAIN:-}
+      MINTMAIL_APP_ORIGIN: https://${DOMAIN}
       # Opens the browser setup wizard until the first administrator exists (FOX-099/100).
-      FOXALORA_SETUP_TOKEN: ${SETUP_TOKEN:-}
+      MINTMAIL_SETUP_TOKEN: ${SETUP_TOKEN:-}
       SESSION_IDLE_MINUTES: ${SESSION_IDLE_MINUTES:-30}
       SESSION_MAX_HOURS: ${SESSION_MAX_HOURS:-12}
     expose:
@@ -68,7 +68,7 @@ services:
     command: ["node", "dist/cli.js", "migrate"]
     environment:
       NODE_ENV: production
-      DATABASE_OWNER_URL: postgres://foxalora:${POSTGRES_PASSWORD:?}@postgres:5432/foxalora
+      DATABASE_OWNER_URL: postgres://mintmail:${POSTGRES_PASSWORD:?}@postgres:5432/mintmail
       # admin:reset-password ends the administrator's open sessions.
       VALKEY_URL: redis://:${VALKEY_PASSWORD:?}@valkey:6379
     read_only: true
@@ -88,8 +88,8 @@ services:
     entrypoint: ["node", "dist/cli.js"]
     environment:
       NODE_ENV: production
-      DATABASE_URL: postgres://foxalora_app:${APP_DB_PASSWORD:?}@postgres:5432/foxalora
-      DATABASE_OWNER_URL: postgres://foxalora:${POSTGRES_PASSWORD:?}@postgres:5432/foxalora
+      DATABASE_URL: postgres://mintmail_app:${APP_DB_PASSWORD:?}@postgres:5432/mintmail
+      DATABASE_OWNER_URL: postgres://mintmail:${POSTGRES_PASSWORD:?}@postgres:5432/mintmail
       # admin:reset-password ends the administrator's open sessions.
       VALKEY_URL: redis://:${VALKEY_PASSWORD:?}@valkey:6379
     read_only: true
@@ -105,15 +105,15 @@ services:
   postgres:
     image: postgres:18.6-alpine
     environment:
-      POSTGRES_DB: foxalora
-      POSTGRES_USER: foxalora # schema owner, used only for migrations and the CLI
+      POSTGRES_DB: mintmail
+      POSTGRES_USER: mintmail # schema owner, used only for migrations and the CLI
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
-      FOXALORA_APP_DB_PASSWORD: ${APP_DB_PASSWORD:?}
+      MINTMAIL_APP_DB_PASSWORD: ${APP_DB_PASSWORD:?}
     volumes:
       - ./db/01-app-role.sh:/docker-entrypoint-initdb.d/01-app-role.sh:ro
       - pgdata:/var/lib/postgresql
     healthcheck:
-      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "foxalora", "-d", "foxalora"]
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "mintmail", "-d", "mintmail"]
       interval: 5s
       timeout: 3s
       retries: 30

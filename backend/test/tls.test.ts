@@ -7,7 +7,7 @@ import { loginFailureReason } from '../src/auth/login-reason';
 import { openImap, probeServer } from '../src/mail/connections';
 import type { MailServer } from '../src/registry/registry.service';
 
-const dir = process.env.FOXALORA_TEST_CERTS_DIR!;
+const dir = process.env.MINTMAIL_TEST_CERTS_DIR!;
 const pem = (f: string) => readFileSync(join(dir, f));
 
 let servers: Server[] = [];

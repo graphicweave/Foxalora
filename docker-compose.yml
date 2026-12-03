@@ -17,7 +17,7 @@
 services:
   mailserver:
     image: mailserver/docker-mailserver:16.0.1
-    container_name: foxalora-mailserver
+    container_name: mintmail-mailserver
     hostname: mail.dovecot.test
     environment:
       SSL_TYPE: manual
@@ -51,7 +51,7 @@ services:
 
   mailpit:
     image: axllent/mailpit:v1.32.0
-    container_name: foxalora-mailpit
+    container_name: mintmail-mailpit
     environment:
       MP_MAX_MESSAGES: '2000'
     ports:
@@ -62,29 +62,29 @@ services:
 
   postgres:
     image: postgres:18.6-alpine
-    container_name: foxalora-postgres
+    container_name: mintmail-postgres
     ports:
-      - "127.0.0.1:${FOXALORA_PG_PORT:-55432}:5432"
+      - "127.0.0.1:${MINTMAIL_PG_PORT:-55432}:5432"
     environment:
-      POSTGRES_DB: foxalora
-      POSTGRES_USER: foxalora # schema owner, used for migrations
-      POSTGRES_PASSWORD: ${FOXALORA_DB_PASSWORD:-foxalora-dev-owner}
-      FOXALORA_APP_DB_PASSWORD: ${FOXALORA_APP_DB_PASSWORD:-foxalora-dev-app}
+      POSTGRES_DB: mintmail
+      POSTGRES_USER: mintmail # schema owner, used for migrations
+      POSTGRES_PASSWORD: ${MINTMAIL_DB_PASSWORD:-mintmail-dev-owner}
+      MINTMAIL_APP_DB_PASSWORD: ${MINTMAIL_APP_DB_PASSWORD:-mintmail-dev-app}
     volumes:
       - ./dev/db/01-app-role.sh:/docker-entrypoint-initdb.d/01-app-role.sh:ro
       - pgdata-dev:/var/lib/postgresql
 
   valkey:
     image: valkey/valkey:9.0.7-alpine
-    container_name: foxalora-valkey
-    command: ["valkey-server", "--requirepass", "${FOXALORA_VALKEY_PASSWORD:-foxalora-dev-valkey}", "--save", "", "--appendonly", "no"]
+    container_name: mintmail-valkey
+    command: ["valkey-server", "--requirepass", "${MINTMAIL_VALKEY_PASSWORD:-mintmail-dev-valkey}", "--save", "", "--appendonly", "no"]
     ports:
-      - "127.0.0.1:${FOXALORA_VALKEY_PORT:-6379}:6379"
+      - "127.0.0.1:${MINTMAIL_VALKEY_PORT:-6379}:6379"
 
   greenmail:
     profiles: ["greenmail"]
     image: greenmail/standalone:2.1.2
-    container_name: foxalora-greenmail
+    container_name: mintmail-greenmail
     ports:
       - "3025:3025"
       - "3143:3143"
@@ -101,8 +101,8 @@ services:
   exim:
     profiles: ["exim"]
     build: ./dev/mailservers/exim
-    image: foxalora/test-exim:dev
-    container_name: foxalora-exim
+    image: mintmail/test-exim:dev
+    container_name: mintmail-exim
     hostname: mail.exim.test
     volumes:
       - ./dev/mailservers/certs:/certs:ro
@@ -114,10 +114,10 @@ services:
 
 networks:
   devmail:
-    name: foxalora-devmail
+    name: mintmail-devmail
 
 volumes:
   pgdata-dev:
-    name: foxalora-pgdata-dev
+    name: mintmail-pgdata-dev
   maildata-dev:
-    name: foxalora-maildata-dev
+    name: mintmail-maildata-dev

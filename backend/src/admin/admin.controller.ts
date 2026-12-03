@@ -119,7 +119,7 @@ export class AdminController {
     for (const e of r.items) lines.push([new Date(e.occurred_at).toISOString(), e.event_type, e.actor, e.details].map(csvCell).join(','));
     await this.audit.record(req.admin.tenantId, 'admin.audit_exported', actor(req), { rows: r.items.length });
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-    res.setHeader('Content-Disposition', `attachment; filename="foxalora-audit-${new Date().toISOString().slice(0, 10)}.csv"`);
+    res.setHeader('Content-Disposition', `attachment; filename="mintmail-audit-${new Date().toISOString().slice(0, 10)}.csv"`);
     res.send(lines.join('\r\n') + '\r\n');
   }
 

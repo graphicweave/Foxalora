@@ -10,7 +10,7 @@ import { MailService } from '../src/mail/mail.service';
 import { hashAdminPassword } from '../src/setup/admin-password';
 import { createTestDatabase, hasPg, type TestDatabase } from './helpers/pg';
 
-const VALKEY = process.env.FOXALORA_TEST_VALKEY_URL ?? '';
+const VALKEY = process.env.MINTMAIL_TEST_VALKEY_URL ?? '';
 const PW_A = `Admin-A-${randomBytes(6).toString('hex')}`;
 const PW_B = `Admin-B-${randomBytes(6).toString('hex')}`;
 const MAILBOX_PW = `mb-${randomBytes(6).toString('hex')}`;
@@ -35,7 +35,7 @@ describe.skipIf(!hasPg || !VALKEY)('admin console over HTTP', () => {
     const res = await fetch(base + path, {
       method,
       headers: {
-        ...(opts.csrf === false ? {} : { 'X-Requested-With': 'foxalora' }),
+        ...(opts.csrf === false ? {} : { 'X-Requested-With': 'mintmail' }),
         ...(opts.cookie ? { Cookie: opts.cookie } : {}),
         ...(opts.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
       },
@@ -88,8 +88,8 @@ describe.skipIf(!hasPg || !VALKEY)('admin console over HTTP', () => {
     Object.assign(process.env, {
       DATABASE_URL: t.appUrl,
       VALKEY_URL: valkeyUrl.toString(),
-      FOXALORA_VAULT_KEYS: `e2e:${randomBytes(32).toString('base64')}`,
-      FOXALORA_MASTER_KEYS: `m1:${randomBytes(32).toString('base64')}`,
+      MINTMAIL_VAULT_KEYS: `e2e:${randomBytes(32).toString('base64')}`,
+      MINTMAIL_MASTER_KEYS: `m1:${randomBytes(32).toString('base64')}`,
       LOGIN_MIN_FAILURE_MS: '0',
     });
     redis = new Redis(valkeyUrl.toString());

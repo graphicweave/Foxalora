@@ -26,21 +26,21 @@ jobs:
       postgres:
         image: postgres:18.6-alpine
         env:
-          POSTGRES_DB: foxalora
-          POSTGRES_USER: foxalora
+          POSTGRES_DB: mintmail
+          POSTGRES_USER: mintmail
           POSTGRES_PASSWORD: ci-owner-password
         ports: ['5432:5432']
         options: >-
-          --health-cmd "pg_isready -U foxalora" --health-interval 5s --health-timeout 5s --health-retries 10
+          --health-cmd "pg_isready -U mintmail" --health-interval 5s --health-timeout 5s --health-retries 10
       valkey:
         image: valkey/valkey:9.0.7-alpine
         ports: ['6379:6379']
     env:
       # Integration tests (tenant isolation, vault) run against these service containers.
-      FOXALORA_TEST_PG_OWNER_URL: postgres://foxalora:ci-owner-password@127.0.0.1:5432/foxalora
-      FOXALORA_TEST_PG_APP_PASSWORD: ci-app-password
-      FOXALORA_TEST_VALKEY_URL: redis://127.0.0.1:6379
-      FOXALORA_REQUIRE_INTEGRATION_TESTS: '1'
+      MINTMAIL_TEST_PG_OWNER_URL: postgres://mintmail:ci-owner-password@127.0.0.1:5432/mintmail
+      MINTMAIL_TEST_PG_APP_PASSWORD: ci-app-password
+      MINTMAIL_TEST_VALKEY_URL: redis://127.0.0.1:6379
+      MINTMAIL_REQUIRE_INTEGRATION_TESTS: '1'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
