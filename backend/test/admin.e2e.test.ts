@@ -55,6 +55,7 @@ describe.skipIf(!hasPg || !VALKEY)('admin console over HTTP', () => {
   /** Signs in fully; enrolls two-step on first use. Returns the full-stage cookie. */
   const secrets: Record<string, string> = {};
   const backup: Record<string, string[]> = {};
+  const enrollCode: Record<string, string> = {};
   async function signIn(email: string, password: string, codeOffset = 0): Promise<string> {
     const login = await call('POST', '/admin/auth/login', { body: { email, password } });
     expect(login.status).toBe(200);
@@ -135,7 +136,8 @@ describe.skipIf(!hasPg || !VALKEY)('admin console over HTTP', () => {
     expect(stored.totp_enabled_at).toBeNull(); // not active until a code is confirmed
 
     expect((await call('POST', '/admin/auth/verify', { cookie: pending, body: { code: '000000' } })).status).toBe(401);
-    const v = await call('POST', '/admin/auth/verify', { cookie: pending, body: { code: codeFor(e.json.secret) } });
+    enrollCode['admin@a.example'] = codeFor(e.json.secret);
+    const v = await call('POST', '/admin/auth/verify', { cookie: pending, body: { code: enrollCode['admin@a.example'] } });
     expect(v.status).toBe(200);
     expect(v.json.backupCodes).toHaveLength(10);
     const full = adminCookie(v);
@@ -150,8 +152,9 @@ describe.skipIf(!hasPg || !VALKEY)('admin console over HTTP', () => {
     const login = await call('POST', '/admin/auth/login', { body: { email: 'admin@a.example', password: PW_A } });
     expect(login.json.next).toBe('code');
     const pending = adminCookie(login);
-    // The code just used for enrollment is still inside its time window, but works only once.
-    expect((await call('POST', '/admin/auth/verify', { cookie: pending, body: { code: codeFor(secrets['admin@a.example']) } })).status).toBe(401);
+    // The exact code used for enrollment works only once. (Recomputing it from the clock would give a
+    // new, unused code whenever a 30-second window passed between the tests.)
+    expect((await call('POST', '/admin/auth/verify', { cookie: pending, body: { code: enrollCode['admin@a.example'] } })).status).toBe(401);
     const used = backup['admin@a.example'][0];
     expect((await call('POST', '/admin/auth/verify', { cookie: pending, body: { code: used.toLowerCase() } })).status).toBe(200);
 
