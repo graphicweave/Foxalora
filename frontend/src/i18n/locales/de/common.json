@@ -1,0 +1,23 @@
+{
+  "appName": "Foxalora Mail",
+  "loading": "Wird geladen…",
+  "cancel": "Abbrechen",
+  "close": "Schließen",
+  "save": "Speichern",
+  "saving": "Wird gespeichert…",
+  "saved": "Gespeichert.",
+  "delete": "Löschen",
+  "edit": "Bearbeiten",
+  "back": "Zurück",
+  "rename": "Umbenennen",
+  "remove": "Entfernen",
+  "search": "Suchen",
+  "clearSearch": "Suche löschen",
+  "previousPage": "Vorherige Seite",
+  "nextPage": "Nächste Seite",
+  "firstPage": "Erste Seite",
+  "lastPage": "Letzte Seite",
+  "pages": "Seiten",
+  "noSubject": "(kein Betreff)",
+  "genericError": "Ein Fehler ist aufgetreten. Versuchen Sie es erneut."
+}

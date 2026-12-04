@@ -1,0 +1,44 @@
+{
+  "rail": {
+    "skipToMain": "Direct naar hoofdinhoud",
+    "mainNav": "Hoofdmenu",
+    "goToInbox": "Ga naar je Postvak IN",
+    "compose": "Opstellen",
+    "composeTip": "Een nieuwe e-mail schrijven",
+    "mail": "E-mail",
+    "mailTip": "Je Postvak IN en mappen",
+    "contacts": "Contacten",
+    "contactsTip": "Mensen aan wie je schrijft",
+    "settings": "Instellingen",
+    "settingsTip": "Je naam, handtekening, thema en meer",
+    "help": "Help",
+    "helpTip": "Een korte rondleiding door Foxalora Mail tonen",
+    "lightMode": "Lichte modus",
+    "lightModeTip": "Overschakelen naar een lichte achtergrond",
+    "darkMode": "Donkere modus",
+    "darkModeTip": "Overschakelen naar een donkere achtergrond, 's avonds prettiger voor de ogen",
+    "about": "Over",
+    "aboutTip": "Versie, licentie en privacy",
+    "signOut": "Uitloggen",
+    "signOutTip": "Uitloggen bij je mailbox op dit apparaat"
+  },
+  "send": {
+    "sent": "Bericht verzonden.",
+    "sentCopyFailed": "Bericht verzonden, maar er kon geen kopie worden opgeslagen in Verzonden.",
+    "sentNoSentFolder": "Bericht verzonden. Je mailserver heeft geen map Verzonden, dus er is geen kopie bewaard."
+  },
+  "login": {
+    "intro": "Log in met je e-mailadres en wachtwoord.",
+    "emailLabel": "E-mailadres",
+    "passwordLabel": "Wachtwoord",
+    "showPassword": "Wachtwoord tonen",
+    "hidePassword": "Wachtwoord verbergen",
+    "signIn": "Inloggen",
+    "signingIn": "Inloggen…",
+    "forgotPassword": "Wachtwoord vergeten? Neem contact op met je hostingprovider.",
+    "failed": "Inloggen mislukt"
+  },
+  "toasts": {
+    "dismiss": "Melding sluiten"
+  }
+}

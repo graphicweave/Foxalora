@@ -1,8 +1,9 @@
 // Small stroke icons drawn for Foxalora (24x24 grid, currentColor). No icon library needed.
 import type { ReactNode } from 'react';
 
-const svg = (children: ReactNode) => (
-  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+// className 'rtl-mirror' flips direction-relative icons under [dir='rtl'] (see styles.css).
+const svg = (children: ReactNode, className?: string) => (
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
     {children}
   </svg>
 );
@@ -13,8 +14,8 @@ const letter = (ch: string, extra: object = {}) => (
 );
 
 export const Icon = {
-  undo: svg(<><path d="M9 14 4 9l5-5" /><path d="M4 9h10a6 6 0 0 1 0 12h-3" /></>),
-  redo: svg(<><path d="m15 14 5-5-5-5" /><path d="M20 9H10a6 6 0 0 0 0 12h3" /></>),
+  undo: svg(<><path d="M9 14 4 9l5-5" /><path d="M4 9h10a6 6 0 0 1 0 12h-3" /></>, 'rtl-mirror'),
+  redo: svg(<><path d="m15 14 5-5-5-5" /><path d="M20 9H10a6 6 0 0 0 0 12h3" /></>, 'rtl-mirror'),
   bold: svg(letter('B', { fontWeight: 700, fontFamily: 'Arial, sans-serif' })),
   italic: svg(letter('I', { fontStyle: 'italic' })),
   underline: svg(<>{letter('U', { y: 15, fontFamily: 'Arial, sans-serif' })}<path d="M6 21h12" /></>),
@@ -25,10 +26,10 @@ export const Icon = {
   alignCenter: svg(<path d="M4 6h16M7 10h10M4 14h16M7 18h10" />),
   alignRight: svg(<path d="M4 6h16M10 10h10M4 14h16M10 18h10" />),
   alignJustify: svg(<path d="M4 6h16M4 10h16M4 14h16M4 18h16" />),
-  listNumber: svg(<><path d="M10 6h10M10 12h10M10 18h10" /><path d="M4 5h1v4M4 9h2M4 14.5a1 1 0 0 1 2 0c0 1-2 2-2 3h2" /></>),
-  listBullet: svg(<><path d="M9 6h11M9 12h11M9 18h11" /><circle cx="4.5" cy="6" r="1" /><circle cx="4.5" cy="12" r="1" /><circle cx="4.5" cy="18" r="1" /></>),
-  outdent: svg(<><path d="M11 6h9M11 12h9M4 18h16M4 6h3" /><path d="m7 9-3 3 3 3" /></>),
-  indent: svg(<><path d="M11 6h9M11 12h9M4 18h16M4 6h3" /><path d="m4 9 3 3-3 3" /></>),
+  listNumber: svg(<><path d="M10 6h10M10 12h10M10 18h10" /><path d="M4 5h1v4M4 9h2M4 14.5a1 1 0 0 1 2 0c0 1-2 2-2 3h2" /></>, 'rtl-mirror'),
+  listBullet: svg(<><path d="M9 6h11M9 12h11M9 18h11" /><circle cx="4.5" cy="6" r="1" /><circle cx="4.5" cy="12" r="1" /><circle cx="4.5" cy="18" r="1" /></>, 'rtl-mirror'),
+  outdent: svg(<><path d="M11 6h9M11 12h9M4 18h16M4 6h3" /><path d="m7 9-3 3 3 3" /></>, 'rtl-mirror'),
+  indent: svg(<><path d="M11 6h9M11 12h9M4 18h16M4 6h3" /><path d="m4 9 3 3-3 3" /></>, 'rtl-mirror'),
   quote: svg(<><path d="M7 7H4v5h3v-1a3 3 0 0 1-3 3" /><path d="M17 7h-3v5h3v-1a3 3 0 0 1-3 3" /><path d="M7 12v5M17 12v5" opacity="0" /></>),
   clear: svg(<><path d="M6 5h12M12 5l-3 14M15 13l5 5M20 13l-5 5" /></>),
   link: svg(<><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" /><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></>),
@@ -43,5 +44,5 @@ export const Icon = {
   format: svg(<>{letter('A', { fontFamily: 'Arial, sans-serif', y: 15 })}<path d="M5 20h14" /></>),
   more: svg(<><circle cx="12" cy="5" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="12" cy="19" r="1" /></>),
   trash: svg(<><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" /></>),
-  external: svg(<><path d="M14 4h6v6M20 4l-9 9" /><path d="M18 14v6H4V6h6" /></>),
+  external: svg(<><path d="M14 4h6v6M20 4l-9 9" /><path d="M18 14v6H4V6h6" /></>, 'rtl-mirror'),
 };

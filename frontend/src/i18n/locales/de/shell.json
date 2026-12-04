@@ -1,0 +1,44 @@
+{
+  "rail": {
+    "skipToMain": "Zum Hauptinhalt springen",
+    "mainNav": "Hauptnavigation",
+    "goToInbox": "Zum Posteingang",
+    "compose": "Schreiben",
+    "composeTip": "Neue E-Mail schreiben",
+    "mail": "E-Mail",
+    "mailTip": "Ihr Posteingang und Ihre Ordner",
+    "contacts": "Kontakte",
+    "contactsTip": "Personen, denen Sie schreiben",
+    "settings": "Einstellungen",
+    "settingsTip": "Ihr Name, Ihre Signatur, Ihr Design und mehr",
+    "help": "Hilfe",
+    "helpTip": "Kurze Tour durch Foxalora Mail anzeigen",
+    "lightMode": "Heller Modus",
+    "lightModeTip": "Zu einem hellen Hintergrund wechseln",
+    "darkMode": "Dunkler Modus",
+    "darkModeTip": "Zu einem dunklen Hintergrund wechseln, nachts angenehmer für die Augen",
+    "about": "Info",
+    "aboutTip": "Version, Lizenz und Datenschutz",
+    "signOut": "Abmelden",
+    "signOutTip": "Von Ihrem Postfach auf diesem Gerät abmelden"
+  },
+  "send": {
+    "sent": "Nachricht gesendet.",
+    "sentCopyFailed": "Nachricht gesendet, aber es konnte keine Kopie in „Gesendet“ gespeichert werden.",
+    "sentNoSentFolder": "Nachricht gesendet. Ihr Mailserver hat keinen Ordner „Gesendet“, daher wurde keine Kopie behalten."
+  },
+  "login": {
+    "intro": "Melden Sie sich mit Ihrer E-Mail-Adresse und Ihrem Passwort an.",
+    "emailLabel": "E-Mail-Adresse",
+    "passwordLabel": "Passwort",
+    "showPassword": "Passwort anzeigen",
+    "hidePassword": "Passwort ausblenden",
+    "signIn": "Anmelden",
+    "signingIn": "Anmeldung läuft…",
+    "forgotPassword": "Passwort vergessen? Wenden Sie sich an Ihren Hosting-Anbieter.",
+    "failed": "Anmeldung fehlgeschlagen"
+  },
+  "toasts": {
+    "dismiss": "Meldung schließen"
+  }
+}

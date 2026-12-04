@@ -1,0 +1,23 @@
+{
+  "appName": "Foxalora Mail",
+  "loading": "בטעינה…",
+  "cancel": "ביטול",
+  "close": "סגירה",
+  "save": "שמירה",
+  "saving": "השמירה מתבצעת…",
+  "saved": "נשמר.",
+  "delete": "מחיקה",
+  "edit": "עריכה",
+  "back": "חזרה",
+  "rename": "שינוי שם",
+  "remove": "הסרה",
+  "search": "חיפוש",
+  "clearSearch": "ניקוי החיפוש",
+  "previousPage": "הדף הקודם",
+  "nextPage": "הדף הבא",
+  "firstPage": "הדף הראשון",
+  "lastPage": "הדף האחרון",
+  "pages": "דפים",
+  "noSubject": "(ללא נושא)",
+  "genericError": "משהו השתבש. יש לנסות שוב."
+}

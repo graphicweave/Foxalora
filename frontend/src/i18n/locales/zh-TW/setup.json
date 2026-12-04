@@ -1,0 +1,159 @@
+{
+  "tagline": "初始設定",
+  "continue": "繼續",
+  "steps": {
+    "ariaLabel": "設定步驟",
+    "check": "檢查",
+    "administrator": "管理員",
+    "mailServer": "郵件伺服器",
+    "domains": "網域",
+    "finish": "完成"
+  },
+  "closed": {
+    "title": "無法使用設定",
+    "body": "設定可能已完成，或這個連結不是這部伺服器的設定連結。",
+    "hint": "如要再次查看連結，請在伺服器上執行 <cmd>grep SETUP_TOKEN deploy/.env</cmd>，然後開啟 <url>https://{{host}}/setup#token=</url> 並在後面接上該值。",
+    "goToWebmail": "前往網頁郵件"
+  },
+  "link": {
+    "title": "開啟您的設定連結",
+    "intro": "安裝程式印出了一個以 <c>#token=…</c> 結尾的設定連結。請貼在這裡。",
+    "label": "設定連結",
+    "invalid": "這不是設定連結。"
+  },
+  "done": {
+    "title": "Foxalora 已準備就緒",
+    "locked": "設定已完成，這個設定頁面現已鎖定。",
+    "signInIntro": "您的客戶可以使用平常的電子郵件地址和密碼在這裡登入：",
+    "domains": "網域：{{domains}}",
+    "mailServer": "郵件伺服器：{{host}}",
+    "administrator": "管理員：{{email}}",
+    "adminCliNote": "管理主控台尚未建置完成。在此之前，請在伺服器上使用 <cmd>./deploy/cli.sh</cmd> 新增伺服器和網域（請參閱 docs/runbooks/install.md）。",
+    "openWebmail": "開啟網頁郵件"
+  },
+  "check": {
+    "title": "檢查安裝",
+    "intro": "Foxalora 會檢查安裝程式啟動的所有項目是否正常運作。",
+    "checking": "檢查中…",
+    "statusOk": "正常",
+    "statusWarn": "警告",
+    "statusFail": "問題",
+    "checkAgain": "再次檢查",
+    "fixAndRetry": "請修正上方標示的問題，然後再次檢查。"
+  },
+  "admin": {
+    "title": "您的公司和管理員",
+    "companyName": "公司名稱",
+    "companyPlaceholder": "HostCo Ltd",
+    "email": "管理員電子郵件",
+    "password": "密碼",
+    "repeatPassword": "再次輸入密碼",
+    "passwordHint": "至少 12 個字元。簡短的句子容易記住又不易猜到。這個帳戶用於管理主控台，不用於收發郵件。",
+    "errors": {
+      "tooShort": "密碼至少需要 12 個字元。",
+      "mismatch": "兩次輸入的密碼不相符。",
+      "equalsEmail": "密碼不可與電子郵件地址相同。"
+    }
+  },
+  "server": {
+    "title": "您的郵件伺服器",
+    "intro": "您客戶的信箱所在的 IMAP 和 SMTP 伺服器。Foxalora 只會連線至該伺服器，不會儲存郵件。",
+    "imapLabel": "IMAP 伺服器（內送）",
+    "securityLabel": "安全性",
+    "imapModes": {
+      "993-tls": "SSL/TLS，連接埠 993（建議）",
+      "143-starttls": "STARTTLS，連接埠 143"
+    },
+    "smtpSame": "外寄郵件（SMTP）使用同一部伺服器",
+    "smtpLabel": "SMTP 伺服器（外寄）",
+    "smtpSecurityLabel": "SMTP 安全性",
+    "smtpModes": {
+      "465-tls": "SSL/TLS，連接埠 465",
+      "587-starttls": "STARTTLS，連接埠 587（建議）",
+      "25-starttls": "STARTTLS，連接埠 25"
+    },
+    "advanced": "進階",
+    "allowPrivate": "郵件伺服器位於私人網路（10.x、192.168.x 或同一部機器）",
+    "savesSent": "伺服器會自行儲存寄出的郵件（Gmail、Microsoft 365）",
+    "test": {
+      "legend": "測試連線",
+      "hint": "選填：使用這部伺服器上的任一真實信箱登入，一併測試登入功能。密碼只會使用一次，不會儲存。",
+      "mailbox": "測試信箱",
+      "password": "該信箱的密碼",
+      "run": "測試連線",
+      "running": "測試中…",
+      "targetImap": "IMAP {{host}}:{{port}}",
+      "targetSmtp": "SMTP {{host}}:{{port}}",
+      "okSignedIn": "已安全連線並成功登入。",
+      "okCertValid": "已安全連線；憑證有效。",
+      "stale": "設定在上次測試後已變更。請再測試一次。"
+    },
+    "smtpHint": {
+      "withGuess": "<hl>{{host}}</hl> 的 IMAP 可用，但 SMTP 無法使用。許多供應商的外寄郵件使用不同的伺服器，例如 <hl>{{guess}}</hl>。",
+      "noGuess": "<hl>{{host}}</hl> 的 IMAP 可用，但 SMTP 無法使用。許多供應商的外寄郵件使用不同的伺服器。",
+      "useGuess": "使用 {{guess}}",
+      "enterDifferent": "輸入其他 SMTP 伺服器"
+    },
+    "savesSentHint": {
+      "body": "{{name}} 會自行儲存寄出的郵件。如果不開啟這個設定，每封寄出的郵件都會在寄件備份中出現兩次。",
+      "turnOn": "開啟「伺服器會自行儲存寄出的郵件」"
+    },
+    "skip": {
+      "imap": "仍要繼續。在修正這個問題之前，客戶將無法登入。",
+      "smtp": "仍要繼續。在修正這個問題之前，客戶將無法傳送郵件。",
+      "both": "仍要繼續。在修正這個問題之前，客戶將無法登入或傳送郵件。"
+    },
+    "errors": {
+      "testFirst": "請先測試連線。",
+      "stale": "設定在上次測試後已變更。請再次測試連線。",
+      "failed": "連線測試失敗。請修正設定後再測試，或勾選「仍要繼續」。"
+    }
+  },
+  "domains": {
+    "title": "電子郵件網域",
+    "intro": "地址以這些網域結尾的客戶會透過 <hl>{{host}}</hl> 登入。每行一個網域，之後可以再新增。",
+    "label": "網域",
+    "count_other": "{{count}} 個網域",
+    "notValidSuffix": "；無效：{{list}}",
+    "errors": {
+      "empty": "請新增至少一個電子郵件網域。",
+      "invalid": "網域無效：{{list}}"
+    }
+  },
+  "review": {
+    "title": "檢查並完成",
+    "company": "公司",
+    "administrator": "管理員",
+    "imap": "IMAP",
+    "smtp": "SMTP",
+    "connectionTest": "連線測試",
+    "sentMail": "寄出的郵件",
+    "domains": "網域",
+    "tls": "SSL/TLS",
+    "starttls": "STARTTLS",
+    "testPassed": "通過",
+    "testFailed": {
+      "imap": "失敗：IMAP",
+      "smtp": "失敗：SMTP（將無法傳送郵件）",
+      "both": "失敗：IMAP 和 SMTP（將無法傳送郵件）"
+    },
+    "sentByServer": "由郵件伺服器儲存",
+    "sentByApp": "由 Foxalora 儲存",
+    "lockNote": "完成後會儲存這些設定，並永久鎖定這個設定頁面。",
+    "finish": "完成設定"
+  },
+  "explain": {
+    "ssrfBlocked": "這個主機名稱指向私人或保留的位址。如果您的郵件伺服器確實位於您的私人網路，請在「進階」中開啟「郵件伺服器位於私人網路」。",
+    "dns": "找不到主機名稱。請檢查拼字和 DNS 記錄。",
+    "refused": "這個連接埠上的連線遭到拒絕。請確認服務正在執行且連接埠已開放。",
+    "timeout": "伺服器沒有回應。可能是防火牆封鎖了這個連接埠，或安全性設定與連接埠不符。",
+    "certExpired": "伺服器的 TLS 憑證已過期。",
+    "certUntrusted": "伺服器的 TLS 憑證不受信任（自行簽署或缺少中繼憑證）。請使用 Let's Encrypt 等公開憑證機構核發的憑證。",
+    "certAltname": "這個 TLS 憑證屬於另一個主機名稱。請輸入憑證上的名稱。",
+    "noStarttls": "伺服器未在這個連接埠上提供 STARTTLS。請改用 SSL/TLS。",
+    "handshake": "TLS 交握失敗。請確認安全性設定與連接埠相符。",
+    "auth": "已連上伺服器，但測試信箱無法登入。請檢查其地址和密碼。",
+    "couldNotConnect": "無法連線（{{reason}}）。",
+    "unknownError": "不明錯誤"
+  }
+}

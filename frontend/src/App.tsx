@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { api } from './api';
 import Login from './components/Login';
 import Shell from './components/Shell';
@@ -14,6 +15,7 @@ export default function App() {
 }
 
 function MailApp() {
+  const { t } = useTranslation('common');
   const [email, setEmail] = useState<string | null>(null);
   const [checking, setChecking] = useState(true);
 
@@ -21,7 +23,7 @@ function MailApp() {
     api.me().then((m) => setEmail(m.email)).catch(() => setEmail(null)).finally(() => setChecking(false));
   }, []);
 
-  if (checking) return <div className="center muted">Loading…</div>;
+  if (checking) return <div className="center muted">{t('loading')}</div>;
   return (
     <ToastProvider>
       <ConfirmProvider>

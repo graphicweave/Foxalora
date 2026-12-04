@@ -1,0 +1,160 @@
+{
+  "tagline": "Configuration",
+  "continue": "Continuer",
+  "steps": {
+    "ariaLabel": "Étapes de configuration",
+    "check": "Vérification",
+    "administrator": "Administrateur",
+    "mailServer": "Serveur de messagerie",
+    "domains": "Domaines",
+    "finish": "Terminer"
+  },
+  "closed": {
+    "title": "La configuration n'est pas disponible",
+    "body": "Soit la configuration est déjà terminée, soit ce lien ne correspond pas à ce serveur.",
+    "hint": "Pour revoir le lien, exécutez <cmd>grep SETUP_TOKEN deploy/.env</cmd> sur le serveur et ouvrez <url>https://{{host}}/setup#token=</url> suivi de la valeur.",
+    "goToWebmail": "Accéder au webmail"
+  },
+  "link": {
+    "title": "Ouvrez votre lien de configuration",
+    "intro": "L'installateur a affiché un lien de configuration se terminant par <c>#token=…</c>. Collez-le ici.",
+    "label": "Lien de configuration",
+    "invalid": "Ceci n'est pas un lien de configuration."
+  },
+  "done": {
+    "title": "Foxalora est prêt",
+    "locked": "La configuration est terminée et cette page de configuration est désormais verrouillée.",
+    "signInIntro": "Vos clients peuvent se connecter avec leur adresse e-mail et leur mot de passe habituels à l'adresse :",
+    "domains": "Domaines : {{domains}}",
+    "mailServer": "Serveur de messagerie : {{host}}",
+    "administrator": "Administrateur : {{email}}",
+    "adminCliNote": "La console d'administration n'existe pas encore. En attendant, ajoutez des serveurs et des domaines sur le serveur avec <cmd>./deploy/cli.sh</cmd> (voir docs/runbooks/install.md).",
+    "openWebmail": "Ouvrir le webmail"
+  },
+  "check": {
+    "title": "Vérifier l'installation",
+    "intro": "Foxalora vérifie que tout ce que l'installateur a démarré fonctionne.",
+    "checking": "Vérification…",
+    "statusOk": "OK",
+    "statusWarn": "Avertissement",
+    "statusFail": "Problème",
+    "checkAgain": "Vérifier à nouveau",
+    "fixAndRetry": "Corrigez les problèmes signalés ci-dessus, puis vérifiez à nouveau."
+  },
+  "admin": {
+    "title": "Votre société et l'administrateur",
+    "companyName": "Nom de la société",
+    "companyPlaceholder": "HostCo Ltd",
+    "email": "Adresse e-mail de l'administrateur",
+    "password": "Mot de passe",
+    "repeatPassword": "Répétez le mot de passe",
+    "passwordHint": "Au moins 12 caractères. Une courte phrase est facile à retenir et difficile à deviner. Ce compte sert à la console d'administration, pas à lire le courrier.",
+    "errors": {
+      "tooShort": "Le mot de passe doit contenir au moins 12 caractères.",
+      "mismatch": "Les deux mots de passe ne correspondent pas.",
+      "equalsEmail": "Le mot de passe ne doit pas être identique à l'adresse e-mail."
+    }
+  },
+  "server": {
+    "title": "Votre serveur de messagerie",
+    "intro": "Le serveur IMAP et SMTP qui héberge les boîtes aux lettres de vos clients. Foxalora s'y connecte ; il ne stocke pas le courrier.",
+    "imapLabel": "Serveur IMAP (réception)",
+    "securityLabel": "Sécurité",
+    "imapModes": {
+      "993-tls": "SSL/TLS, port 993 (recommandé)",
+      "143-starttls": "STARTTLS, port 143"
+    },
+    "smtpSame": "Le courrier sortant (SMTP) utilise le même serveur",
+    "smtpLabel": "Serveur SMTP (envoi)",
+    "smtpSecurityLabel": "Sécurité SMTP",
+    "smtpModes": {
+      "465-tls": "SSL/TLS, port 465",
+      "587-starttls": "STARTTLS, port 587 (recommandé)",
+      "25-starttls": "STARTTLS, port 25"
+    },
+    "advanced": "Avancé",
+    "allowPrivate": "Le serveur de messagerie est sur un réseau privé (10.x, 192.168.x, même machine)",
+    "savesSent": "Le serveur enregistre lui-même les messages envoyés (Gmail, Microsoft 365)",
+    "test": {
+      "legend": "Tester la connexion",
+      "hint": "Facultatif : connectez-vous avec n'importe quelle boîte aux lettres réelle de ce serveur pour tester aussi l'identification. Le mot de passe est utilisé une seule fois et n'est pas enregistré.",
+      "mailbox": "Boîte aux lettres de test",
+      "password": "Son mot de passe",
+      "run": "Tester la connexion",
+      "running": "Test en cours…",
+      "targetImap": "IMAP {{host}}:{{port}}",
+      "targetSmtp": "SMTP {{host}}:{{port}}",
+      "okSignedIn": "Connexion sécurisée établie et identification réussie.",
+      "okCertValid": "Connexion sécurisée établie ; certificat valide.",
+      "stale": "Les paramètres ont changé depuis le dernier test. Testez à nouveau."
+    },
+    "smtpHint": {
+      "withGuess": "IMAP fonctionne, mais pas SMTP sur <hl>{{host}}</hl>. De nombreux fournisseurs utilisent un serveur différent pour le courrier sortant, par exemple <hl>{{guess}}</hl>.",
+      "noGuess": "IMAP fonctionne, mais pas SMTP sur <hl>{{host}}</hl>. De nombreux fournisseurs utilisent un serveur différent pour le courrier sortant.",
+      "useGuess": "Utiliser {{guess}}",
+      "enterDifferent": "Saisir un autre serveur SMTP"
+    },
+    "savesSentHint": {
+      "body": "{{name}} enregistre lui-même les messages envoyés. Sans ce réglage, chaque message envoyé apparaît en double dans Messages envoyés.",
+      "turnOn": "Activer « Le serveur enregistre lui-même les messages envoyés »"
+    },
+    "skip": {
+      "imap": "Continuer quand même. Les clients ne pourront pas se connecter tant que ce problème n'est pas corrigé.",
+      "smtp": "Continuer quand même. Les clients ne pourront pas envoyer de courrier tant que ce problème n'est pas corrigé.",
+      "both": "Continuer quand même. Les clients ne pourront ni se connecter ni envoyer de courrier tant que ce problème n'est pas corrigé."
+    },
+    "errors": {
+      "testFirst": "Testez d'abord la connexion.",
+      "stale": "Les paramètres ont changé depuis le dernier test. Testez à nouveau la connexion.",
+      "failed": "Le test de connexion a échoué. Corrigez les paramètres et testez à nouveau, ou cochez « Continuer quand même »."
+    }
+  },
+  "domains": {
+    "title": "Domaines de messagerie",
+    "intro": "Les clients dont l'adresse se termine par l'un de ces domaines se connectent via <hl>{{host}}</hl>. Un par ligne. Vous pourrez en ajouter d'autres plus tard.",
+    "label": "Domaines",
+    "count_one": "{{count}} domaine",
+    "count_other": "{{count}} domaines",
+    "notValidSuffix": " ; non valides : {{list}}",
+    "errors": {
+      "empty": "Ajoutez au moins un domaine de messagerie.",
+      "invalid": "Domaine non valide : {{list}}"
+    }
+  },
+  "review": {
+    "title": "Vérifier et terminer",
+    "company": "Société",
+    "administrator": "Administrateur",
+    "imap": "IMAP",
+    "smtp": "SMTP",
+    "connectionTest": "Test de connexion",
+    "sentMail": "Messages envoyés",
+    "domains": "Domaines",
+    "tls": "SSL/TLS",
+    "starttls": "STARTTLS",
+    "testPassed": "Réussi",
+    "testFailed": {
+      "imap": "Échec : IMAP",
+      "smtp": "Échec : SMTP (l'envoi ne fonctionnera pas)",
+      "both": "Échec : IMAP et SMTP (l'envoi ne fonctionnera pas)"
+    },
+    "sentByServer": "Enregistrés par le serveur de messagerie",
+    "sentByApp": "Enregistrés par Foxalora",
+    "lockNote": "Terminer enregistre ces paramètres et verrouille définitivement cette page de configuration.",
+    "finish": "Terminer la configuration"
+  },
+  "explain": {
+    "ssrfBlocked": "Ce nom d'hôte pointe vers une adresse privée ou réservée. Si votre serveur de messagerie est réellement sur votre réseau privé, activez « Le serveur de messagerie est sur un réseau privé » dans Avancé.",
+    "dns": "Nom d'hôte introuvable. Vérifiez l'orthographe et l'enregistrement DNS.",
+    "refused": "Connexion refusée sur ce port. Vérifiez que le service fonctionne et que le port est ouvert.",
+    "timeout": "Aucune réponse du serveur. Un pare-feu bloque peut-être ce port, ou le réglage de sécurité ne correspond pas au port.",
+    "certExpired": "Le certificat TLS du serveur a expiré.",
+    "certUntrusted": "Le certificat TLS du serveur n'est pas approuvé (auto-signé ou certificat intermédiaire manquant). Utilisez un certificat délivré par une autorité publique comme Let's Encrypt.",
+    "certAltname": "Le certificat TLS correspond à un autre nom d'hôte. Saisissez le nom figurant sur le certificat.",
+    "noStarttls": "Le serveur ne propose pas STARTTLS sur ce port. Essayez SSL/TLS à la place.",
+    "handshake": "La négociation TLS a échoué. Vérifiez que le réglage de sécurité correspond au port.",
+    "auth": "Le serveur a été joint, mais la boîte aux lettres de test n'a pas pu se connecter. Vérifiez son adresse et son mot de passe.",
+    "couldNotConnect": "Connexion impossible ({{reason}}).",
+    "unknownError": "erreur inconnue"
+  }
+}

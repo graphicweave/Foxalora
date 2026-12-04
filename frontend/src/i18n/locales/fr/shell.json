@@ -1,0 +1,44 @@
+{
+  "rail": {
+    "skipToMain": "Passer au contenu principal",
+    "mainNav": "Principal",
+    "goToInbox": "Accéder à votre boîte de réception",
+    "compose": "Nouveau message",
+    "composeTip": "Écrire un nouvel e-mail",
+    "mail": "Messagerie",
+    "mailTip": "Votre boîte de réception et vos dossiers",
+    "contacts": "Contacts",
+    "contactsTip": "Les personnes à qui vous écrivez",
+    "settings": "Paramètres",
+    "settingsTip": "Votre nom, votre signature, le thème et plus encore",
+    "help": "Aide",
+    "helpTip": "Afficher une courte visite de Foxalora Mail",
+    "lightMode": "Mode clair",
+    "lightModeTip": "Passer à un fond clair",
+    "darkMode": "Mode sombre",
+    "darkModeTip": "Passer à un fond sombre, plus reposant pour les yeux la nuit",
+    "about": "À propos",
+    "aboutTip": "Version, licence et confidentialité",
+    "signOut": "Se déconnecter",
+    "signOutTip": "Vous déconnecter de votre boîte aux lettres sur cet appareil"
+  },
+  "send": {
+    "sent": "Message envoyé.",
+    "sentCopyFailed": "Message envoyé, mais la copie n'a pas pu être enregistrée dans Messages envoyés.",
+    "sentNoSentFolder": "Message envoyé. Votre serveur de messagerie n'a pas de dossier Messages envoyés ; aucune copie n'a donc été conservée."
+  },
+  "login": {
+    "intro": "Connectez-vous avec votre adresse e-mail et votre mot de passe.",
+    "emailLabel": "Adresse e-mail",
+    "passwordLabel": "Mot de passe",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
+    "signIn": "Se connecter",
+    "signingIn": "Connexion…",
+    "forgotPassword": "Mot de passe oublié ? Contactez votre hébergeur.",
+    "failed": "Échec de la connexion"
+  },
+  "toasts": {
+    "dismiss": "Fermer le message"
+  }
+}

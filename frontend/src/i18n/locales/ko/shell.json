@@ -1,0 +1,44 @@
+{
+  "rail": {
+    "skipToMain": "본문으로 건너뛰기",
+    "mainNav": "기본 메뉴",
+    "goToInbox": "받은편지함으로 이동",
+    "compose": "편지쓰기",
+    "composeTip": "새 메일 쓰기",
+    "mail": "메일",
+    "mailTip": "받은편지함과 폴더",
+    "contacts": "주소록",
+    "contactsTip": "메일을 주고받는 사람들",
+    "settings": "설정",
+    "settingsTip": "이름, 서명, 테마 등",
+    "help": "도움말",
+    "helpTip": "Foxalora Mail을 간단히 둘러보기",
+    "lightMode": "라이트 모드",
+    "lightModeTip": "밝은 배경으로 전환",
+    "darkMode": "다크 모드",
+    "darkModeTip": "밤에 눈이 편한 어두운 배경으로 전환",
+    "about": "정보",
+    "aboutTip": "버전, 라이선스 및 개인정보 보호",
+    "signOut": "로그아웃",
+    "signOutTip": "이 기기에서 내 메일함 로그아웃"
+  },
+  "send": {
+    "sent": "메일을 보냈습니다.",
+    "sentCopyFailed": "메일을 보냈지만 보낸편지함에 사본을 저장하지 못했습니다.",
+    "sentNoSentFolder": "메일을 보냈습니다. 메일 서버에 보낸편지함이 없어 사본이 저장되지 않았습니다."
+  },
+  "login": {
+    "intro": "이메일 주소와 비밀번호로 로그인하세요.",
+    "emailLabel": "이메일 주소",
+    "passwordLabel": "비밀번호",
+    "showPassword": "비밀번호 표시",
+    "hidePassword": "비밀번호 숨기기",
+    "signIn": "로그인",
+    "signingIn": "로그인 중…",
+    "forgotPassword": "비밀번호를 잊으셨나요? 호스팅 제공업체에 문의하세요.",
+    "failed": "로그인 실패"
+  },
+  "toasts": {
+    "dismiss": "메시지 닫기"
+  }
+}

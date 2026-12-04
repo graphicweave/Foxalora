@@ -1,0 +1,159 @@
+{
+  "tagline": "Thiết lập",
+  "continue": "Tiếp tục",
+  "steps": {
+    "ariaLabel": "Các bước thiết lập",
+    "check": "Kiểm tra",
+    "administrator": "Quản trị viên",
+    "mailServer": "Máy chủ thư",
+    "domains": "Miền",
+    "finish": "Hoàn tất"
+  },
+  "closed": {
+    "title": "Thiết lập không khả dụng",
+    "body": "Thiết lập đã được hoàn tất, hoặc liên kết này không dành cho máy chủ này.",
+    "hint": "Để xem lại liên kết, chạy <cmd>grep SETUP_TOKEN deploy/.env</cmd> trên máy chủ rồi mở <url>https://{{host}}/setup#token=</url> kèm theo giá trị đó.",
+    "goToWebmail": "Đi tới webmail"
+  },
+  "link": {
+    "title": "Mở liên kết thiết lập của bạn",
+    "intro": "Trình cài đặt đã in ra một liên kết thiết lập kết thúc bằng <c>#token=…</c>. Hãy dán liên kết đó vào đây.",
+    "label": "Liên kết thiết lập",
+    "invalid": "Đây không phải là liên kết thiết lập."
+  },
+  "done": {
+    "title": "Foxalora đã sẵn sàng",
+    "locked": "Thiết lập đã hoàn tất và trang thiết lập này hiện đã bị khóa.",
+    "signInIntro": "Khách hàng của bạn có thể đăng nhập bằng địa chỉ email và mật khẩu thông thường tại:",
+    "domains": "Miền: {{domains}}",
+    "mailServer": "Máy chủ thư: {{host}}",
+    "administrator": "Quản trị viên: {{email}}",
+    "adminCliNote": "Bảng điều khiển quản trị chưa được xây dựng. Trong thời gian chờ, hãy thêm máy chủ và miền ngay trên máy chủ bằng <cmd>./deploy/cli.sh</cmd> (xem docs/runbooks/install.md).",
+    "openWebmail": "Mở webmail"
+  },
+  "check": {
+    "title": "Kiểm tra bản cài đặt",
+    "intro": "Foxalora kiểm tra xem mọi thứ mà trình cài đặt đã khởi động có đang hoạt động không.",
+    "checking": "Đang kiểm tra…",
+    "statusOk": "OK",
+    "statusWarn": "Cảnh báo",
+    "statusFail": "Sự cố",
+    "checkAgain": "Kiểm tra lại",
+    "fixAndRetry": "Khắc phục các sự cố được đánh dấu ở trên, rồi kiểm tra lại."
+  },
+  "admin": {
+    "title": "Công ty và quản trị viên của bạn",
+    "companyName": "Tên công ty",
+    "companyPlaceholder": "HostCo Ltd",
+    "email": "Email quản trị viên",
+    "password": "Mật khẩu",
+    "repeatPassword": "Nhập lại mật khẩu",
+    "passwordHint": "Ít nhất 12 ký tự. Một câu ngắn thì dễ nhớ mà khó đoán. Tài khoản này dùng cho bảng điều khiển quản trị, không dùng để đọc thư.",
+    "errors": {
+      "tooShort": "Mật khẩu phải có ít nhất 12 ký tự.",
+      "mismatch": "Hai mật khẩu không khớp.",
+      "equalsEmail": "Mật khẩu không được trùng với địa chỉ email."
+    }
+  },
+  "server": {
+    "title": "Máy chủ thư của bạn",
+    "intro": "Máy chủ IMAP và SMTP chứa hộp thư của khách hàng. Foxalora kết nối đến máy chủ này; Foxalora không lưu trữ thư.",
+    "imapLabel": "Máy chủ IMAP (thư đến)",
+    "securityLabel": "Bảo mật",
+    "imapModes": {
+      "993-tls": "SSL/TLS, cổng 993 (khuyên dùng)",
+      "143-starttls": "STARTTLS, cổng 143"
+    },
+    "smtpSame": "Thư đi (SMTP) dùng cùng máy chủ này",
+    "smtpLabel": "Máy chủ SMTP (thư đi)",
+    "smtpSecurityLabel": "Bảo mật SMTP",
+    "smtpModes": {
+      "465-tls": "SSL/TLS, cổng 465",
+      "587-starttls": "STARTTLS, cổng 587 (khuyên dùng)",
+      "25-starttls": "STARTTLS, cổng 25"
+    },
+    "advanced": "Nâng cao",
+    "allowPrivate": "Máy chủ thư nằm trong mạng riêng (10.x, 192.168.x, cùng máy)",
+    "savesSent": "Máy chủ tự lưu thư đã gửi (Gmail, Microsoft 365)",
+    "test": {
+      "legend": "Thử kết nối",
+      "hint": "Không bắt buộc: đăng nhập bằng một hộp thư thật bất kỳ trên máy chủ này để thử cả bước đăng nhập. Mật khẩu chỉ được dùng một lần và không được lưu.",
+      "mailbox": "Hộp thư thử",
+      "password": "Mật khẩu của hộp thư đó",
+      "run": "Thử kết nối",
+      "running": "Đang thử…",
+      "targetImap": "IMAP {{host}}:{{port}}",
+      "targetSmtp": "SMTP {{host}}:{{port}}",
+      "okSignedIn": "Đã kết nối an toàn và đăng nhập thành công.",
+      "okCertValid": "Đã kết nối an toàn; chứng chỉ hợp lệ.",
+      "stale": "Cài đặt đã thay đổi kể từ lần thử trước. Hãy thử lại."
+    },
+    "smtpHint": {
+      "withGuess": "IMAP hoạt động nhưng SMTP thì không trên <hl>{{host}}</hl>. Nhiều nhà cung cấp dùng một máy chủ khác cho thư đi, ví dụ <hl>{{guess}}</hl>.",
+      "noGuess": "IMAP hoạt động nhưng SMTP thì không trên <hl>{{host}}</hl>. Nhiều nhà cung cấp dùng một máy chủ khác cho thư đi.",
+      "useGuess": "Dùng {{guess}}",
+      "enterDifferent": "Nhập máy chủ SMTP khác"
+    },
+    "savesSentHint": {
+      "body": "{{name}} tự lưu thư đã gửi. Nếu không bật cài đặt này, mỗi thư đã gửi sẽ xuất hiện hai lần trong Đã gửi.",
+      "turnOn": "Bật \"máy chủ tự lưu thư đã gửi\""
+    },
+    "skip": {
+      "imap": "Vẫn tiếp tục. Khách hàng sẽ không thể đăng nhập cho đến khi vấn đề này được khắc phục.",
+      "smtp": "Vẫn tiếp tục. Khách hàng sẽ không thể gửi thư cho đến khi vấn đề này được khắc phục.",
+      "both": "Vẫn tiếp tục. Khách hàng sẽ không thể đăng nhập hoặc gửi thư cho đến khi vấn đề này được khắc phục."
+    },
+    "errors": {
+      "testFirst": "Hãy thử kết nối trước.",
+      "stale": "Cài đặt đã thay đổi kể từ lần thử trước. Hãy thử kết nối lại.",
+      "failed": "Thử kết nối không thành công. Hãy sửa cài đặt và thử lại, hoặc đánh dấu \"Vẫn tiếp tục\"."
+    }
+  },
+  "domains": {
+    "title": "Miền email",
+    "intro": "Khách hàng có địa chỉ kết thúc bằng một trong các miền này sẽ đăng nhập qua <hl>{{host}}</hl>. Mỗi miền một dòng. Bạn có thể thêm sau.",
+    "label": "Miền",
+    "count_other": "{{count}} miền",
+    "notValidSuffix": "; không hợp lệ: {{list}}",
+    "errors": {
+      "empty": "Thêm ít nhất một miền email.",
+      "invalid": "Miền không hợp lệ: {{list}}"
+    }
+  },
+  "review": {
+    "title": "Xem lại và hoàn tất",
+    "company": "Công ty",
+    "administrator": "Quản trị viên",
+    "imap": "IMAP",
+    "smtp": "SMTP",
+    "connectionTest": "Thử kết nối",
+    "sentMail": "Thư đã gửi",
+    "domains": "Miền",
+    "tls": "SSL/TLS",
+    "starttls": "STARTTLS",
+    "testPassed": "Đạt",
+    "testFailed": {
+      "imap": "Không đạt: IMAP",
+      "smtp": "Không đạt: SMTP (sẽ không gửi được thư)",
+      "both": "Không đạt: IMAP và SMTP (sẽ không gửi được thư)"
+    },
+    "sentByServer": "Do máy chủ thư lưu",
+    "sentByApp": "Do Foxalora lưu",
+    "lockNote": "Hoàn tất sẽ lưu các cài đặt này và khóa vĩnh viễn trang thiết lập.",
+    "finish": "Hoàn tất thiết lập"
+  },
+  "explain": {
+    "ssrfBlocked": "Tên máy chủ này trỏ đến một địa chỉ riêng hoặc địa chỉ dành riêng. Nếu máy chủ thư của bạn thật sự nằm trong mạng riêng, hãy bật \"Máy chủ thư nằm trong mạng riêng\" trong mục Nâng cao.",
+    "dns": "Không tìm thấy tên máy chủ. Hãy kiểm tra chính tả và bản ghi DNS.",
+    "refused": "Kết nối bị từ chối trên cổng này. Hãy kiểm tra xem dịch vụ có đang chạy và cổng có mở không.",
+    "timeout": "Máy chủ không phản hồi. Có thể tường lửa đang chặn cổng này, hoặc cài đặt bảo mật không khớp với cổng.",
+    "certExpired": "Chứng chỉ TLS của máy chủ đã hết hạn.",
+    "certUntrusted": "Chứng chỉ TLS của máy chủ không được tin cậy (tự ký hoặc thiếu chứng chỉ trung gian). Hãy dùng chứng chỉ từ một tổ chức phát hành công cộng như Let's Encrypt.",
+    "certAltname": "Chứng chỉ TLS dành cho một tên máy chủ khác. Hãy nhập đúng tên ghi trên chứng chỉ.",
+    "noStarttls": "Máy chủ không hỗ trợ STARTTLS trên cổng này. Hãy thử SSL/TLS.",
+    "handshake": "Bắt tay TLS không thành công. Hãy kiểm tra xem cài đặt bảo mật có khớp với cổng không.",
+    "auth": "Đã kết nối được đến máy chủ, nhưng hộp thư thử không đăng nhập được. Hãy kiểm tra địa chỉ và mật khẩu của hộp thư đó.",
+    "couldNotConnect": "Không thể kết nối ({{reason}}).",
+    "unknownError": "lỗi không xác định"
+  }
+}

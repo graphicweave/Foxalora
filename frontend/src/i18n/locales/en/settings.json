@@ -1,0 +1,125 @@
+{
+  "nav": {
+    "title": "Settings",
+    "sections": "Settings sections",
+    "back": "Back to settings",
+    "about": "About $t(common:appName)"
+  },
+  "sections": {
+    "general": { "label": "General", "hint": "Your name and time zone" },
+    "appearance": { "label": "Appearance", "hint": "Theme and list density" },
+    "signatures": { "label": "Signatures", "hint": "Added to the messages you write" }
+  },
+  "general": {
+    "name": {
+      "title": "Display name",
+      "hint": "Shown to people you write to, next to your address.",
+      "placeholder": "Your name",
+      "invalid": "Leave out < > and \" so the name cannot look like another address.",
+      "saved": "Display name saved.",
+      "recipientsSee": "Recipients see:"
+    },
+    "language": {
+      "title": "Language",
+      "hint": "The language of buttons, menus and messages. Your emails are never translated.",
+      "saved": "Language saved."
+    },
+    "timeZone": {
+      "title": "Time zone",
+      "hint": "Used for the dates and times shown in your mail.",
+      "saved": "Time zone saved.",
+      "automatic": "Automatic (this device: {{zone}})"
+    },
+    "suggestions": {
+      "title": "Address suggestions",
+      "hint": "While you type a recipient, Foxalora suggests your contacts and the addresses you have written to before. Only the address is kept, never the message.",
+      "remember": "Remember the addresses I write to",
+      "enabled": "Addresses you write to will be suggested.",
+      "disabled": "New addresses will not be remembered.",
+      "clear": "Clear address history",
+      "clearTitle": "Clear the address history?",
+      "clearMessage": "Addresses you have written to are no longer suggested. Your contacts are kept.",
+      "clearConfirm": "Clear history",
+      "cleared": "Address history cleared."
+    },
+    "guide": {
+      "title": "Getting started",
+      "hint": "A short tour of the main parts of $t(common:appName).",
+      "show": "Show the welcome guide again"
+    },
+    "reset": {
+      "title": "Reset settings",
+      "hint": "Puts name, time zone, theme and density back to the defaults. Signatures and contacts are kept.",
+      "confirmTitle": "Reset your settings?",
+      "confirmMessage": "Name, time zone, theme, density and suggestion settings go back to the defaults. Contacts and signatures are kept.",
+      "confirmLabel": "Reset settings",
+      "done": "Settings reset.",
+      "button": "Reset to defaults"
+    }
+  },
+  "appearance": {
+    "theme": {
+      "title": "Theme",
+      "saved": "Theme saved.",
+      "system": "System",
+      "systemHint": "Follows your device",
+      "light": "Light",
+      "lightHint": "Light background",
+      "dark": "Dark",
+      "darkHint": "Dark background"
+    },
+    "density": {
+      "title": "Message list density",
+      "label": "Density",
+      "saved": "Density saved.",
+      "comfortable": "Comfortable",
+      "comfortableHint": "Sender pictures and more space",
+      "compact": "Compact",
+      "compactHint": "More messages on screen"
+    }
+  },
+  "signatures": {
+    "title": "Your signatures",
+    "hint": "The default signature is added to new messages, replies and forwards. You can switch or remove it while writing.",
+    "new": "New signature",
+    "empty": "No signatures yet",
+    "default": "Default",
+    "defaultName": "Default",
+    "emptyPreview": "(empty)",
+    "images_one": "{{count}} image",
+    "images_other": "{{count}} images",
+    "makeDefault": "Make default",
+    "madeDefault": "“{{name}}” is now the default.",
+    "deleteTitle": "Delete the signature “{{name}}”?",
+    "deleteMessage": "Messages you already sent are not changed.",
+    "deleteConfirm": "Delete signature",
+    "deleted": "Signature deleted.",
+    "form": {
+      "newTitle": "New signature",
+      "editTitle": "Edit signature",
+      "name": "Name",
+      "namePlaceholder": "For example: Work",
+      "signature": "Signature",
+      "contentHint": "Text, formatting, links and up to 3 images such as your logo (PNG, JPEG or GIF, 64 KB each). Images are sent with each message, so they show without loading anything from the internet.",
+      "makeDefault": "Add this signature to new messages",
+      "nameRequired": "Give the signature a name.",
+      "saved": "Signature saved.",
+      "save": "Save signature"
+    }
+  },
+  "editor": {
+    "placeholder": "Your name, role, phone number…",
+    "label": "Signature",
+    "toolbarLabel": "Signature formatting",
+    "addImage": "Add an image, such as your logo (PNG, JPEG or GIF, up to {{max}} KB)",
+    "imageType": "Use a PNG, JPEG or GIF image. Other formats do not show in every mail app.",
+    "imageTooBig": "This image is {{size}} KB. Signature images can be up to {{max}} KB. Try a smaller version of your logo.",
+    "imageCount_one": "A signature can have up to {{count}} image.",
+    "imageCount_other": "A signature can have up to {{count}} images."
+  },
+  "about": {
+    "version": "Version 0.1 (prototype)",
+    "privacy": "Your mail stays on your hosting provider’s server. Foxalora reads it when you open it and does not keep a copy.",
+    "licence": "Free software under the GNU General Public License v3 or later, with an exception for skins and plugins."
+  }
+}

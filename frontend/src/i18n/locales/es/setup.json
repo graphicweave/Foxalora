@@ -1,0 +1,160 @@
+{
+  "tagline": "Configuración inicial",
+  "continue": "Continuar",
+  "steps": {
+    "ariaLabel": "Pasos de la configuración",
+    "check": "Comprobación",
+    "administrator": "Administrador",
+    "mailServer": "Servidor de correo",
+    "domains": "Dominios",
+    "finish": "Finalizar"
+  },
+  "closed": {
+    "title": "La configuración no está disponible",
+    "body": "La configuración ya se completó, o este enlace no es el de este servidor.",
+    "hint": "Para volver a ver el enlace, ejecuta <cmd>grep SETUP_TOKEN deploy/.env</cmd> en el servidor y abre <url>https://{{host}}/setup#token=</url> seguido del valor.",
+    "goToWebmail": "Ir al webmail"
+  },
+  "link": {
+    "title": "Abre tu enlace de configuración",
+    "intro": "El instalador imprimió un enlace de configuración que termina en <c>#token=…</c>. Pégalo aquí.",
+    "label": "Enlace de configuración",
+    "invalid": "Eso no es un enlace de configuración."
+  },
+  "done": {
+    "title": "Foxalora está listo",
+    "locked": "La configuración se completó y esta página de configuración quedó bloqueada.",
+    "signInIntro": "Tus clientes pueden iniciar sesión con su dirección de correo y contraseña habituales en:",
+    "domains": "Dominios: {{domains}}",
+    "mailServer": "Servidor de correo: {{host}}",
+    "administrator": "Administrador: {{email}}",
+    "adminCliNote": "La consola de administración aún no existe. Hasta entonces, agrega servidores y dominios en el servidor con <cmd>./deploy/cli.sh</cmd> (consulta docs/runbooks/install.md).",
+    "openWebmail": "Abrir webmail"
+  },
+  "check": {
+    "title": "Comprobar la instalación",
+    "intro": "Foxalora comprueba que todo lo que inició el instalador esté funcionando.",
+    "checking": "Comprobando…",
+    "statusOk": "Correcto",
+    "statusWarn": "Advertencia",
+    "statusFail": "Problema",
+    "checkAgain": "Comprobar de nuevo",
+    "fixAndRetry": "Corrige los problemas marcados arriba y vuelve a comprobar."
+  },
+  "admin": {
+    "title": "Tu empresa y administrador",
+    "companyName": "Nombre de la empresa",
+    "companyPlaceholder": "HostCo Ltd",
+    "email": "Correo del administrador",
+    "password": "Contraseña",
+    "repeatPassword": "Repite la contraseña",
+    "passwordHint": "Al menos 12 caracteres. Una frase corta es fácil de recordar y difícil de adivinar. Esta cuenta es para la consola de administración, no para leer correo.",
+    "errors": {
+      "tooShort": "La contraseña debe tener al menos 12 caracteres.",
+      "mismatch": "Las dos contraseñas no coinciden.",
+      "equalsEmail": "La contraseña no puede ser la dirección de correo."
+    }
+  },
+  "server": {
+    "title": "Tu servidor de correo",
+    "intro": "El servidor IMAP y SMTP donde están los buzones de tus clientes. Foxalora se conecta a él; no almacena correo.",
+    "imapLabel": "Servidor IMAP (entrante)",
+    "securityLabel": "Seguridad",
+    "imapModes": {
+      "993-tls": "SSL/TLS, puerto 993 (recomendado)",
+      "143-starttls": "STARTTLS, puerto 143"
+    },
+    "smtpSame": "El correo saliente (SMTP) usa el mismo servidor",
+    "smtpLabel": "Servidor SMTP (saliente)",
+    "smtpSecurityLabel": "Seguridad SMTP",
+    "smtpModes": {
+      "465-tls": "SSL/TLS, puerto 465",
+      "587-starttls": "STARTTLS, puerto 587 (recomendado)",
+      "25-starttls": "STARTTLS, puerto 25"
+    },
+    "advanced": "Avanzado",
+    "allowPrivate": "El servidor de correo está en una red privada (10.x, 192.168.x, la misma máquina)",
+    "savesSent": "El servidor guarda por sí mismo el correo enviado (Gmail, Microsoft 365)",
+    "test": {
+      "legend": "Probar la conexión",
+      "hint": "Opcional: inicia sesión con cualquier buzón real de este servidor para probar también el inicio de sesión. La contraseña se usa una vez y no se guarda.",
+      "mailbox": "Buzón de prueba",
+      "password": "Su contraseña",
+      "run": "Probar conexión",
+      "running": "Probando…",
+      "targetImap": "IMAP {{host}}:{{port}}",
+      "targetSmtp": "SMTP {{host}}:{{port}}",
+      "okSignedIn": "Conexión segura e inicio de sesión correctos.",
+      "okCertValid": "Conexión segura; certificado válido.",
+      "stale": "La configuración cambió desde la última prueba. Prueba de nuevo."
+    },
+    "smtpHint": {
+      "withGuess": "IMAP funciona pero SMTP no en <hl>{{host}}</hl>. Muchos proveedores usan otro servidor para el correo saliente, por ejemplo <hl>{{guess}}</hl>.",
+      "noGuess": "IMAP funciona pero SMTP no en <hl>{{host}}</hl>. Muchos proveedores usan otro servidor para el correo saliente.",
+      "useGuess": "Usar {{guess}}",
+      "enterDifferent": "Escribir otro servidor SMTP"
+    },
+    "savesSentHint": {
+      "body": "{{name}} guarda por sí mismo el correo enviado. Sin esta opción, cada mensaje enviado aparece dos veces en Enviados.",
+      "turnOn": "Activar \"el servidor guarda por sí mismo el correo enviado\""
+    },
+    "skip": {
+      "imap": "Continuar de todos modos. Los clientes no podrán iniciar sesión hasta que esto se corrija.",
+      "smtp": "Continuar de todos modos. Los clientes no podrán enviar correo hasta que esto se corrija.",
+      "both": "Continuar de todos modos. Los clientes no podrán iniciar sesión ni enviar correo hasta que esto se corrija."
+    },
+    "errors": {
+      "testFirst": "Primero prueba la conexión.",
+      "stale": "La configuración cambió desde la última prueba. Vuelve a probar la conexión.",
+      "failed": "La prueba de conexión falló. Corrige la configuración y prueba de nuevo, o marca \"Continuar de todos modos\"."
+    }
+  },
+  "domains": {
+    "title": "Dominios de correo",
+    "intro": "Los clientes cuya dirección termina en uno de estos dominios inician sesión a través de <hl>{{host}}</hl>. Uno por línea. Puedes agregar más después.",
+    "label": "Dominios",
+    "count_one": "{{count}} dominio",
+    "count_other": "{{count}} dominios",
+    "notValidSuffix": "; no válidos: {{list}}",
+    "errors": {
+      "empty": "Agrega al menos un dominio de correo.",
+      "invalid": "Dominio no válido: {{list}}"
+    }
+  },
+  "review": {
+    "title": "Revisar y finalizar",
+    "company": "Empresa",
+    "administrator": "Administrador",
+    "imap": "IMAP",
+    "smtp": "SMTP",
+    "connectionTest": "Prueba de conexión",
+    "sentMail": "Correo enviado",
+    "domains": "Dominios",
+    "tls": "SSL/TLS",
+    "starttls": "STARTTLS",
+    "testPassed": "Correcta",
+    "testFailed": {
+      "imap": "Falló: IMAP",
+      "smtp": "Falló: SMTP (el envío no funcionará)",
+      "both": "Falló: IMAP y SMTP (el envío no funcionará)"
+    },
+    "sentByServer": "Lo guarda el servidor de correo",
+    "sentByApp": "Lo guarda Foxalora",
+    "lockNote": "Al finalizar, esta configuración se guarda y esta página de configuración se bloquea para siempre.",
+    "finish": "Finalizar configuración"
+  },
+  "explain": {
+    "ssrfBlocked": "Este nombre de host apunta a una dirección privada o reservada. Si tu servidor de correo realmente está en tu red privada, activa \"El servidor de correo está en una red privada\" en Avanzado.",
+    "dns": "No se encontró el nombre de host. Revisa la ortografía y el registro DNS.",
+    "refused": "Conexión rechazada en este puerto. Comprueba que el servicio esté en ejecución y que el puerto esté abierto.",
+    "timeout": "El servidor no respondió. Puede que un firewall esté bloqueando este puerto, o que la opción de seguridad no coincida con el puerto.",
+    "certExpired": "El certificado TLS del servidor expiró.",
+    "certUntrusted": "El certificado TLS del servidor no es de confianza (es autofirmado o le falta su certificado intermedio). Usa un certificado de una autoridad pública como Let's Encrypt.",
+    "certAltname": "El certificado TLS es para otro nombre de host. Escribe el nombre que figura en el certificado.",
+    "noStarttls": "El servidor no ofrece STARTTLS en este puerto. Prueba con SSL/TLS.",
+    "handshake": "Falló el protocolo de enlace TLS. Comprueba que la opción de seguridad coincida con el puerto.",
+    "auth": "Se llegó al servidor, pero el buzón de prueba no pudo iniciar sesión. Revisa su dirección y contraseña.",
+    "couldNotConnect": "No se pudo conectar ({{reason}}).",
+    "unknownError": "error desconocido"
+  }
+}

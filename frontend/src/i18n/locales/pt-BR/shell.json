@@ -1,0 +1,44 @@
+{
+  "rail": {
+    "skipToMain": "Pular para o conteúdo principal",
+    "mainNav": "Principal",
+    "goToInbox": "Ir para sua caixa de entrada",
+    "compose": "Escrever",
+    "composeTip": "Escrever um novo e-mail",
+    "mail": "E-mail",
+    "mailTip": "Sua caixa de entrada e suas pastas",
+    "contacts": "Contatos",
+    "contactsTip": "Pessoas para quem você escreve",
+    "settings": "Configurações",
+    "settingsTip": "Seu nome, assinatura, tema e mais",
+    "help": "Ajuda",
+    "helpTip": "Mostrar um tour rápido pelo Foxalora Mail",
+    "lightMode": "Modo claro",
+    "lightModeTip": "Mudar para um fundo claro",
+    "darkMode": "Modo escuro",
+    "darkModeTip": "Mudar para um fundo escuro, mais confortável para os olhos à noite",
+    "about": "Sobre",
+    "aboutTip": "Versão, licença e privacidade",
+    "signOut": "Sair",
+    "signOutTip": "Sair da sua caixa de e-mail neste dispositivo"
+  },
+  "send": {
+    "sent": "Mensagem enviada.",
+    "sentCopyFailed": "Mensagem enviada, mas não foi possível salvar uma cópia em Enviados.",
+    "sentNoSentFolder": "Mensagem enviada. Seu servidor de e-mail não tem pasta Enviados, então nenhuma cópia foi guardada."
+  },
+  "login": {
+    "intro": "Faça login com seu endereço de e-mail e senha.",
+    "emailLabel": "Endereço de e-mail",
+    "passwordLabel": "Senha",
+    "showPassword": "Mostrar senha",
+    "hidePassword": "Ocultar senha",
+    "signIn": "Fazer login",
+    "signingIn": "Fazendo login…",
+    "forgotPassword": "Esqueceu sua senha? Entre em contato com seu provedor de hospedagem.",
+    "failed": "Falha no login"
+  },
+  "toasts": {
+    "dismiss": "Dispensar mensagem"
+  }
+}

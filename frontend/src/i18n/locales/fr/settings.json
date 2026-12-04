@@ -1,0 +1,125 @@
+{
+  "nav": {
+    "title": "Paramètres",
+    "sections": "Sections des paramètres",
+    "back": "Retour aux paramètres",
+    "about": "À propos de $t(common:appName)"
+  },
+  "sections": {
+    "general": { "label": "Général", "hint": "Votre nom et votre fuseau horaire" },
+    "appearance": { "label": "Apparence", "hint": "Thème et densité de la liste" },
+    "signatures": { "label": "Signatures", "hint": "Ajoutées aux messages que vous écrivez" }
+  },
+  "general": {
+    "name": {
+      "title": "Nom à afficher",
+      "hint": "Visible par vos destinataires, à côté de votre adresse.",
+      "placeholder": "Votre nom",
+      "invalid": "N'utilisez pas < > ni \" afin que le nom ne puisse pas ressembler à une autre adresse.",
+      "saved": "Nom enregistré.",
+      "recipientsSee": "Les destinataires voient :"
+    },
+    "language": {
+      "title": "Langue",
+      "hint": "La langue des boutons, des menus et des messages de l'application. Vos e-mails ne sont jamais traduits.",
+      "saved": "Langue enregistrée."
+    },
+    "timeZone": {
+      "title": "Fuseau horaire",
+      "hint": "Utilisé pour les dates et heures affichées dans vos messages.",
+      "saved": "Fuseau horaire enregistré.",
+      "automatic": "Automatique (cet appareil : {{zone}})"
+    },
+    "suggestions": {
+      "title": "Suggestions d'adresses",
+      "hint": "Pendant que vous saisissez un destinataire, Foxalora suggère vos contacts et les adresses auxquelles vous avez déjà écrit. Seule l'adresse est conservée, jamais le message.",
+      "remember": "Mémoriser les adresses auxquelles j'écris",
+      "enabled": "Les adresses auxquelles vous écrivez seront suggérées.",
+      "disabled": "Les nouvelles adresses ne seront pas mémorisées.",
+      "clear": "Effacer l'historique des adresses",
+      "clearTitle": "Effacer l'historique des adresses ?",
+      "clearMessage": "Les adresses auxquelles vous avez écrit ne seront plus suggérées. Vos contacts sont conservés.",
+      "clearConfirm": "Effacer l'historique",
+      "cleared": "Historique des adresses effacé."
+    },
+    "guide": {
+      "title": "Premiers pas",
+      "hint": "Une courte visite des principales parties de $t(common:appName).",
+      "show": "Revoir le guide de bienvenue"
+    },
+    "reset": {
+      "title": "Réinitialiser les paramètres",
+      "hint": "Rétablit les valeurs par défaut du nom, du fuseau horaire, du thème et de la densité. Les signatures et les contacts sont conservés.",
+      "confirmTitle": "Réinitialiser vos paramètres ?",
+      "confirmMessage": "Le nom, le fuseau horaire, le thème, la densité et les réglages de suggestions retrouvent leurs valeurs par défaut. Les contacts et les signatures sont conservés.",
+      "confirmLabel": "Réinitialiser les paramètres",
+      "done": "Paramètres réinitialisés.",
+      "button": "Rétablir les valeurs par défaut"
+    }
+  },
+  "appearance": {
+    "theme": {
+      "title": "Thème",
+      "saved": "Thème enregistré.",
+      "system": "Système",
+      "systemHint": "Suit votre appareil",
+      "light": "Clair",
+      "lightHint": "Fond clair",
+      "dark": "Sombre",
+      "darkHint": "Fond sombre"
+    },
+    "density": {
+      "title": "Densité de la liste des messages",
+      "label": "Densité",
+      "saved": "Densité enregistrée.",
+      "comfortable": "Confortable",
+      "comfortableHint": "Photos des expéditeurs et plus d'espace",
+      "compact": "Compacte",
+      "compactHint": "Plus de messages à l'écran"
+    }
+  },
+  "signatures": {
+    "title": "Vos signatures",
+    "hint": "La signature par défaut est ajoutée aux nouveaux messages, aux réponses et aux transferts. Vous pouvez en changer ou la retirer pendant la rédaction.",
+    "new": "Nouvelle signature",
+    "empty": "Aucune signature pour le moment",
+    "default": "Par défaut",
+    "defaultName": "Par défaut",
+    "emptyPreview": "(vide)",
+    "images_one": "{{count}} image",
+    "images_other": "{{count}} images",
+    "makeDefault": "Définir par défaut",
+    "madeDefault": "« {{name}} » est désormais la signature par défaut.",
+    "deleteTitle": "Supprimer la signature « {{name}} » ?",
+    "deleteMessage": "Les messages déjà envoyés ne sont pas modifiés.",
+    "deleteConfirm": "Supprimer la signature",
+    "deleted": "Signature supprimée.",
+    "form": {
+      "newTitle": "Nouvelle signature",
+      "editTitle": "Modifier la signature",
+      "name": "Nom",
+      "namePlaceholder": "Par exemple : Travail",
+      "signature": "Signature",
+      "contentHint": "Texte, mise en forme, liens et jusqu'à 3 images, comme votre logo (PNG, JPEG ou GIF, 64 Ko chacune). Les images sont envoyées avec chaque message : elles s'affichent donc sans rien charger depuis Internet.",
+      "makeDefault": "Ajouter cette signature aux nouveaux messages",
+      "nameRequired": "Donnez un nom à la signature.",
+      "saved": "Signature enregistrée.",
+      "save": "Enregistrer la signature"
+    }
+  },
+  "editor": {
+    "placeholder": "Votre nom, votre fonction, votre numéro de téléphone…",
+    "label": "Signature",
+    "toolbarLabel": "Mise en forme de la signature",
+    "addImage": "Ajouter une image, comme votre logo (PNG, JPEG ou GIF, jusqu'à {{max}} Ko)",
+    "imageType": "Utilisez une image PNG, JPEG ou GIF. Les autres formats ne s'affichent pas dans toutes les applications de messagerie.",
+    "imageTooBig": "Cette image fait {{size}} Ko. Les images de signature peuvent faire jusqu'à {{max}} Ko. Essayez une version plus petite de votre logo.",
+    "imageCount_one": "Une signature peut contenir au maximum {{count}} image.",
+    "imageCount_other": "Une signature peut contenir au maximum {{count}} images."
+  },
+  "about": {
+    "version": "Version 0.1 (prototype)",
+    "privacy": "Vos messages restent sur le serveur de votre hébergeur. Foxalora les lit quand vous les ouvrez et n'en conserve pas de copie.",
+    "licence": "Logiciel libre sous licence GNU General Public License v3 ou ultérieure, avec une exception pour les habillages (skins) et les plugins."
+  }
+}

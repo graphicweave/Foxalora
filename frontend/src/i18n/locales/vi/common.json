@@ -1,0 +1,23 @@
+{
+  "appName": "Foxalora Mail",
+  "loading": "Đang tải…",
+  "cancel": "Hủy",
+  "close": "Đóng",
+  "save": "Lưu",
+  "saving": "Đang lưu…",
+  "saved": "Đã lưu.",
+  "delete": "Xóa",
+  "edit": "Chỉnh sửa",
+  "back": "Quay lại",
+  "rename": "Đổi tên",
+  "remove": "Xóa bỏ",
+  "search": "Tìm kiếm",
+  "clearSearch": "Xóa tìm kiếm",
+  "previousPage": "Trang trước",
+  "nextPage": "Trang sau",
+  "firstPage": "Trang đầu",
+  "lastPage": "Trang cuối",
+  "pages": "Trang",
+  "noSubject": "(không có chủ đề)",
+  "genericError": "Đã xảy ra lỗi. Hãy thử lại."
+}

@@ -1,0 +1,44 @@
+{
+  "rail": {
+    "skipToMain": "Hoppa till huvudinnehållet",
+    "mainNav": "Huvudnavigering",
+    "goToInbox": "Gå till inkorgen",
+    "compose": "Skriv",
+    "composeTip": "Skriv ett nytt e-postmeddelande",
+    "mail": "E-post",
+    "mailTip": "Din inkorg och dina mappar",
+    "contacts": "Kontakter",
+    "contactsTip": "Personer du skriver till",
+    "settings": "Inställningar",
+    "settingsTip": "Ditt namn, din signatur, ditt tema med mera",
+    "help": "Hjälp",
+    "helpTip": "Visa en kort rundtur i Foxalora Mail",
+    "lightMode": "Ljust läge",
+    "lightModeTip": "Byt till ljus bakgrund",
+    "darkMode": "Mörkt läge",
+    "darkModeTip": "Byt till mörk bakgrund, skonsammare för ögonen på kvällen",
+    "about": "Om",
+    "aboutTip": "Version, licens och integritet",
+    "signOut": "Logga ut",
+    "signOutTip": "Logga ut från din brevlåda på den här enheten"
+  },
+  "send": {
+    "sent": "Meddelandet skickades.",
+    "sentCopyFailed": "Meddelandet skickades, men en kopia kunde inte sparas i Skickat.",
+    "sentNoSentFolder": "Meddelandet skickades. Din e-postserver har ingen Skickat-mapp, så ingen kopia behölls."
+  },
+  "login": {
+    "intro": "Logga in med din e-postadress och ditt lösenord.",
+    "emailLabel": "E-postadress",
+    "passwordLabel": "Lösenord",
+    "showPassword": "Visa lösenord",
+    "hidePassword": "Dölj lösenord",
+    "signIn": "Logga in",
+    "signingIn": "Loggar in…",
+    "forgotPassword": "Glömt lösenordet? Kontakta ditt webbhotell.",
+    "failed": "Inloggningen misslyckades"
+  },
+  "toasts": {
+    "dismiss": "Stäng meddelandet"
+  }
+}

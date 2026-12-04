@@ -1,0 +1,21 @@
+{
+  "internal_error": "Bir sorun oluştu. Tekrar deneyin.",
+  "unauthorized": "Oturum açılamadı. E-posta adresinizi ve şifrenizi kontrol edin.",
+  "forbidden": "İstek reddedildi. Sayfayı yeniden yükleyip tekrar deneyin.",
+  "not_found": "Bulunamadı.",
+  "payload_too_large": "Bu, gönderilemeyecek kadar büyük.",
+  "rate_limited": "Çok fazla deneme yapıldı. Daha sonra tekrar deneyin.",
+  "bad_host": "Bilinmeyen sunucu.",
+  "cross_site": "Siteler arası istek reddedildi.",
+  "folder_not_found": "Klasör posta sunucusunda bulunamadı.",
+  "folder_reset": "Bu klasör posta sunucusunda sıfırlandı. İleti listesini yeniden yükleyin.",
+  "message_too_large": "Bu ileti indirilemeyecek kadar büyük.",
+  "mail_auth_failed": "Posta sunucusu bu oturum açma bilgilerini artık kabul etmiyor. Yeniden oturum açın.",
+  "mail_server_tls_error": "Posta sunucusuyla güvenli bağlantı kurulamadı.",
+  "mail_server_timeout": "Posta sunucusu zamanında yanıt vermedi.",
+  "mail_server_unavailable": "Posta sunucusuna ulaşılamadı.",
+  "recipient_rejected": "Posta sunucusu bir veya daha fazla alıcıyı reddetti.",
+  "message_rejected": "Posta sunucusu iletiyi reddetti.",
+  "mail_protocol_error": "Posta sunucusu isteği reddetti.",
+  "mail_error": "Posta sunucusuyla iletişimde bir sorun oluştu."
+}

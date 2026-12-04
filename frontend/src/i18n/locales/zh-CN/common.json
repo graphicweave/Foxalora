@@ -1,0 +1,23 @@
+{
+  "appName": "Foxalora Mail",
+  "loading": "正在加载…",
+  "cancel": "取消",
+  "close": "关闭",
+  "save": "保存",
+  "saving": "正在保存…",
+  "saved": "已保存。",
+  "delete": "删除",
+  "edit": "编辑",
+  "back": "返回",
+  "rename": "重命名",
+  "remove": "移除",
+  "search": "搜索",
+  "clearSearch": "清除搜索",
+  "previousPage": "上一页",
+  "nextPage": "下一页",
+  "firstPage": "第一页",
+  "lastPage": "最后一页",
+  "pages": "页",
+  "noSubject": "（无主题）",
+  "genericError": "出了点问题，请重试。"
+}

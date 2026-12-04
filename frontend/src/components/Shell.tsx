@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { api, type Preferences, type SignatureRecord } from '../api';
+import { applyLanguage } from '../i18n/language';
 import { setDisplayTimeZone } from '../mail/format';
 import { Icon, Logo } from '../ui/icons';
 import { DEFAULT_PREFS, PrefsContext } from '../ui/prefs-context';
@@ -16,6 +18,7 @@ export type View = 'mail' | 'contacts' | 'settings';
 
 /** Signed-in app: the rail, the current view, and the compose window shared by all views. */
 export default function Shell({ email, onLogout }: { email: string; onLogout: () => void }) {
+  const { t } = useTranslation('shell');
   const toast = useToast();
   const [view, setView] = useState<View>('mail');
   const [prefs, setPrefs] = useState<Preferences>(DEFAULT_PREFS);
@@ -27,6 +30,7 @@ export default function Shell({ email, onLogout }: { email: string; onLogout: ()
 
   const apply = useCallback((p: Preferences) => {
     applyTheme(p.theme);
+    applyLanguage(p.language);
     setDisplayTimeZone(p.timeZone);
     setPrefs(p);
   }, []);
@@ -91,28 +95,39 @@ export default function Shell({ email, onLogout }: { email: string; onLogout: ()
   return (
     <PrefsContext.Provider value={prefsState}>
       <div className={`app ${prefs.density === 'compact' ? 'compact' : ''}`}>
-        <a className="skip-link" href="#main">Skip to main content</a>
-        <nav className="rail" aria-label="Main">
-          <div className="rail-logo"><Logo size={34} /></div>
-          <button type="button" className="rail-btn compose" data-guide="compose" data-tip="Write a new email" onClick={() => setCompose({})}>
-            <span className="rail-icon">{Icon.compose}</span>Compose
+        <a className="skip-link" href="#main">{t('rail.skipToMain')}</a>
+        <nav className="rail" aria-label={t('rail.mainNav')}>
+          <button
+            type="button"
+            className="rail-logo"
+            aria-label={t('rail.goToInbox')}
+            data-tip={t('rail.goToInbox')}
+            onClick={() => {
+              setView('mail');
+              setMailVersion((v) => v + 1); // refresh the list when already on mail
+            }}
+          >
+            <Logo size={34} />
           </button>
-          {nav('mail', 'Mail', Icon.mail, 'Your inbox and folders')}
-          {nav('contacts', 'Contacts', Icon.contacts, 'People you write to')}
-          {nav('settings', 'Settings', Icon.settings, 'Your name, signature, theme and more')}
+          <button type="button" className="rail-btn compose" data-guide="compose" data-tip={t('rail.composeTip')} onClick={() => setCompose({})}>
+            <span className="rail-icon">{Icon.compose}</span>{t('rail.compose')}
+          </button>
+          {nav('mail', t('rail.mail'), Icon.mail, t('rail.mailTip'))}
+          {nav('contacts', t('rail.contacts'), Icon.contacts, t('rail.contactsTip'))}
+          {nav('settings', t('rail.settings'), Icon.settings, t('rail.settingsTip'))}
           <span className="grow" />
-          <button type="button" className="rail-btn secondary" data-tip="Show a short tour of Foxalora Mail" onClick={startGuide}>
-            <span className="rail-icon">{Icon.help}</span>Help
+          <button type="button" className="rail-btn secondary" data-tip={t('rail.helpTip')} onClick={startGuide}>
+            <span className="rail-icon">{Icon.help}</span>{t('rail.help')}
           </button>
-          <button type="button" className="rail-btn secondary" data-tip={dark ? 'Switch to a light background' : 'Switch to a dark background, easier on the eyes at night'} onClick={toggleTheme}>
+          <button type="button" className="rail-btn secondary" data-tip={dark ? t('rail.lightModeTip') : t('rail.darkModeTip')} onClick={toggleTheme}>
             <span className="rail-icon">{dark ? Icon.sun : Icon.moon}</span>
-            {dark ? 'Light mode' : 'Dark mode'}
+            {dark ? t('rail.lightMode') : t('rail.darkMode')}
           </button>
-          <button type="button" className="rail-btn secondary" data-tip="Version, licence and privacy" onClick={() => setAbout(true)}>
-            <span className="rail-icon">{Icon.info}</span>About
+          <button type="button" className="rail-btn secondary" data-tip={t('rail.aboutTip')} onClick={() => setAbout(true)}>
+            <span className="rail-icon">{Icon.info}</span>{t('rail.about')}
           </button>
-          <button type="button" className="rail-btn danger" data-tip="Sign out of your mailbox on this device" onClick={onLogout}>
-            <span className="rail-icon">{Icon.power}</span>Sign out
+          <button type="button" className="rail-btn danger" data-tip={t('rail.signOutTip')} onClick={onLogout}>
+            <span className="rail-icon">{Icon.power}</span>{t('rail.signOut')}
           </button>
         </nav>
 
@@ -131,9 +146,9 @@ export default function Shell({ email, onLogout }: { email: string; onLogout: ()
             }}
             onSent={(sentCopy) => {
               // The message was delivered in every case; only the Sent copy can differ.
-              if (sentCopy === 'failed') toast('info', 'Message sent, but a copy could not be saved in Sent.');
-              else if (sentCopy === 'no_folder') toast('info', 'Message sent. Your mail server has no Sent folder, so no copy was kept.');
-              else toast('success', 'Message sent.');
+              if (sentCopy === 'failed') toast('info', t('send.sentCopyFailed'));
+              else if (sentCopy === 'no_folder') toast('info', t('send.sentNoSentFolder'));
+              else toast('success', t('send.sent'));
               setMailVersion((v) => v + 1);
             }}
             onDraftSaved={() => setMailVersion((v) => v + 1)}

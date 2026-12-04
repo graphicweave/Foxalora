@@ -1,0 +1,209 @@
+{
+  "folders": {
+    "pane": "Dossiers",
+    "inbox": "Boîte de réception",
+    "drafts": "Brouillons",
+    "sent": "Messages envoyés",
+    "archive": "Archives",
+    "junk": "Spam",
+    "trash": "Corbeille",
+    "starred": "Messages suivis",
+    "allMail": "Tous les messages",
+    "unread_one": "{{count}} non lu",
+    "unread_other": "{{count}} non lus"
+  },
+  "folderActions": {
+    "new": "Nouveau dossier",
+    "newTip": "Créez un dossier pour trier vos messages",
+    "close": "Fermer les dossiers",
+    "show": "Afficher les dossiers",
+    "hideInside": "Masquer les dossiers contenus dans {{name}}",
+    "showInside": "Afficher les dossiers contenus dans {{name}}"
+  },
+  "folderMenu": {
+    "optionsFor": "Options du dossier {{name}}",
+    "options": "Options du dossier",
+    "newInside": "Nouveau dossier à l'intérieur",
+    "deleteFolder": "Supprimer le dossier"
+  },
+  "folderDialog": {
+    "newInside": "Nouveau dossier dans {{name}}",
+    "hint": "Les dossiers vous aident à trier vos messages. Faites glisser des messages sur un dossier pour les y déplacer.",
+    "create": "Créer le dossier",
+    "renameTitle": "Renommer « {{name}} »",
+    "nameLabel": "Nom du dossier",
+    "namePlaceholder": "Par exemple : Travail",
+    "nameRequired": "Donnez un nom au dossier.",
+    "invalidChars": "Les noms de dossier ne peuvent pas contenir {{chars}}/, *, %, \" ni \\."
+  },
+  "deleteFolder": {
+    "title": "Supprimer le dossier « {{name}} » ?",
+    "message_one": "Il contient {{count}} message, qui sera également supprimé. Cette action est irréversible.",
+    "message_other": "Il contient {{count}} messages, qui seront également supprimés. Cette action est irréversible.",
+    "messageEmpty": "Cette action est irréversible.",
+    "confirm": "Supprimer le dossier"
+  },
+  "quota": {
+    "storage": "Stockage",
+    "storageUsed": "Espace de stockage utilisé",
+    "ofUsed": "{{used}} utilisés sur {{limit}}",
+    "ofUsedAlmostFull": "{{used}} utilisés sur {{limit}} - presque plein",
+    "usedOnly": "{{used}} utilisés"
+  },
+  "search": {
+    "inFolder": "Rechercher dans {{folder}}",
+    "allFolders": "Rechercher dans tous les dossiers",
+    "syntax": "Affinez une recherche avec from: to: subject: is:unread is:read is:starred before:2026-01-31 after:2026-01-01",
+    "scope": "Rechercher dans",
+    "all": "Tous les dossiers",
+    "truncated": "Affichage des résultats les plus pertinents. Affinez la recherche pour voir les autres."
+  },
+  "list": {
+    "region": "Messages du dossier {{folder}}",
+    "refresh": "Actualiser",
+    "refreshTip": "Rechercher les nouveaux messages",
+    "selectAll": "Sélectionner tous les messages de cette page",
+    "selectAllTip": "Tout sélectionner sur cette page",
+    "results_one": "{{count}} résultat pour « {{query}} »",
+    "results_other": "{{count}} résultats pour « {{query}} »",
+    "messages_one": "{{count}} message",
+    "messages_other": "{{count}} messages",
+    "tryAgain": "Réessayer",
+    "toPrefix": "À : {{name}}",
+    "toPrefixMore": "À : {{name}} +{{count}}",
+    "noRecipient": "(aucun destinataire)",
+    "selectMessageTo": "Sélectionner le message destiné à {{name}} : {{subject}}",
+    "selectMessageFrom": "Sélectionner le message de {{name}} : {{subject}}",
+    "hasAttachments": "Contient des pièces jointes",
+    "starred": "Suivi",
+    "unread": "Non lu",
+    "emptySearch": "Aucun message ne correspond à votre recherche",
+    "empty": "La liste est vide"
+  },
+  "pager": {
+    "range": "{{first}}–{{last}} sur {{total}}",
+    "found_one": "{{count}} message trouvé",
+    "found_other": "{{count}} messages trouvés",
+    "noMessages": "Aucun message"
+  },
+  "bulk": {
+    "toolbar": "Actions pour les messages sélectionnés",
+    "selected_one": "{{count}} sélectionné",
+    "selected_other": "{{count}} sélectionnés",
+    "clearSelection": "Annuler la sélection"
+  },
+  "actions": {
+    "restore": "Restaurer",
+    "notJunk": "Non spam",
+    "notJunkLong": "Non spam : déplacer vers la boîte de réception",
+    "markRead": "Marquer comme lu",
+    "markUnread": "Marquer comme non lu",
+    "addStar": "Activer le suivi",
+    "removeStar": "Désactiver le suivi",
+    "archive": "Archiver",
+    "junk": "Spam",
+    "moveToJunk": "Déplacer vers Spam",
+    "moveToFolder": "Déplacer vers un dossier",
+    "move": "Déplacer",
+    "mark": "Marquer",
+    "deleteForGood": "Supprimer définitivement",
+    "reply": "Répondre",
+    "replyAll": "Répondre à tous",
+    "forward": "Transférer",
+    "draft": "Brouillon",
+    "continueWriting": "Reprendre la rédaction",
+    "download": "Télécharger"
+  },
+  "tips": {
+    "restore": "Replacer ce message dans le dossier d'où il a été supprimé, ou dans la boîte de réception",
+    "continueWriting": "Ouvrir ce brouillon pour le terminer et l'envoyer",
+    "reply": "Répondre à l'expéditeur",
+    "replyAll": "Répondre à l'expéditeur et à tous les autres destinataires du message",
+    "forward": "Transmettre ce message à quelqu'un d'autre",
+    "archive": "Ranger ce message dans Archives. Vous l'y retrouverez à tout moment.",
+    "notJunk": "Ce n'est pas du spam : le déplacer vers la boîte de réception",
+    "junk": "Déplacer vers Spam (courrier indésirable)",
+    "deleteForGood": "Supprimer définitivement. Cette action est irréversible.",
+    "delete": "Déplacer vers la corbeille. Vous pourrez le restaurer plus tard.",
+    "move": "Déplacer vers un autre dossier",
+    "mark": "Marquer comme lu ou non lu, ou activer le suivi",
+    "download": "Télécharger le message complet au format .eml"
+  },
+  "reader": {
+    "region": "Message",
+    "toolbar": "Actions sur le message",
+    "backToList": "Retour à la liste",
+    "loading": "Chargement du message…",
+    "selectPrompt": "Sélectionnez un message pour le lire",
+    "tip": "Astuce : cochez plusieurs messages pour agir sur tous à la fois, ou faites-les glisser sur un dossier."
+  },
+  "confirmDelete": {
+    "title_one": "Supprimer définitivement ce message ?",
+    "title_other": "Supprimer définitivement {{count}} messages ?",
+    "message_one": "Il est déjà dans la corbeille et ne pourra donc pas être restauré.",
+    "message_other": "Ils sont déjà dans la corbeille et ne pourront donc pas être restaurés.",
+    "confirm": "Supprimer définitivement"
+  },
+  "confirmTrash": {
+    "title_one": "Déplacer ce message vers la corbeille ?",
+    "title_other": "Déplacer {{count}} messages vers la corbeille ?",
+    "message": "Vous pourrez effectuer une restauration depuis la corbeille plus tard.",
+    "confirm": "Déplacer vers la corbeille"
+  },
+  "toast": {
+    "folderChanged": "Ce dossier a changé sur le serveur. La liste a été rechargée.",
+    "restored_one": "Message restauré.",
+    "restored_other": "{{count}} messages restaurés.",
+    "updated_one": "{{count}} message mis à jour.",
+    "updated_other": "{{count}} messages mis à jour.",
+    "deletedForGood_one": "Message supprimé définitivement.",
+    "deletedForGood_other": "{{count}} messages supprimés définitivement.",
+    "movedToTrash_one": "Message déplacé vers la corbeille.",
+    "movedToTrash_other": "{{count}} messages déplacés vers la corbeille.",
+    "archived_one": "Message archivé.",
+    "archived_other": "{{count}} messages archivés.",
+    "movedToJunk_one": "Message déplacé vers Spam.",
+    "movedToJunk_other": "{{count}} messages déplacés vers Spam.",
+    "movedToInbox_one": "Message déplacé vers la boîte de réception.",
+    "movedToInbox_other": "{{count}} messages déplacés vers la boîte de réception.",
+    "movedTo_one": "Message déplacé vers {{folder}}.",
+    "movedTo_other": "{{count}} messages déplacés vers {{folder}}.",
+    "archiveCreated": "Un dossier Archives a été créé pour vous.",
+    "undo": "Annuler",
+    "restoredTo_one": "Message restauré dans {{folder}}.",
+    "restoredTo_other": "{{count}} messages restaurés dans {{folder}}.",
+    "openFolder": "Ouvrir {{folder}}",
+    "open": "Ouvrir",
+    "noInbox": "Il n'y a pas de boîte de réception où restaurer.",
+    "folderCreated": "Dossier « {{name}} » créé.",
+    "folderRenamed": "Dossier renommé en « {{name}} ».",
+    "folderDeleted": "Dossier « {{name}} » supprimé."
+  },
+  "quote": {
+    "replyHeader": "Le {{date}}, {{name}} a écrit :",
+    "someone": "quelqu'un",
+    "forwardedMessage": "---------- Message transféré ---------",
+    "from": "De : {{value}}",
+    "date": "Date : {{value}}",
+    "subject": "Objet : {{value}}",
+    "to": "À : {{value}}",
+    "cc": "Cc : {{value}}",
+    "attachmentsNote_one": "La pièce jointe d'origine n'est pas encore transférée. Téléchargez-la et joignez-la de nouveau lorsque les pièces jointes seront prises en charge.",
+    "attachmentsNote_other": "Les {{count}} pièces jointes d'origine ne sont pas encore transférées. Téléchargez-les et joignez-les de nouveau lorsque les pièces jointes seront prises en charge."
+  },
+  "message": {
+    "star": "Activer le suivi de ce message",
+    "removeStar": "Désactiver le suivi",
+    "to": "À : {{list}}",
+    "cc": "Cc : {{list}}",
+    "content": "Contenu du message",
+    "tooComplex": "La mise en forme de ce message est trop volumineuse ou trop complexe pour être affichée en toute sécurité ; il est donc affiché en texte brut.",
+    "attachments": "Pièces jointes",
+    "downloadFile": "Télécharger {{name}}",
+    "sizeB": "{{n}} o",
+    "sizeKB": "{{n}} Ko"
+  },
+  "format": {
+    "unknownSender": "(expéditeur inconnu)"
+  }
+}

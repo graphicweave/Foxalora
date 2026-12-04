@@ -1,0 +1,131 @@
+{
+  "noName": "（未命名）",
+  "labels": {
+    "email": "电子邮件",
+    "work": "工作",
+    "home": "家庭",
+    "other": "其他"
+  },
+  "list": {
+    "title": "通讯录",
+    "search": "搜索联系人",
+    "newContact": "新建联系人",
+    "foundFor_other": "找到 {{count}} 个与“{{query}}”匹配的联系人",
+    "inGroup_other": "“{{name}}”中有 {{count}} 个联系人",
+    "count_other": "{{count}} 个联系人",
+    "import": "导入联系人",
+    "importTip": "导入联系人（vCard 或 CSV）",
+    "exportAll": "导出所有联系人",
+    "exportAllTip": "导出所有联系人（vCard）",
+    "pageOf": "第 {{page}} 页，共 {{pages}} 页"
+  },
+  "groups": {
+    "toolbar": "分组",
+    "all": "全部",
+    "new": "新建分组",
+    "writeTo": "给“{{name}}”中的所有人写邮件",
+    "writeTip": "给此分组写邮件",
+    "rename": "重命名“{{name}}”",
+    "renameTip": "重命名分组",
+    "delete": "删除“{{name}}”",
+    "deleteTip": "删除分组",
+    "noEmails": "此分组中没有任何联系人有电子邮件地址。",
+    "deleteTitle": "要删除分组“{{name}}”吗？",
+    "deleteMessage": "其中的联系人会保留，仅移除分组。",
+    "deleteConfirm": "删除分组",
+    "deleted": "分组已删除。",
+    "renamed": "分组已重命名。",
+    "created": "分组已创建。"
+  },
+  "empty": {
+    "noMatch": "没有与搜索匹配的联系人",
+    "noneInGroup": "此分组中没有联系人",
+    "none": "还没有联系人",
+    "groupHint": "打开一个联系人，使用“分组”按钮将其添加到此处。",
+    "add": "添加联系人",
+    "import": "导入文件"
+  },
+  "detail": {
+    "region": "联系人详情",
+    "toolbar": "联系人操作",
+    "back": "返回通讯录",
+    "write": "写邮件",
+    "groups": "分组",
+    "groupsTip": "将此联系人加入分组，或从分组中移出",
+    "newGroup": "新建分组…",
+    "export": "导出",
+    "exportTip": "导出为 vCard",
+    "placeholder": "选择一个联系人，或新建一个",
+    "deleteTitle": "要删除 {{name}} 吗？",
+    "deleteMessage": "此联系人将从您的通讯录中移除。您的邮件不受影响。",
+    "deleteConfirm": "删除联系人",
+    "deleted": "联系人已删除。",
+    "saved": "联系人已保存。",
+    "added": "联系人已添加。"
+  },
+  "card": {
+    "groups": "分组",
+    "write": "写邮件",
+    "phone": "电话",
+    "company": "公司"
+  },
+  "form": {
+    "editTitle": "编辑联系人",
+    "newTitle": "新建联系人",
+    "name": "姓名",
+    "emails": "电子邮件地址",
+    "typeOfAddress": "地址 {{n}} 的类型",
+    "emailAddress": "电子邮件地址 {{n}}",
+    "removeAddress": "移除地址 {{n}}",
+    "addAddress": "添加其他地址",
+    "phone": "电话",
+    "company": "公司",
+    "validation": "请输入姓名或电子邮件地址。"
+  },
+  "groupDialog": {
+    "renameTitle": "重命名分组",
+    "newTitle": "新建分组",
+    "name": "分组名称",
+    "placeholder": "家人、团队、读书会…",
+    "create": "创建"
+  },
+  "import": {
+    "title": "导入联系人",
+    "resultImported": "已导入 <strong>{{imported}}</strong> 个。",
+    "resultImportedSkipped": "已导入 <strong>{{imported}}</strong> 个，跳过 <strong>{{skipped}}</strong> 个（地址已在您的通讯录中）。",
+    "errorsCount_other": "{{count}} 个无法导入：",
+    "done": "完成",
+    "mapIntro": "选择每一列对应的内容。至少需要一个姓名列或电子邮件列。",
+    "firstRowHeader": "第一行是列名",
+    "columnMapping": "列映射",
+    "columnN": "第 {{n}} 列",
+    "example": "例如：{{value}}",
+    "importAs": "将“{{column}}”导入为",
+    "importing": "正在导入…",
+    "import": "导入",
+    "continue": "继续",
+    "fileIntro": "选择从 Outlook、Gmail、Apple Contacts 或其他网页邮箱导出的 vCard 文件（.vcf），或每行一个联系人的 CSV 文件（.csv）。",
+    "fileLabel": "vCard 或 CSV 文件",
+    "duplicatesLegend": "如果地址已在您的通讯录中",
+    "duplicatesSkip": "跳过该联系人",
+    "duplicatesAdd": "仍然添加",
+    "tooLarge": "文件超过 2 MB。",
+    "unreadable": "无法读取此文件。请重新选择。",
+    "emptyFile": "文件为空。",
+    "toastImported_other": "已导入 {{count}} 个联系人。",
+    "fields": {
+      "ignore": "不导入",
+      "name": "全名",
+      "firstName": "名字",
+      "lastName": "姓氏",
+      "email": "电子邮件地址",
+      "phone": "电话",
+      "company": "公司"
+    }
+  },
+  "suggestions": {
+    "listLabel": "{{field}}的建议",
+    "recent": "最近",
+    "recentTip": "您之前给此地址写过邮件"
+  }
+}

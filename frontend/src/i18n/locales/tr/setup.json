@@ -1,0 +1,160 @@
+{
+  "tagline": "Kurulum",
+  "continue": "Devam",
+  "steps": {
+    "ariaLabel": "Kurulum adımları",
+    "check": "Kontrol",
+    "administrator": "Yönetici",
+    "mailServer": "Posta sunucusu",
+    "domains": "Alan adları",
+    "finish": "Bitir"
+  },
+  "closed": {
+    "title": "Kurulum kullanılamıyor",
+    "body": "Kurulum ya zaten tamamlandı ya da bu bağlantı bu sunucuya ait değil.",
+    "hint": "Bağlantıyı yeniden görmek için sunucuda <cmd>grep SETUP_TOKEN deploy/.env</cmd> komutunu çalıştırın ve <url>https://{{host}}/setup#token=</url> adresinin sonuna bu değeri ekleyerek açın.",
+    "goToWebmail": "Web postasına git"
+  },
+  "link": {
+    "title": "Kurulum bağlantınızı açın",
+    "intro": "Yükleyici, <c>#token=…</c> ile biten bir kurulum bağlantısı yazdırdı. Bağlantıyı buraya yapıştırın.",
+    "label": "Kurulum bağlantısı",
+    "invalid": "Bu bir kurulum bağlantısı değil."
+  },
+  "done": {
+    "title": "Foxalora hazır",
+    "locked": "Kurulum tamamlandı ve bu kurulum sayfası artık kilitli.",
+    "signInIntro": "Müşterileriniz normal e-posta adresleri ve şifreleriyle şu adresten oturum açabilir:",
+    "domains": "Alan adları: {{domains}}",
+    "mailServer": "Posta sunucusu: {{host}}",
+    "administrator": "Yönetici: {{email}}",
+    "adminCliNote": "Yönetici konsolu henüz hazır değil. O zamana kadar sunucuları ve alan adlarını sunucu üzerinde <cmd>./deploy/cli.sh</cmd> ile ekleyin (bkz. docs/runbooks/install.md).",
+    "openWebmail": "Web postasını aç"
+  },
+  "check": {
+    "title": "Kurulumu kontrol edin",
+    "intro": "Foxalora, yükleyicinin başlattığı her şeyin çalıştığını kontrol eder.",
+    "checking": "Kontrol ediliyor…",
+    "statusOk": "Tamam",
+    "statusWarn": "Uyarı",
+    "statusFail": "Sorun",
+    "checkAgain": "Yeniden kontrol et",
+    "fixAndRetry": "Yukarıda işaretlenen sorunları giderin, sonra yeniden kontrol edin."
+  },
+  "admin": {
+    "title": "Şirketiniz ve yöneticiniz",
+    "companyName": "Şirket adı",
+    "companyPlaceholder": "HostCo Ltd",
+    "email": "Yönetici e-postası",
+    "password": "Şifre",
+    "repeatPassword": "Şifreyi tekrarlayın",
+    "passwordHint": "En az 12 karakter. Kısa bir cümleyi hatırlamak kolay, tahmin etmek zordur. Bu hesap yönetici konsolu içindir, posta okumak için değildir.",
+    "errors": {
+      "tooShort": "Şifre en az 12 karakter olmalıdır.",
+      "mismatch": "İki şifre birbiriyle eşleşmiyor.",
+      "equalsEmail": "Şifre, e-posta adresiyle aynı olamaz."
+    }
+  },
+  "server": {
+    "title": "Posta sunucunuz",
+    "intro": "Müşterilerinizin posta kutularının bulunduğu IMAP ve SMTP sunucusu. Foxalora bu sunucuya bağlanır; posta depolamaz.",
+    "imapLabel": "IMAP sunucusu (gelen)",
+    "securityLabel": "Güvenlik",
+    "imapModes": {
+      "993-tls": "SSL/TLS, port 993 (önerilen)",
+      "143-starttls": "STARTTLS, port 143"
+    },
+    "smtpSame": "Giden posta (SMTP) aynı sunucuyu kullanıyor",
+    "smtpLabel": "SMTP sunucusu (giden)",
+    "smtpSecurityLabel": "SMTP güvenliği",
+    "smtpModes": {
+      "465-tls": "SSL/TLS, port 465",
+      "587-starttls": "STARTTLS, port 587 (önerilen)",
+      "25-starttls": "STARTTLS, port 25"
+    },
+    "advanced": "Gelişmiş",
+    "allowPrivate": "Posta sunucusu özel bir ağda (10.x, 192.168.x, aynı makine)",
+    "savesSent": "Sunucu gönderilen postayı kendisi kaydediyor (Gmail, Microsoft 365)",
+    "test": {
+      "legend": "Bağlantıyı test edin",
+      "hint": "İsteğe bağlı: oturum açmayı da test etmek için bu sunucudaki gerçek bir posta kutusuyla oturum açın. Şifre bir kez kullanılır ve kaydedilmez.",
+      "mailbox": "Test posta kutusu",
+      "password": "Şifresi",
+      "run": "Bağlantıyı test et",
+      "running": "Test ediliyor…",
+      "targetImap": "IMAP {{host}}:{{port}}",
+      "targetSmtp": "SMTP {{host}}:{{port}}",
+      "okSignedIn": "Güvenli bağlantı kuruldu ve oturum açıldı.",
+      "okCertValid": "Güvenli bağlantı kuruldu; sertifika geçerli.",
+      "stale": "Ayarlar son testten bu yana değişti. Yeniden test edin."
+    },
+    "smtpHint": {
+      "withGuess": "<hl>{{host}}</hl> üzerinde IMAP çalışıyor ancak SMTP çalışmıyor. Birçok sağlayıcı giden posta için farklı bir sunucu kullanır, örneğin <hl>{{guess}}</hl>.",
+      "noGuess": "<hl>{{host}}</hl> üzerinde IMAP çalışıyor ancak SMTP çalışmıyor. Birçok sağlayıcı giden posta için farklı bir sunucu kullanır.",
+      "useGuess": "{{guess}} kullan",
+      "enterDifferent": "Farklı bir SMTP sunucusu gir"
+    },
+    "savesSentHint": {
+      "body": "{{name}} gönderilen postayı kendisi kaydeder. Bu ayar olmadan gönderilen her ileti Gönderilenler'de iki kez görünür.",
+      "turnOn": "\"Sunucu gönderilen postayı kendisi kaydediyor\" ayarını aç"
+    },
+    "skip": {
+      "imap": "Yine de devam et. Bu sorun giderilene kadar müşteriler oturum açamaz.",
+      "smtp": "Yine de devam et. Bu sorun giderilene kadar müşteriler posta gönderemez.",
+      "both": "Yine de devam et. Bu sorun giderilene kadar müşteriler oturum açamaz ve posta gönderemez."
+    },
+    "errors": {
+      "testFirst": "Önce bağlantıyı test edin.",
+      "stale": "Ayarlar son testten bu yana değişti. Bağlantıyı yeniden test edin.",
+      "failed": "Bağlantı testi başarısız oldu. Ayarları düzeltip yeniden test edin veya \"Yine de devam et\" seçeneğini işaretleyin."
+    }
+  },
+  "domains": {
+    "title": "E-posta alan adları",
+    "intro": "Adresi bu alan adlarından biriyle biten müşteriler <hl>{{host}}</hl> üzerinden oturum açar. Her satıra bir tane. Daha sonra başka alan adları ekleyebilirsiniz.",
+    "label": "Alan adları",
+    "count_one": "{{count}} alan adı",
+    "count_other": "{{count}} alan adı",
+    "notValidSuffix": "; geçersiz: {{list}}",
+    "errors": {
+      "empty": "En az bir e-posta alan adı ekleyin.",
+      "invalid": "Geçerli bir alan adı değil: {{list}}"
+    }
+  },
+  "review": {
+    "title": "Gözden geçirin ve bitirin",
+    "company": "Şirket",
+    "administrator": "Yönetici",
+    "imap": "IMAP",
+    "smtp": "SMTP",
+    "connectionTest": "Bağlantı testi",
+    "sentMail": "Gönderilen posta",
+    "domains": "Alan adları",
+    "tls": "SSL/TLS",
+    "starttls": "STARTTLS",
+    "testPassed": "Başarılı",
+    "testFailed": {
+      "imap": "Başarısız: IMAP",
+      "smtp": "Başarısız: SMTP (gönderme çalışmayacak)",
+      "both": "Başarısız: IMAP ve SMTP (gönderme çalışmayacak)"
+    },
+    "sentByServer": "Posta sunucusu tarafından kaydediliyor",
+    "sentByApp": "Foxalora tarafından kaydediliyor",
+    "lockNote": "Bitirmek bu ayarları kaydeder ve bu kurulum sayfasını kalıcı olarak kilitler.",
+    "finish": "Kurulumu bitir"
+  },
+  "explain": {
+    "ssrfBlocked": "Bu sunucu adı özel veya ayrılmış bir adresi gösteriyor. Posta sunucunuz gerçekten özel ağınızdaysa Gelişmiş altındaki \"Posta sunucusu özel bir ağda\" ayarını açın.",
+    "dns": "Sunucu adı bulunamadı. Yazımı ve DNS kaydını kontrol edin.",
+    "refused": "Bu portta bağlantı reddedildi. Hizmetin çalıştığını ve portun açık olduğunu kontrol edin.",
+    "timeout": "Sunucudan yanıt yok. Bir güvenlik duvarı bu portu engelliyor olabilir veya güvenlik ayarı portla eşleşmiyor.",
+    "certExpired": "Sunucunun TLS sertifikasının süresi dolmuş.",
+    "certUntrusted": "Sunucunun TLS sertifikası güvenilir değil (kendinden imzalı veya ara sertifikası eksik). Let's Encrypt gibi herkese açık bir otoriteden alınmış bir sertifika kullanın.",
+    "certAltname": "TLS sertifikası farklı bir sunucu adı için düzenlenmiş. Sertifikadaki adı girin.",
+    "noStarttls": "Sunucu bu portta STARTTLS sunmuyor. Bunun yerine SSL/TLS'yi deneyin.",
+    "handshake": "TLS el sıkışması başarısız oldu. Güvenlik ayarının portla eşleştiğini kontrol edin.",
+    "auth": "Sunucuya ulaşıldı ancak test posta kutusu oturum açamadı. Adresini ve şifresini kontrol edin.",
+    "couldNotConnect": "Bağlanılamadı ({{reason}}).",
+    "unknownError": "bilinmeyen hata"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "stepCount": "Schritt {{n}} von {{total}}",
+  "skipTour": "Tour überspringen",
+  "showMeAround": "Tour starten",
+  "next": "Weiter",
+  "start": "Foxalora jetzt verwenden",
+  "steps": {
+    "welcome": {
+      "title": "Willkommen bei Foxalora Mail",
+      "body": "Diese kurze Tour zeigt Ihnen die wichtigsten Bereiche. Sie dauert etwa eine Minute. Sie können sie überspringen und später über die Hilfe erneut öffnen."
+    },
+    "compose": {
+      "title": "E-Mail schreiben",
+      "body": "Drücken Sie auf „Schreiben“, um eine neue Nachricht zu beginnen. Wenn Sie sie vor dem Senden schließen, bleibt sie sicher in den Entwürfen erhalten."
+    },
+    "folders": {
+      "title": "Ihre Ordner",
+      "body": "Neue E-Mails kommen im Posteingang an. Gesendet, Entwürfe, Spam und Papierkorb finden Sie darunter. Eine Zahl zeigt, wie viele Nachrichten ungelesen sind."
+    },
+    "search": {
+      "title": "Nachricht finden",
+      "body": "Geben Sie einen Namen, eine Adresse oder Wörter aus dem Betreff ein und drücken Sie dann die Eingabetaste."
+    },
+    "toolbar": {
+      "title": "Antworten, weiterleiten oder löschen",
+      "body": "Öffnen Sie eine Nachricht und verwenden Sie dann diese Schaltflächen. Zeigen Sie auf eine Schaltfläche oder springen Sie mit der Tab-Taste darauf, um zu sehen, was sie tut."
+    },
+    "contacts": {
+      "title": "Personen, denen Sie schreiben",
+      "body": "Verwalten Sie hier Ihre Kontakte. Wenn Sie einen Namen in das Feld „An“ eingeben, schlägt Foxalora die Adresse für Sie vor."
+    },
+    "settings": {
+      "title": "Ganz nach Ihren Wünschen",
+      "body": "Fügen Sie Ihren Namen und eine Signatur hinzu, wechseln Sie in den dunklen Modus und mehr."
+    }
+  }
+}

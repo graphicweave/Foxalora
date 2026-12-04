@@ -1,0 +1,21 @@
+{
+  "internal_error": "Si è verificato un problema. Riprova.",
+  "unauthorized": "Accesso non riuscito. Controlla indirizzo email e password.",
+  "forbidden": "La richiesta è stata rifiutata. Ricarica la pagina e riprova.",
+  "not_found": "Non trovato.",
+  "payload_too_large": "Le dimensioni sono eccessive per l'invio.",
+  "rate_limited": "Troppi tentativi. Riprova più tardi.",
+  "bad_host": "Host sconosciuto.",
+  "cross_site": "Richiesta cross-site rifiutata.",
+  "folder_not_found": "Cartella non trovata sul server di posta.",
+  "folder_reset": "Questa cartella è stata reimpostata sul server di posta. Ricarica l'elenco dei messaggi.",
+  "message_too_large": "Questo messaggio è troppo grande per essere scaricato.",
+  "mail_auth_failed": "Il server di posta non accetta più questo accesso. Accedi di nuovo.",
+  "mail_server_tls_error": "La connessione sicura al server di posta non è riuscita.",
+  "mail_server_timeout": "Il server di posta non ha risposto in tempo.",
+  "mail_server_unavailable": "Impossibile raggiungere il server di posta.",
+  "recipient_rejected": "Il server di posta ha rifiutato uno o più destinatari.",
+  "message_rejected": "Il server di posta ha rifiutato il messaggio.",
+  "mail_protocol_error": "Il server di posta ha rifiutato la richiesta.",
+  "mail_error": "Si è verificato un problema nella comunicazione con il server di posta."
+}

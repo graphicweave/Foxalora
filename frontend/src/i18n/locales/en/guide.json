@@ -1,0 +1,37 @@
+{
+  "stepCount": "Step {{n}} of {{total}}",
+  "skipTour": "Skip tour",
+  "showMeAround": "Show me around",
+  "next": "Next",
+  "start": "Start using Foxalora",
+  "steps": {
+    "welcome": {
+      "title": "Welcome to Foxalora Mail",
+      "body": "This short tour shows you around. It takes about a minute. You can skip it and open it again from Help."
+    },
+    "compose": {
+      "title": "Write an email",
+      "body": "Press Compose to start a new message. If you close it before sending, it is kept safe in Drafts."
+    },
+    "folders": {
+      "title": "Your folders",
+      "body": "New mail arrives in Inbox. Sent, Drafts, Junk and Trash are below it. A number shows how many messages are unread."
+    },
+    "search": {
+      "title": "Find a message",
+      "body": "Type a name, an address or words from the subject, then press Enter."
+    },
+    "toolbar": {
+      "title": "Reply, forward or delete",
+      "body": "Open a message, then use these buttons. Point at any button, or move to it with the Tab key, to see what it does."
+    },
+    "contacts": {
+      "title": "People you write to",
+      "body": "Keep your contacts here. When you type a name in the To box, Foxalora suggests the address for you."
+    },
+    "settings": {
+      "title": "Make it yours",
+      "body": "Add your name and a signature, switch to dark mode, and more."
+    }
+  }
+}

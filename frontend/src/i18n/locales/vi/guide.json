@@ -1,0 +1,37 @@
+{
+  "stepCount": "Bước {{n}} / {{total}}",
+  "skipTour": "Bỏ qua hướng dẫn",
+  "showMeAround": "Khám phá ngay",
+  "next": "Tiếp theo",
+  "start": "Bắt đầu dùng Foxalora",
+  "steps": {
+    "welcome": {
+      "title": "Chào mừng bạn đến với Foxalora Mail",
+      "body": "Hướng dẫn ngắn này sẽ đưa bạn tham quan một vòng. Chỉ mất khoảng một phút. Bạn có thể bỏ qua và mở lại từ mục Trợ giúp."
+    },
+    "compose": {
+      "title": "Viết email",
+      "body": "Nhấn Soạn thư để bắt đầu một thư mới. Nếu bạn đóng trước khi gửi, thư được giữ an toàn trong Thư nháp."
+    },
+    "folders": {
+      "title": "Thư mục của bạn",
+      "body": "Thư mới đến Hộp thư đến. Đã gửi, Thư nháp, Thư rác và Thùng rác nằm bên dưới. Con số cho biết có bao nhiêu thư chưa đọc."
+    },
+    "search": {
+      "title": "Tìm một thư",
+      "body": "Nhập tên, địa chỉ hoặc vài từ trong chủ đề, rồi nhấn Enter."
+    },
+    "toolbar": {
+      "title": "Trả lời, chuyển tiếp hoặc xóa",
+      "body": "Mở một thư rồi dùng các nút này. Trỏ chuột vào nút bất kỳ, hoặc di chuyển đến nút bằng phím Tab, để xem công dụng của nút."
+    },
+    "contacts": {
+      "title": "Những người bạn gửi thư",
+      "body": "Lưu danh bạ của bạn tại đây. Khi bạn nhập tên vào ô Đến, Foxalora sẽ gợi ý địa chỉ cho bạn."
+    },
+    "settings": {
+      "title": "Tùy chỉnh theo ý bạn",
+      "body": "Thêm tên và chữ ký, chuyển sang chế độ tối và nhiều hơn nữa."
+    }
+  }
+}

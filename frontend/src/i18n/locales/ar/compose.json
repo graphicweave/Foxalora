@@ -1,0 +1,151 @@
+{
+  "title": "رسالة جديدة",
+  "status": {
+    "saved": "تم الحفظ في المسودات",
+    "failed": "لم يتم الحفظ"
+  },
+  "closeButton": {
+    "label": "إغلاق (رسالتك محفوظة في المسودات)",
+    "tip": "إغلاق. يُحتفظ برسالتك في المسودات."
+  },
+  "fields": {
+    "to": "إلى",
+    "cc": "نسخة",
+    "bcc": "نسخة مخفية",
+    "subject": "الموضوع",
+    "ccTip": "إضافة أشخاص تصلهم نسخة",
+    "bccTip": "إضافة أشخاص تصلهم نسخة مخفية"
+  },
+  "size": {
+    "mb": "{{n}} ميغابايت",
+    "kb": "{{n}} كيلوبايت"
+  },
+  "attach": {
+    "button": "إرفاق ملفات (بحد أقصى {{max}} لكل ملف)",
+    "listLabel": "الملفات المرفقة",
+    "remove": "إزالة {{name}}",
+    "limitCount": "يمكن أن تحتوي الرسالة على ما يصل إلى {{max}} من الملفات المرفقة.",
+    "fileTooBig": "حجم «{{name}}» هو {{size}}. يمكن أن يصل حجم كل ملف إلى {{max}}.",
+    "totalTooBig": "يمكن أن يصل الحجم الإجمالي للمرفقات إلى {{max}}."
+  },
+  "insertDate": {
+    "label": "إدراج تاريخ اليوم",
+    "icon": "التاريخ"
+  },
+  "draft": {
+    "keepWriting": "متابعة الكتابة",
+    "filesNotSaved": {
+      "title": "لا تُحفظ الملفات المرفقة مع المسودات",
+      "message": "تم حفظ النص في المسودات، لكن الملفات المرفقة غير مضمّنة بعد. أرفقها مرة أخرى عند المتابعة."
+    },
+    "savedToast": "تم الحفظ في المسودات. افتح مجلد المسودات لإكمال الرسالة لاحقًا.",
+    "saveFailed": {
+      "title": "تعذّر حفظ المسودة",
+      "message": "{{error}} إذا أغلقت الآن، ستفقد هذه الرسالة.",
+      "closeAnyway": "إغلاق بدون حفظ"
+    },
+    "discard": {
+      "title": "هل تريد تجاهل هذه الرسالة؟",
+      "messageSaved": "ستُحذف المسودة المحفوظة أيضًا. لا يمكن التراجع عن هذا الإجراء.",
+      "messageNew": "سيضيع ما كتبته. لا يمكن التراجع عن هذا الإجراء.",
+      "confirm": "تجاهل"
+    },
+    "discardedToast": "تم تجاهل الرسالة."
+  },
+  "errors": {
+    "noRecipient": "أضف مستلمًا واحدًا على الأقل في حقل «إلى»."
+  },
+  "editor": {
+    "placeholder": "كتابة رسالة إلكترونية",
+    "bodyLabel": "نص الرسالة",
+    "showQuoted": "إظهار النص المقتبس",
+    "hideQuoted": "إخفاء النص المقتبس",
+    "formattingOptions": "خيارات التنسيق",
+    "messageActions": "إجراءات الرسالة",
+    "send": "إرسال",
+    "sending": "جارٍ الإرسال…",
+    "insertLink": "إدراج رابط",
+    "insertPhoto": "إدراج صورة",
+    "insertTable": "إدراج جدول",
+    "tableOption": "{{cols}} × {{rows}} مع صف عناوين",
+    "insertSignature": "إدراج توقيع",
+    "noSignature": "بدون توقيع",
+    "textDirection": "اتجاه النص",
+    "dirAuto": "تلقائي",
+    "dirLtr": "من اليسار إلى اليمين",
+    "dirRtl": "من اليمين إلى اليسار",
+    "discardDraft": "تجاهل المسودة"
+  },
+  "toolbar": {
+    "undo": "تراجع",
+    "redo": "إعادة",
+    "bold": "غامق",
+    "italic": "مائل",
+    "underline": "تسطير",
+    "strike": "يتوسطه خط",
+    "orderedList": "قائمة مرقّمة",
+    "bulletList": "قائمة ذات تعداد نقطي",
+    "outdent": "تقليل المسافة البادئة",
+    "indent": "زيادة المسافة البادئة",
+    "quote": "اقتباس",
+    "clear": "إزالة التنسيق",
+    "link": "إدراج رابط",
+    "font": "الخط",
+    "fontSize": "الحجم",
+    "color": "لون النص",
+    "align": "محاذاة",
+    "alignLeft": "محاذاة إلى اليسار",
+    "alignCenter": "توسيط",
+    "alignRight": "محاذاة إلى اليمين",
+    "justify": "ضبط",
+    "shortcutHint": "{{label}} ({{shortcut}})",
+    "backgroundColour": "لون الخلفية",
+    "textColour": "لون النص",
+    "swatch": "{{name}} {{color}}",
+    "reset": "إعادة التعيين",
+    "fontSans": "Sans Serif",
+    "fontSerif": "Serif",
+    "fontFixed": "عرض ثابت",
+    "sizeSmall": "صغير",
+    "sizeNormal": "عادي",
+    "sizeLarge": "كبير",
+    "sizeHuge": "ضخم"
+  },
+  "bubble": {
+    "selectedText": "النص المحدد",
+    "link": "رابط",
+    "change": "تغيير",
+    "linkMismatch": "النص يعرض عنوانًا مختلفًا عن الوجهة التي يؤدي إليها هذا الرابط.",
+    "table": "جدول",
+    "rowAbove": "صف أعلى",
+    "rowBelow": "صف أسفل",
+    "columnLeft": "عمود إلى اليسار",
+    "columnRight": "عمود إلى اليمين",
+    "headerRow": "صف عناوين",
+    "deleteRow": "حذف الصف",
+    "deleteColumn": "حذف العمود",
+    "deleteTable": "حذف الجدول",
+    "image": "صورة",
+    "imageSmall": "صغيرة",
+    "imageBestFit": "الملاءمة المثلى",
+    "imageOriginal": "الحجم الأصلي",
+    "removeImage": "إزالة الصورة"
+  },
+  "insert": {
+    "label": "إدراج",
+    "table": "جدول",
+    "image": "صورة",
+    "divider": "فاصل"
+  },
+  "linkDialog": {
+    "editTitle": "تعديل الرابط",
+    "insertTitle": "إدراج رابط",
+    "textLabel": "النص المطلوب عرضه",
+    "addressLabel": "عنوان الويب أو عنوان البريد الإلكتروني",
+    "addressPlaceholder": "https://example.com أو name@example.com",
+    "invalid": "أدخل عنوان ويب (https://…) أو عنوان بريد إلكتروني.",
+    "test": "اختبار هذا الرابط",
+    "removeLink": "إزالة الرابط",
+    "ok": "حسنًا"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "nav": {
+    "title": "Instellingen",
+    "sections": "Instellingensecties",
+    "back": "Terug naar instellingen",
+    "about": "Over $t(common:appName)"
+  },
+  "sections": {
+    "general": { "label": "Algemeen", "hint": "Je naam en tijdzone" },
+    "appearance": { "label": "Weergave", "hint": "Thema en dichtheid van de lijst" },
+    "signatures": { "label": "Handtekeningen", "hint": "Toegevoegd aan de berichten die je schrijft" }
+  },
+  "general": {
+    "name": {
+      "title": "Weergavenaam",
+      "hint": "Zichtbaar voor de mensen aan wie je schrijft, naast je adres.",
+      "placeholder": "Je naam",
+      "invalid": "Laat < > en \" weg, zodat de naam niet op een ander adres kan lijken.",
+      "saved": "Weergavenaam opgeslagen.",
+      "recipientsSee": "Ontvangers zien:"
+    },
+    "language": {
+      "title": "Taal",
+      "hint": "De taal van knoppen, menu's en meldingen. Je e-mails worden nooit vertaald.",
+      "saved": "Taal opgeslagen."
+    },
+    "timeZone": {
+      "title": "Tijdzone",
+      "hint": "Gebruikt voor de datums en tijden in je e-mail.",
+      "saved": "Tijdzone opgeslagen.",
+      "automatic": "Automatisch (dit apparaat: {{zone}})"
+    },
+    "suggestions": {
+      "title": "Adressuggesties",
+      "hint": "Terwijl je een ontvanger typt, stelt Foxalora je contacten voor en de adressen waarnaar je eerder hebt gemaild. Alleen het adres wordt bewaard, nooit het bericht.",
+      "remember": "De adressen waarnaar ik mail onthouden",
+      "enabled": "Adressen waarnaar je mailt worden voorgesteld.",
+      "disabled": "Nieuwe adressen worden niet onthouden.",
+      "clear": "Adresgeschiedenis wissen",
+      "clearTitle": "De adresgeschiedenis wissen?",
+      "clearMessage": "Adressen waarnaar je hebt gemaild worden niet meer voorgesteld. Je contacten blijven bewaard.",
+      "clearConfirm": "Geschiedenis wissen",
+      "cleared": "Adresgeschiedenis gewist."
+    },
+    "guide": {
+      "title": "Aan de slag",
+      "hint": "Een korte rondleiding door de belangrijkste onderdelen van $t(common:appName).",
+      "show": "De welkomstgids opnieuw tonen"
+    },
+    "reset": {
+      "title": "Instellingen resetten",
+      "hint": "Zet naam, tijdzone, thema en dichtheid terug naar de standaardwaarden. Handtekeningen en contacten blijven bewaard.",
+      "confirmTitle": "Je instellingen resetten?",
+      "confirmMessage": "Naam, tijdzone, thema, dichtheid en suggestie-instellingen gaan terug naar de standaardwaarden. Contacten en handtekeningen blijven bewaard.",
+      "confirmLabel": "Instellingen resetten",
+      "done": "Instellingen gereset.",
+      "button": "Terug naar standaardwaarden"
+    }
+  },
+  "appearance": {
+    "theme": {
+      "title": "Thema",
+      "saved": "Thema opgeslagen.",
+      "system": "Systeem",
+      "systemHint": "Volgt je apparaat",
+      "light": "Licht",
+      "lightHint": "Lichte achtergrond",
+      "dark": "Donker",
+      "darkHint": "Donkere achtergrond"
+    },
+    "density": {
+      "title": "Dichtheid van de berichtenlijst",
+      "label": "Dichtheid",
+      "saved": "Dichtheid opgeslagen.",
+      "comfortable": "Comfortabel",
+      "comfortableHint": "Foto's van afzenders en meer ruimte",
+      "compact": "Compact",
+      "compactHint": "Meer berichten op het scherm"
+    }
+  },
+  "signatures": {
+    "title": "Je handtekeningen",
+    "hint": "De standaardhandtekening wordt toegevoegd aan nieuwe berichten, antwoorden en doorgestuurde berichten. Tijdens het schrijven kun je deze wisselen of verwijderen.",
+    "new": "Nieuwe handtekening",
+    "empty": "Nog geen handtekeningen",
+    "default": "Standaard",
+    "defaultName": "Standaard",
+    "emptyPreview": "(leeg)",
+    "images_one": "{{count}} afbeelding",
+    "images_other": "{{count}} afbeeldingen",
+    "makeDefault": "Als standaard instellen",
+    "madeDefault": "“{{name}}” is nu de standaard.",
+    "deleteTitle": "De handtekening “{{name}}” verwijderen?",
+    "deleteMessage": "Berichten die je al hebt verzonden veranderen niet.",
+    "deleteConfirm": "Handtekening verwijderen",
+    "deleted": "Handtekening verwijderd.",
+    "form": {
+      "newTitle": "Nieuwe handtekening",
+      "editTitle": "Handtekening bewerken",
+      "name": "Naam",
+      "namePlaceholder": "Bijvoorbeeld: Werk",
+      "signature": "Handtekening",
+      "contentHint": "Tekst, opmaak, links en maximaal 3 afbeeldingen zoals je logo (PNG, JPEG of GIF, elk 64 KB). Afbeeldingen worden met elk bericht meegestuurd, zodat ze zichtbaar zijn zonder dat er iets van internet wordt geladen.",
+      "makeDefault": "Deze handtekening aan nieuwe berichten toevoegen",
+      "nameRequired": "Geef de handtekening een naam.",
+      "saved": "Handtekening opgeslagen.",
+      "save": "Handtekening opslaan"
+    }
+  },
+  "editor": {
+    "placeholder": "Je naam, functie, telefoonnummer…",
+    "label": "Handtekening",
+    "toolbarLabel": "Opmaak van handtekening",
+    "addImage": "Voeg een afbeelding toe, zoals je logo (PNG, JPEG of GIF, maximaal {{max}} KB)",
+    "imageType": "Gebruik een PNG-, JPEG- of GIF-afbeelding. Andere formaten worden niet in elke mail-app getoond.",
+    "imageTooBig": "Deze afbeelding is {{size}} KB. Handtekeningafbeeldingen mogen maximaal {{max}} KB zijn. Probeer een kleinere versie van je logo.",
+    "imageCount_one": "Een handtekening kan maximaal {{count}} afbeelding bevatten.",
+    "imageCount_other": "Een handtekening kan maximaal {{count}} afbeeldingen bevatten."
+  },
+  "about": {
+    "version": "Versie 0.1 (prototype)",
+    "privacy": "Je e-mail blijft op de server van je hostingprovider. Foxalora leest je e-mail wanneer je die opent en bewaart geen kopie.",
+    "licence": "Vrije software onder de GNU General Public License v3 of later, met een uitzondering voor skins en plug-ins."
+  }
+}

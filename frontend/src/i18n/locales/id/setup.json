@@ -1,0 +1,159 @@
+{
+  "tagline": "Penyiapan",
+  "continue": "Lanjutkan",
+  "steps": {
+    "ariaLabel": "Langkah penyiapan",
+    "check": "Pemeriksaan",
+    "administrator": "Administrator",
+    "mailServer": "Server email",
+    "domains": "Domain",
+    "finish": "Selesai"
+  },
+  "closed": {
+    "title": "Penyiapan tidak tersedia",
+    "body": "Penyiapan sudah selesai, atau link ini bukan link untuk server ini.",
+    "hint": "Untuk melihat link lagi, jalankan <cmd>grep SETUP_TOKEN deploy/.env</cmd> di server dan buka <url>https://{{host}}/setup#token=</url> diikuti nilainya.",
+    "goToWebmail": "Buka webmail"
+  },
+  "link": {
+    "title": "Buka link penyiapan Anda",
+    "intro": "Installer mencetak link penyiapan yang diakhiri <c>#token=…</c>. Tempel link itu di sini.",
+    "label": "Link penyiapan",
+    "invalid": "Itu bukan link penyiapan."
+  },
+  "done": {
+    "title": "Foxalora siap",
+    "locked": "Penyiapan selesai dan halaman penyiapan ini sekarang dikunci.",
+    "signInIntro": "Pelanggan Anda dapat login dengan alamat email dan sandi biasa mereka di:",
+    "domains": "Domain: {{domains}}",
+    "mailServer": "Server email: {{host}}",
+    "administrator": "Administrator: {{email}}",
+    "adminCliNote": "Konsol admin belum dibuat. Sementara itu, tambahkan server dan domain di server dengan <cmd>./deploy/cli.sh</cmd> (lihat docs/runbooks/install.md).",
+    "openWebmail": "Buka webmail"
+  },
+  "check": {
+    "title": "Periksa instalasi",
+    "intro": "Foxalora memeriksa bahwa semua yang dijalankan installer berfungsi.",
+    "checking": "Memeriksa…",
+    "statusOk": "OK",
+    "statusWarn": "Peringatan",
+    "statusFail": "Masalah",
+    "checkAgain": "Periksa lagi",
+    "fixAndRetry": "Perbaiki masalah yang ditandai di atas, lalu periksa lagi."
+  },
+  "admin": {
+    "title": "Perusahaan dan administrator Anda",
+    "companyName": "Nama perusahaan",
+    "companyPlaceholder": "HostCo Ltd",
+    "email": "Email administrator",
+    "password": "Sandi",
+    "repeatPassword": "Ulangi sandi",
+    "passwordHint": "Minimal 12 karakter. Kalimat pendek mudah diingat dan sulit ditebak. Akun ini untuk konsol admin, bukan untuk membaca email.",
+    "errors": {
+      "tooShort": "Sandi harus memiliki minimal 12 karakter.",
+      "mismatch": "Kedua sandi tidak cocok.",
+      "equalsEmail": "Sandi tidak boleh sama dengan alamat email."
+    }
+  },
+  "server": {
+    "title": "Server email Anda",
+    "intro": "Server IMAP dan SMTP tempat kotak surat pelanggan Anda berada. Foxalora terhubung ke server itu; Foxalora tidak menyimpan email.",
+    "imapLabel": "Server IMAP (masuk)",
+    "securityLabel": "Keamanan",
+    "imapModes": {
+      "993-tls": "SSL/TLS, port 993 (disarankan)",
+      "143-starttls": "STARTTLS, port 143"
+    },
+    "smtpSame": "Email keluar (SMTP) menggunakan server yang sama",
+    "smtpLabel": "Server SMTP (keluar)",
+    "smtpSecurityLabel": "Keamanan SMTP",
+    "smtpModes": {
+      "465-tls": "SSL/TLS, port 465",
+      "587-starttls": "STARTTLS, port 587 (disarankan)",
+      "25-starttls": "STARTTLS, port 25"
+    },
+    "advanced": "Lanjutan",
+    "allowPrivate": "Server email berada di jaringan privat (10.x, 192.168.x, mesin yang sama)",
+    "savesSent": "Server menyimpan sendiri email terkirim (Gmail, Microsoft 365)",
+    "test": {
+      "legend": "Uji koneksi",
+      "hint": "Opsional: login dengan kotak surat sungguhan mana pun di server ini untuk menguji login juga. Sandi dipakai sekali dan tidak disimpan.",
+      "mailbox": "Kotak surat uji",
+      "password": "Sandinya",
+      "run": "Uji koneksi",
+      "running": "Menguji…",
+      "targetImap": "IMAP {{host}}:{{port}}",
+      "targetSmtp": "SMTP {{host}}:{{port}}",
+      "okSignedIn": "Terhubung dengan aman dan berhasil login.",
+      "okCertValid": "Terhubung dengan aman; sertifikat valid.",
+      "stale": "Setelan berubah sejak uji terakhir. Uji lagi."
+    },
+    "smtpHint": {
+      "withGuess": "IMAP berfungsi tetapi SMTP tidak di <hl>{{host}}</hl>. Banyak penyedia menggunakan server berbeda untuk email keluar, misalnya <hl>{{guess}}</hl>.",
+      "noGuess": "IMAP berfungsi tetapi SMTP tidak di <hl>{{host}}</hl>. Banyak penyedia menggunakan server berbeda untuk email keluar.",
+      "useGuess": "Gunakan {{guess}}",
+      "enterDifferent": "Masukkan server SMTP lain"
+    },
+    "savesSentHint": {
+      "body": "{{name}} menyimpan sendiri email terkirim. Tanpa setelan ini, setiap pesan terkirim muncul dua kali di Terkirim.",
+      "turnOn": "Aktifkan \"server menyimpan sendiri email terkirim\""
+    },
+    "skip": {
+      "imap": "Tetap lanjutkan. Pelanggan tidak akan dapat login sampai ini diperbaiki.",
+      "smtp": "Tetap lanjutkan. Pelanggan tidak akan dapat mengirim email sampai ini diperbaiki.",
+      "both": "Tetap lanjutkan. Pelanggan tidak akan dapat login atau mengirim email sampai ini diperbaiki."
+    },
+    "errors": {
+      "testFirst": "Uji koneksi terlebih dahulu.",
+      "stale": "Setelan berubah sejak uji terakhir. Uji koneksi lagi.",
+      "failed": "Uji koneksi gagal. Perbaiki setelan dan uji lagi, atau centang \"Tetap lanjutkan\"."
+    }
+  },
+  "domains": {
+    "title": "Domain email",
+    "intro": "Pelanggan yang alamatnya berakhiran salah satu domain ini login melalui <hl>{{host}}</hl>. Satu per baris. Anda dapat menambahkan lagi nanti.",
+    "label": "Domain",
+    "count_other": "{{count}} domain",
+    "notValidSuffix": "; tidak valid: {{list}}",
+    "errors": {
+      "empty": "Tambahkan minimal satu domain email.",
+      "invalid": "Bukan domain yang valid: {{list}}"
+    }
+  },
+  "review": {
+    "title": "Tinjau dan selesaikan",
+    "company": "Perusahaan",
+    "administrator": "Administrator",
+    "imap": "IMAP",
+    "smtp": "SMTP",
+    "connectionTest": "Uji koneksi",
+    "sentMail": "Email terkirim",
+    "domains": "Domain",
+    "tls": "SSL/TLS",
+    "starttls": "STARTTLS",
+    "testPassed": "Lulus",
+    "testFailed": {
+      "imap": "Gagal: IMAP",
+      "smtp": "Gagal: SMTP (pengiriman tidak akan berfungsi)",
+      "both": "Gagal: IMAP dan SMTP (pengiriman tidak akan berfungsi)"
+    },
+    "sentByServer": "Disimpan oleh server email",
+    "sentByApp": "Disimpan oleh Foxalora",
+    "lockNote": "Menyelesaikan penyiapan akan menyimpan setelan ini dan mengunci halaman penyiapan ini secara permanen.",
+    "finish": "Selesaikan penyiapan"
+  },
+  "explain": {
+    "ssrfBlocked": "Nama host ini mengarah ke alamat privat atau alamat khusus (reserved). Jika server email Anda memang berada di jaringan privat Anda, aktifkan \"Server email berada di jaringan privat\" di bagian Lanjutan.",
+    "dns": "Nama host tidak ditemukan. Periksa ejaannya dan data DNS-nya.",
+    "refused": "Koneksi ditolak di port ini. Periksa bahwa layanannya berjalan dan port-nya terbuka.",
+    "timeout": "Tidak ada jawaban dari server. Firewall mungkin memblokir port ini, atau setelan keamanan tidak cocok dengan port-nya.",
+    "certExpired": "Sertifikat TLS server sudah kedaluwarsa.",
+    "certUntrusted": "Sertifikat TLS server tidak tepercaya (ditandatangani sendiri atau tidak menyertakan sertifikat perantaranya). Gunakan sertifikat dari otoritas publik seperti Let's Encrypt.",
+    "certAltname": "Sertifikat TLS ini untuk nama host yang berbeda. Masukkan nama yang tertera di sertifikat.",
+    "noStarttls": "Server tidak menawarkan STARTTLS di port ini. Coba SSL/TLS.",
+    "handshake": "Handshake TLS gagal. Periksa bahwa setelan keamanan cocok dengan port-nya.",
+    "auth": "Server dapat dihubungi, tetapi kotak surat uji tidak dapat login. Periksa alamat dan sandinya.",
+    "couldNotConnect": "Tidak dapat terhubung ({{reason}}).",
+    "unknownError": "error tidak dikenal"
+  }
+}

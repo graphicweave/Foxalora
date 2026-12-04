@@ -1,0 +1,209 @@
+{
+  "folders": {
+    "pane": "پوشه‌ها",
+    "inbox": "صندوق ورودی",
+    "drafts": "پیش‌نویس‌ها",
+    "sent": "ارسال‌شده",
+    "archive": "بایگانی",
+    "junk": "هرزنامه",
+    "trash": "سطل زباله",
+    "starred": "ستاره‌دار",
+    "allMail": "همه نامه‌ها",
+    "unread_one": "{{count}} خوانده‌نشده",
+    "unread_other": "{{count}} خوانده‌نشده"
+  },
+  "folderActions": {
+    "new": "پوشه جدید",
+    "newTip": "برای مرتب کردن نامه‌هایتان پوشه بسازید",
+    "close": "بستن پوشه‌ها",
+    "show": "نمایش پوشه‌ها",
+    "hideInside": "پنهان کردن پوشه‌های داخل {{name}}",
+    "showInside": "نمایش پوشه‌های داخل {{name}}"
+  },
+  "folderMenu": {
+    "optionsFor": "گزینه‌های پوشه {{name}}",
+    "options": "گزینه‌های پوشه",
+    "newInside": "پوشه جدید در داخل",
+    "deleteFolder": "حذف پوشه"
+  },
+  "folderDialog": {
+    "newInside": "پوشه جدید داخل {{name}}",
+    "hint": "پوشه‌ها به مرتب کردن نامه‌هایتان کمک می‌کنند. برای جابه‌جا کردن پیام‌ها، آن‌ها را روی پوشه‌ای بکشید.",
+    "create": "ایجاد پوشه",
+    "renameTitle": "تغییر نام «{{name}}»",
+    "nameLabel": "نام پوشه",
+    "namePlaceholder": "مثلاً: کار",
+    "nameRequired": "نامی برای پوشه بنویسید.",
+    "invalidChars": "نام پوشه نمی‌تواند شامل {{chars}}‎/‎، ‎*‎، ‎%‎، ‎\"‎ یا ‎\\‎ باشد."
+  },
+  "deleteFolder": {
+    "title": "پوشه «{{name}}» حذف شود؟",
+    "message_one": "{{count}} پیام داخل آن هم حذف می‌شود. این کار قابل بازگشت نیست.",
+    "message_other": "{{count}} پیام داخل آن هم حذف می‌شوند. این کار قابل بازگشت نیست.",
+    "messageEmpty": "این کار قابل بازگشت نیست.",
+    "confirm": "حذف پوشه"
+  },
+  "quota": {
+    "storage": "فضای ذخیره‌سازی",
+    "storageUsed": "فضای استفاده‌شده",
+    "ofUsed": "{{used}} از {{limit}} استفاده شده",
+    "ofUsedAlmostFull": "{{used}} از {{limit}} استفاده شده - تقریباً پر",
+    "usedOnly": "{{used}} استفاده شده"
+  },
+  "search": {
+    "inFolder": "جستجو در {{folder}}",
+    "allFolders": "جستجو در همه پوشه‌ها",
+    "syntax": "جستجو را با ‎from: to: subject: is:unread is:read is:starred before:2026-01-31 after:2026-01-01‎ محدود کنید",
+    "scope": "جستجو در",
+    "all": "همه پوشه‌ها",
+    "truncated": "نزدیک‌ترین نتیجه‌ها نشان داده می‌شوند. برای دیدن بقیه، جستجو را محدودتر کنید."
+  },
+  "list": {
+    "region": "پیام‌های {{folder}}",
+    "refresh": "بازخوانی",
+    "refreshTip": "بررسی نامه‌های جدید",
+    "selectAll": "انتخاب همه پیام‌های این صفحه",
+    "selectAllTip": "انتخاب همه در این صفحه",
+    "results_one": "{{count}} نتیجه برای «{{query}}»",
+    "results_other": "{{count}} نتیجه برای «{{query}}»",
+    "messages_one": "{{count}} پیام",
+    "messages_other": "{{count}} پیام",
+    "tryAgain": "دوباره امتحان کنید",
+    "toPrefix": "به: {{name}}",
+    "toPrefixMore": "به: {{name}} ‎+{{count}}‎",
+    "noRecipient": "(بدون گیرنده)",
+    "selectMessageTo": "انتخاب پیام به {{name}}: {{subject}}",
+    "selectMessageFrom": "انتخاب پیام از {{name}}: {{subject}}",
+    "hasAttachments": "پیوست دارد",
+    "starred": "ستاره‌دار",
+    "unread": "خوانده‌نشده",
+    "emptySearch": "هیچ پیامی با جستجوی شما مطابقت ندارد",
+    "empty": "فهرست خالی است"
+  },
+  "pager": {
+    "range": "‎{{first}}–{{last}}‎ از {{total}}",
+    "found_one": "{{count}} پیام پیدا شد",
+    "found_other": "{{count}} پیام پیدا شد",
+    "noMessages": "پیامی نیست"
+  },
+  "bulk": {
+    "toolbar": "کارها برای پیام‌های انتخاب‌شده",
+    "selected_one": "{{count}} مورد انتخاب شد",
+    "selected_other": "{{count}} مورد انتخاب شد",
+    "clearSelection": "لغو انتخاب"
+  },
+  "actions": {
+    "restore": "بازیابی",
+    "notJunk": "هرزنامه نیست",
+    "notJunkLong": "هرزنامه نیست: انتقال به صندوق ورودی",
+    "markRead": "علامت‌گذاری به‌عنوان خوانده‌شده",
+    "markUnread": "علامت‌گذاری به‌عنوان خوانده‌نشده",
+    "addStar": "افزودن ستاره",
+    "removeStar": "برداشتن ستاره",
+    "archive": "بایگانی",
+    "junk": "هرزنامه",
+    "moveToJunk": "انتقال به هرزنامه",
+    "moveToFolder": "انتقال به پوشه",
+    "move": "انتقال",
+    "mark": "علامت‌گذاری",
+    "deleteForGood": "حذف همیشگی",
+    "reply": "پاسخ",
+    "replyAll": "پاسخ به همه",
+    "forward": "بازارسال",
+    "draft": "پیش‌نویس",
+    "continueWriting": "ادامه نوشتن",
+    "download": "بارگیری"
+  },
+  "tips": {
+    "restore": "انتقال این پیام به پوشه‌ای که از آن حذف شده، یا به صندوق ورودی",
+    "continueWriting": "باز کردن این پیش‌نویس برای تکمیل و ارسال",
+    "reply": "پاسخ به فرستنده",
+    "replyAll": "پاسخ به فرستنده و همه افراد دیگر این پیام",
+    "forward": "فرستادن این پیام برای شخصی دیگر",
+    "archive": "انتقال به بایگانی برای خلوت شدن صندوق. هر وقت بخواهید همان‌جا پیدایش می‌کنید.",
+    "notJunk": "این هرزنامه نیست: انتقال به صندوق ورودی",
+    "junk": "انتقال به هرزنامه (نامه‌های ناخواسته)",
+    "deleteForGood": "حذف همیشگی. این کار قابل بازگشت نیست.",
+    "delete": "انتقال به سطل زباله. بعداً می‌توانید بازیابی‌اش کنید.",
+    "move": "انتقال به پوشه‌ای دیگر",
+    "mark": "علامت‌گذاری به‌عنوان خوانده‌شده یا خوانده‌نشده، یا افزودن ستاره",
+    "download": "بارگیری کل پیام به‌صورت فایل ‎.eml‎"
+  },
+  "reader": {
+    "region": "پیام",
+    "toolbar": "کارهای پیام",
+    "backToList": "برگشت به فهرست",
+    "loading": "در حال بارگیری پیام…",
+    "selectPrompt": "برای خواندن، پیامی را انتخاب کنید",
+    "tip": "نکته: چند پیام را علامت بزنید تا یک‌جا رویشان کاری انجام دهید، یا آن‌ها را روی پوشه‌ای بکشید."
+  },
+  "confirmDelete": {
+    "title_one": "این پیام برای همیشه حذف شود؟",
+    "title_other": "{{count}} پیام برای همیشه حذف شوند؟",
+    "message_one": "این پیام از قبل در سطل زباله است، بنابراین بعداً قابل بازیابی نیست.",
+    "message_other": "این پیام‌ها از قبل در سطل زباله هستند، بنابراین بعداً قابل بازیابی نیستند.",
+    "confirm": "حذف همیشگی"
+  },
+  "confirmTrash": {
+    "title_one": "این پیام به سطل زباله منتقل شود؟",
+    "title_other": "{{count}} پیام به سطل زباله منتقل شوند؟",
+    "message": "بعداً می‌توانید از سطل زباله بازیابی کنید.",
+    "confirm": "انتقال به سطل زباله"
+  },
+  "toast": {
+    "folderChanged": "این پوشه در سرور تغییر کرد. فهرست دوباره بارگیری شد.",
+    "restored_one": "پیام بازیابی شد.",
+    "restored_other": "{{count}} پیام بازیابی شد.",
+    "updated_one": "{{count}} پیام به‌روزرسانی شد.",
+    "updated_other": "{{count}} پیام به‌روزرسانی شد.",
+    "deletedForGood_one": "پیام برای همیشه حذف شد.",
+    "deletedForGood_other": "{{count}} پیام برای همیشه حذف شد.",
+    "movedToTrash_one": "پیام به سطل زباله منتقل شد.",
+    "movedToTrash_other": "{{count}} پیام به سطل زباله منتقل شد.",
+    "archived_one": "پیام بایگانی شد.",
+    "archived_other": "{{count}} پیام بایگانی شد.",
+    "movedToJunk_one": "پیام به هرزنامه منتقل شد.",
+    "movedToJunk_other": "{{count}} پیام به هرزنامه منتقل شد.",
+    "movedToInbox_one": "پیام به صندوق ورودی منتقل شد.",
+    "movedToInbox_other": "{{count}} پیام به صندوق ورودی منتقل شد.",
+    "movedTo_one": "پیام به {{folder}} منتقل شد.",
+    "movedTo_other": "{{count}} پیام به {{folder}} منتقل شد.",
+    "archiveCreated": "پوشه بایگانی برایتان ساخته شد.",
+    "undo": "واگرد",
+    "restoredTo_one": "پیام به {{folder}} بازیابی شد.",
+    "restoredTo_other": "{{count}} پیام به {{folder}} بازیابی شد.",
+    "openFolder": "باز کردن {{folder}}",
+    "open": "باز کردن",
+    "noInbox": "صندوق ورودی‌ای برای بازیابی وجود ندارد.",
+    "folderCreated": "پوشه «{{name}}» ساخته شد.",
+    "folderRenamed": "نام پوشه به «{{name}}» تغییر کرد.",
+    "folderDeleted": "پوشه «{{name}}» حذف شد."
+  },
+  "quote": {
+    "replyHeader": "در {{date}}، {{name}} نوشت:",
+    "someone": "شخصی",
+    "forwardedMessage": "---------- پیام بازارسال‌شده ---------",
+    "from": "از: {{value}}",
+    "date": "تاریخ: {{value}}",
+    "subject": "موضوع: {{value}}",
+    "to": "به: {{value}}",
+    "cc": "رونوشت: {{value}}",
+    "attachmentsNote_one": "پیوست اصلی هنوز بازارسال نمی‌شود. وقتی پیوست‌ها پشتیبانی شدند، آن را بارگیری و پیوست کنید.",
+    "attachmentsNote_other": "{{count}} پیوست اصلی هنوز بازارسال نمی‌شوند. وقتی پیوست‌ها پشتیبانی شدند، آن‌ها را بارگیری و پیوست کنید."
+  },
+  "message": {
+    "star": "ستاره‌دار کردن این پیام",
+    "removeStar": "برداشتن ستاره",
+    "to": "به: {{list}}",
+    "cc": "رونوشت: {{list}}",
+    "content": "محتوای پیام",
+    "tooComplex": "قالب‌بندی این پیام برای نمایش امن بیش از حد بزرگ یا پیچیده است، بنابراین به‌صورت متن ساده نشان داده می‌شود.",
+    "attachments": "پیوست‌ها",
+    "downloadFile": "بارگیری {{name}}",
+    "sizeB": "‎{{n}} B‎",
+    "sizeKB": "‎{{n}} KB‎"
+  },
+  "format": {
+    "unknownSender": "(فرستنده ناشناس)"
+  }
+}

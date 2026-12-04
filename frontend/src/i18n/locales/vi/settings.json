@@ -1,0 +1,123 @@
+{
+  "nav": {
+    "title": "Cài đặt",
+    "sections": "Các mục cài đặt",
+    "back": "Quay lại cài đặt",
+    "about": "Giới thiệu về $t(common:appName)"
+  },
+  "sections": {
+    "general": { "label": "Chung", "hint": "Tên và múi giờ của bạn" },
+    "appearance": { "label": "Giao diện", "hint": "Chủ đề và mật độ danh sách" },
+    "signatures": { "label": "Chữ ký", "hint": "Được thêm vào thư bạn viết" }
+  },
+  "general": {
+    "name": {
+      "title": "Tên hiển thị",
+      "hint": "Hiển thị cho người nhận thư của bạn, bên cạnh địa chỉ của bạn.",
+      "placeholder": "Tên của bạn",
+      "invalid": "Không dùng < > và \" để tên không thể trông giống một địa chỉ khác.",
+      "saved": "Đã lưu tên hiển thị.",
+      "recipientsSee": "Người nhận sẽ thấy:"
+    },
+    "language": {
+      "title": "Ngôn ngữ",
+      "hint": "Ngôn ngữ của các nút, menu và thông báo. Email của bạn không bao giờ được dịch.",
+      "saved": "Đã lưu ngôn ngữ."
+    },
+    "timeZone": {
+      "title": "Múi giờ",
+      "hint": "Dùng cho ngày giờ hiển thị trong thư của bạn.",
+      "saved": "Đã lưu múi giờ.",
+      "automatic": "Tự động (thiết bị này: {{zone}})"
+    },
+    "suggestions": {
+      "title": "Gợi ý địa chỉ",
+      "hint": "Khi bạn nhập người nhận, Foxalora gợi ý danh bạ và các địa chỉ bạn đã từng gửi thư. Chỉ địa chỉ được lưu, không bao giờ lưu nội dung thư.",
+      "remember": "Ghi nhớ các địa chỉ tôi gửi thư đến",
+      "enabled": "Các địa chỉ bạn gửi thư đến sẽ được gợi ý.",
+      "disabled": "Địa chỉ mới sẽ không được ghi nhớ.",
+      "clear": "Xóa lịch sử địa chỉ",
+      "clearTitle": "Xóa lịch sử địa chỉ?",
+      "clearMessage": "Các địa chỉ bạn đã gửi thư đến sẽ không được gợi ý nữa. Danh bạ của bạn vẫn được giữ.",
+      "clearConfirm": "Xóa lịch sử",
+      "cleared": "Đã xóa lịch sử địa chỉ."
+    },
+    "guide": {
+      "title": "Bắt đầu",
+      "hint": "Hướng dẫn nhanh về các phần chính của $t(common:appName).",
+      "show": "Hiện lại hướng dẫn chào mừng"
+    },
+    "reset": {
+      "title": "Đặt lại cài đặt",
+      "hint": "Đưa tên, múi giờ, chủ đề và mật độ về mặc định. Chữ ký và danh bạ vẫn được giữ.",
+      "confirmTitle": "Đặt lại cài đặt của bạn?",
+      "confirmMessage": "Tên, múi giờ, chủ đề, mật độ và cài đặt gợi ý sẽ trở về mặc định. Danh bạ và chữ ký vẫn được giữ.",
+      "confirmLabel": "Đặt lại cài đặt",
+      "done": "Đã đặt lại cài đặt.",
+      "button": "Đặt lại về mặc định"
+    }
+  },
+  "appearance": {
+    "theme": {
+      "title": "Chủ đề",
+      "saved": "Đã lưu chủ đề.",
+      "system": "Hệ thống",
+      "systemHint": "Theo thiết bị của bạn",
+      "light": "Sáng",
+      "lightHint": "Nền sáng",
+      "dark": "Tối",
+      "darkHint": "Nền tối"
+    },
+    "density": {
+      "title": "Mật độ danh sách thư",
+      "label": "Mật độ",
+      "saved": "Đã lưu mật độ.",
+      "comfortable": "Thoải mái",
+      "comfortableHint": "Có ảnh người gửi và nhiều khoảng trống hơn",
+      "compact": "Gọn",
+      "compactHint": "Hiển thị nhiều thư hơn trên màn hình"
+    }
+  },
+  "signatures": {
+    "title": "Chữ ký của bạn",
+    "hint": "Chữ ký mặc định được thêm vào thư mới, thư trả lời và thư chuyển tiếp. Bạn có thể đổi hoặc bỏ chữ ký trong khi viết.",
+    "new": "Chữ ký mới",
+    "empty": "Chưa có chữ ký nào",
+    "default": "Mặc định",
+    "defaultName": "Mặc định",
+    "emptyPreview": "(trống)",
+    "images_other": "{{count}} hình ảnh",
+    "makeDefault": "Đặt làm mặc định",
+    "madeDefault": "“{{name}}” hiện là chữ ký mặc định.",
+    "deleteTitle": "Xóa chữ ký “{{name}}”?",
+    "deleteMessage": "Các thư bạn đã gửi sẽ không thay đổi.",
+    "deleteConfirm": "Xóa chữ ký",
+    "deleted": "Đã xóa chữ ký.",
+    "form": {
+      "newTitle": "Chữ ký mới",
+      "editTitle": "Chỉnh sửa chữ ký",
+      "name": "Tên",
+      "namePlaceholder": "Ví dụ: Công việc",
+      "signature": "Chữ ký",
+      "contentHint": "Văn bản, định dạng, liên kết và tối đa 3 hình ảnh như logo của bạn (PNG, JPEG hoặc GIF, mỗi ảnh 64 KB). Hình ảnh được gửi kèm từng thư nên hiển thị mà không cần tải gì từ internet.",
+      "makeDefault": "Thêm chữ ký này vào thư mới",
+      "nameRequired": "Hãy đặt tên cho chữ ký.",
+      "saved": "Đã lưu chữ ký.",
+      "save": "Lưu chữ ký"
+    }
+  },
+  "editor": {
+    "placeholder": "Tên, chức danh, số điện thoại của bạn…",
+    "label": "Chữ ký",
+    "toolbarLabel": "Định dạng chữ ký",
+    "addImage": "Thêm hình ảnh, chẳng hạn logo của bạn (PNG, JPEG hoặc GIF, tối đa {{max}} KB)",
+    "imageType": "Hãy dùng ảnh PNG, JPEG hoặc GIF. Các định dạng khác không hiển thị được trong mọi ứng dụng thư.",
+    "imageTooBig": "Ảnh này {{size}} KB. Ảnh trong chữ ký chỉ được tối đa {{max}} KB. Hãy thử phiên bản nhỏ hơn của logo.",
+    "imageCount_other": "Một chữ ký chỉ có thể có tối đa {{count}} hình ảnh."
+  },
+  "about": {
+    "version": "Phiên bản 0.1 (bản thử nghiệm)",
+    "privacy": "Thư của bạn luôn nằm trên máy chủ của nhà cung cấp hosting. Foxalora chỉ đọc thư khi bạn mở và không giữ bản sao.",
+    "licence": "Phần mềm tự do theo Giấy phép Công cộng GNU phiên bản 3 trở lên, với ngoại lệ cho giao diện (skin) và trình bổ trợ (plugin)."
+  }
+}

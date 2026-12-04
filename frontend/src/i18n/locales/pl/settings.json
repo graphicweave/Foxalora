@@ -1,0 +1,129 @@
+{
+  "nav": {
+    "title": "Ustawienia",
+    "sections": "Sekcje ustawień",
+    "back": "Wróć do ustawień",
+    "about": "O aplikacji $t(common:appName)"
+  },
+  "sections": {
+    "general": { "label": "Ogólne", "hint": "Imię i nazwisko oraz strefa czasowa" },
+    "appearance": { "label": "Wygląd", "hint": "Motyw i gęstość listy" },
+    "signatures": { "label": "Podpisy", "hint": "Dodawane do wiadomości, które piszesz" }
+  },
+  "general": {
+    "name": {
+      "title": "Nazwa wyświetlana",
+      "hint": "Widoczna obok Twojego adresu dla osób, do których piszesz.",
+      "placeholder": "Twoje imię i nazwisko",
+      "invalid": "Pomiń znaki < > i \", aby nazwa nie mogła wyglądać jak inny adres.",
+      "saved": "Zapisano nazwę wyświetlaną.",
+      "recipientsSee": "Odbiorcy widzą:"
+    },
+    "language": {
+      "title": "Język",
+      "hint": "Język przycisków, menu i komunikatów. Twoje e-maile nigdy nie są tłumaczone.",
+      "saved": "Zapisano język."
+    },
+    "timeZone": {
+      "title": "Strefa czasowa",
+      "hint": "Używana dla dat i godzin wyświetlanych w poczcie.",
+      "saved": "Zapisano strefę czasową.",
+      "automatic": "Automatycznie (to urządzenie: {{zone}})"
+    },
+    "suggestions": {
+      "title": "Podpowiedzi adresów",
+      "hint": "Podczas wpisywania odbiorcy Foxalora podpowiada Twoje kontakty i adresy, na które pisano wcześniej. Zapisywany jest tylko adres, nigdy wiadomość.",
+      "remember": "Zapamiętuj adresy, na które piszę",
+      "enabled": "Adresy, na które piszesz, będą podpowiadane.",
+      "disabled": "Nowe adresy nie będą zapamiętywane.",
+      "clear": "Wyczyść historię adresów",
+      "clearTitle": "Wyczyścić historię adresów?",
+      "clearMessage": "Adresy, na które pisano, nie będą już podpowiadane. Kontakty zostaną zachowane.",
+      "clearConfirm": "Wyczyść historię",
+      "cleared": "Historia adresów wyczyszczona."
+    },
+    "guide": {
+      "title": "Pierwsze kroki",
+      "hint": "Krótki przewodnik po głównych częściach aplikacji $t(common:appName).",
+      "show": "Pokaż ponownie przewodnik powitalny"
+    },
+    "reset": {
+      "title": "Resetuj ustawienia",
+      "hint": "Przywraca domyślne wartości nazwy, strefy czasowej, motywu i gęstości. Podpisy i kontakty zostaną zachowane.",
+      "confirmTitle": "Zresetować ustawienia?",
+      "confirmMessage": "Nazwa, strefa czasowa, motyw, gęstość i ustawienia podpowiedzi wrócą do wartości domyślnych. Kontakty i podpisy zostaną zachowane.",
+      "confirmLabel": "Resetuj ustawienia",
+      "done": "Ustawienia zresetowane.",
+      "button": "Przywróć domyślne"
+    }
+  },
+  "appearance": {
+    "theme": {
+      "title": "Motyw",
+      "saved": "Zapisano motyw.",
+      "system": "Systemowy",
+      "systemHint": "Zgodny z ustawieniami urządzenia",
+      "light": "Jasny",
+      "lightHint": "Jasne tło",
+      "dark": "Ciemny",
+      "darkHint": "Ciemne tło"
+    },
+    "density": {
+      "title": "Gęstość listy wiadomości",
+      "label": "Gęstość",
+      "saved": "Zapisano gęstość.",
+      "comfortable": "Komfortowy",
+      "comfortableHint": "Zdjęcia nadawców i więcej miejsca",
+      "compact": "Kompaktowy",
+      "compactHint": "Więcej wiadomości na ekranie"
+    }
+  },
+  "signatures": {
+    "title": "Twoje podpisy",
+    "hint": "Domyślny podpis jest dodawany do nowych wiadomości, odpowiedzi i wiadomości przekazywanych dalej. Podczas pisania możesz go zmienić lub usunąć.",
+    "new": "Nowy podpis",
+    "empty": "Nie ma jeszcze podpisów",
+    "default": "Domyślny",
+    "defaultName": "Domyślny",
+    "emptyPreview": "(pusty)",
+    "images_one": "{{count}} obraz",
+    "images_few": "{{count}} obrazy",
+    "images_many": "{{count}} obrazów",
+    "images_other": "{{count}} obrazów",
+    "makeDefault": "Ustaw jako domyślny",
+    "madeDefault": "„{{name}}” jest teraz podpisem domyślnym.",
+    "deleteTitle": "Usunąć podpis „{{name}}”?",
+    "deleteMessage": "Wiadomości już wysłane nie zostaną zmienione.",
+    "deleteConfirm": "Usuń podpis",
+    "deleted": "Podpis usunięty.",
+    "form": {
+      "newTitle": "Nowy podpis",
+      "editTitle": "Edytuj podpis",
+      "name": "Nazwa",
+      "namePlaceholder": "Na przykład: Praca",
+      "signature": "Podpis",
+      "contentHint": "Tekst, formatowanie, linki i maksymalnie 3 obrazy, np. logo (PNG, JPEG lub GIF, po 64 KB każdy). Obrazy są wysyłane z każdą wiadomością, więc wyświetlają się bez pobierania czegokolwiek z internetu.",
+      "makeDefault": "Dodawaj ten podpis do nowych wiadomości",
+      "nameRequired": "Nadaj podpisowi nazwę.",
+      "saved": "Podpis zapisany.",
+      "save": "Zapisz podpis"
+    }
+  },
+  "editor": {
+    "placeholder": "Twoje imię i nazwisko, stanowisko, numer telefonu…",
+    "label": "Podpis",
+    "toolbarLabel": "Formatowanie podpisu",
+    "addImage": "Dodaj obraz, np. logo (PNG, JPEG lub GIF, do {{max}} KB)",
+    "imageType": "Użyj obrazu PNG, JPEG lub GIF. Inne formaty nie wyświetlają się w każdej aplikacji pocztowej.",
+    "imageTooBig": "Ten obraz ma {{size}} KB. Obrazy w podpisie mogą mieć maksymalnie {{max}} KB. Spróbuj użyć mniejszej wersji logo.",
+    "imageCount_one": "Podpis może zawierać maksymalnie {{count}} obraz.",
+    "imageCount_few": "Podpis może zawierać maksymalnie {{count}} obrazy.",
+    "imageCount_many": "Podpis może zawierać maksymalnie {{count}} obrazów.",
+    "imageCount_other": "Podpis może zawierać maksymalnie {{count}} obrazów."
+  },
+  "about": {
+    "version": "Wersja 0.1 (prototyp)",
+    "privacy": "Twoja poczta pozostaje na serwerze Twojego dostawcy hostingu. Foxalora odczytuje ją, gdy ją otwierasz, i nie przechowuje kopii.",
+    "licence": "Wolne oprogramowanie na licencji GNU General Public License v3 lub nowszej, z wyjątkiem dla skórek i wtyczek."
+  }
+}
