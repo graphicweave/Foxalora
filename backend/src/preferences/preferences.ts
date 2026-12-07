@@ -19,11 +19,9 @@ export interface Preferences {
   spellCheck: boolean;
   /** The first-run guide was finished or skipped. */
   onboarded: boolean;
-  /** Interface language; emails themselves are never translated. */
-  language: 'en' | 'ar' | 'ur' | 'hi' | 'fr' | 'es';
 }
 
-export const DEFAULT_PREFERENCES: Preferences = { displayName: '', theme: 'system', density: 'comfortable', timeZone: 'auto', rememberRecipients: true, spellCheck: true, onboarded: false, language: 'en' };
+export const DEFAULT_PREFERENCES: Preferences = { displayName: '', theme: 'system', density: 'comfortable', timeZone: 'auto', rememberRecipients: true, spellCheck: true, onboarded: false };
 
 const TIME_ZONES = new Set([...Intl.supportedValuesOf('timeZone'), 'UTC']);
 
@@ -39,7 +37,6 @@ const CHECKS: { [K in keyof Preferences]: Check } = {
   rememberRecipients: (v) => typeof v === 'boolean',
   spellCheck: (v) => typeof v === 'boolean',
   onboarded: (v) => typeof v === 'boolean',
-  language: (v) => typeof v === 'string' && ['en', 'ar', 'ur', 'hi', 'fr', 'es'].includes(v),
 };
 const KEYS = Object.keys(CHECKS) as (keyof Preferences)[];
 

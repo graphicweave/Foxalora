@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { useTranslation } from 'react-i18next';
 import { ConfirmContext, type ConfirmOptions } from './confirm-context';
 import { Icon } from './icons';
 
@@ -10,7 +9,6 @@ interface Pending extends ConfirmOptions { resolve: (ok: boolean) => void }
  * stays there, Escape cancels, and focus returns to where it was afterwards.
  */
 export function ConfirmProvider({ children }: { children: ReactNode }) {
-  const { t } = useTranslation('common');
   const [pending, setPending] = useState<Pending | null>(null);
   const returnTo = useRef<HTMLElement | null>(null);
   const box = useRef<HTMLDivElement>(null);
@@ -59,7 +57,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
             <h2 id={`${id}-t`}>{pending.title}</h2>
             {pending.message && <p id={`${id}-m`} className="muted">{pending.message}</p>}
             <div className="form-actions">
-              <button type="button" className="ghost" data-cancel onClick={() => close(false)}>{pending.cancelLabel ?? t('cancel')}</button>
+              <button type="button" className="ghost" data-cancel onClick={() => close(false)}>{pending.cancelLabel ?? 'Cancel'}</button>
               <button type="button" className={pending.danger ? 'primary danger' : 'primary'} data-confirm onClick={() => close(true)}>{pending.confirmLabel}</button>
             </div>
           </div>

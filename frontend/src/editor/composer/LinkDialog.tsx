@@ -1,6 +1,5 @@
 import { getMarkRange, type Editor } from '@tiptap/core';
 import { useState, type FormEvent } from 'react';
-import { useTranslation } from 'react-i18next';
 import { safeHref } from '../allowlist';
 
 const EMAIL = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
@@ -26,7 +25,6 @@ function currentLink(editor: Editor) {
 
 /** Gmail-style "Edit link" dialog: text to display, then a web or email address. */
 export function LinkDialog({ editor, onClose }: { editor: Editor; onClose: () => void }) {
-  const { t } = useTranslation('compose');
   const [initial] = useState(() => currentLink(editor));
   const [text, setText] = useState(initial.text);
   const [addr, setAddr] = useState(initial.href.replace(/^mailto:/, ''));
@@ -36,7 +34,7 @@ export function LinkDialog({ editor, onClose }: { editor: Editor; onClose: () =>
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (!target) {
-      setError(t('linkDialog.invalid'));
+      setError('Enter a web address (https://…) or an email address.');
       return;
     }
     const display = text.trim() || addr.trim();
@@ -66,18 +64,18 @@ export function LinkDialog({ editor, onClose }: { editor: Editor; onClose: () =>
       onKeyDown={(e) => e.key === 'Escape' && (e.stopPropagation(), onClose(), editor.commands.focus())}
     >
       <form onSubmit={submit}>
-        <h2 id="fx-link-title" className="fx-dialog-title">{initial.href ? t('linkDialog.editTitle') : t('linkDialog.insertTitle')}</h2>
+        <h2 id="fx-link-title" className="fx-dialog-title">{initial.href ? 'Edit link' : 'Insert link'}</h2>
         <label className="fx-field">
-          {t('linkDialog.textLabel')}
+          Text to display
           <input value={text} onChange={(e) => setText(e.target.value)} autoFocus={!!initial.text === false} />
         </label>
         <label className="fx-field">
-          {t('linkDialog.addressLabel')}
+          Web address or email address
           <input
             value={addr}
             autoFocus={!!initial.text}
             inputMode="url"
-            placeholder={t('linkDialog.addressPlaceholder')}
+            placeholder="https://example.com or name@example.com"
             aria-invalid={!!error}
             aria-describedby="fx-link-err"
             onChange={(e) => (setAddr(e.target.value), setError(''))}
@@ -85,13 +83,13 @@ export function LinkDialog({ editor, onClose }: { editor: Editor; onClose: () =>
         </label>
         <div id="fx-link-err" className="fx-error" role="alert">{error}</div>
         {target?.startsWith('http') && (
-          <a className="fx-test-link" href={target} target="_blank" rel="noopener noreferrer">{t('linkDialog.test')}</a>
+          <a className="fx-test-link" href={target} target="_blank" rel="noopener noreferrer">Test this link</a>
         )}
         <div className="fx-dialog-actions">
-          {initial.href && <button type="button" className="fx-plain" onClick={remove}>{t('linkDialog.removeLink')}</button>}
+          {initial.href && <button type="button" className="fx-plain" onClick={remove}>Remove link</button>}
           <span className="fx-grow" />
-          <button type="button" className="fx-plain" onClick={() => (onClose(), editor.commands.focus())}>{t('common:cancel')}</button>
-          <button type="submit" className="fx-primary">{t('linkDialog.ok')}</button>
+          <button type="button" className="fx-plain" onClick={() => (onClose(), editor.commands.focus())}>Cancel</button>
+          <button type="submit" className="fx-primary">OK</button>
         </div>
       </form>
     </div>

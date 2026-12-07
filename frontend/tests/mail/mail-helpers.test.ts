@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import '../../src/i18n';
 import { folderIcon, folderLabel, folderRows, formatBytes, isProtected, moveTargets, restoreTarget, sortFolders } from '../../src/mail/folders';
 import { avatarOf, forwardSubject, replyAllRecipients, replySubject, setDisplayTimeZone, shortDate } from '../../src/mail/format';
 

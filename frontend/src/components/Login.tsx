@@ -1,10 +1,8 @@
 import { FormEvent, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { api } from '../api';
 import { Icon, Logo } from '../ui/icons';
 
 export default function Login({ onLogin }: { onLogin: (email: string) => void }) {
-  const { t } = useTranslation('shell');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -20,7 +18,7 @@ export default function Login({ onLogin }: { onLogin: (email: string) => void })
       setPassword(''); // do not keep the password in component state
       onLogin(r.email);
     } catch (err: any) {
-      setError(err.message || t('login.failed'));
+      setError(err.message || 'Login failed');
     } finally {
       setBusy(false);
     }
@@ -31,25 +29,25 @@ export default function Login({ onLogin }: { onLogin: (email: string) => void })
       <form className="login" onSubmit={submit}>
         <div className="login-brand">
           <Logo size={44} className="brand" />
-          <h1>{t('common:appName')}</h1>
-          <p className="muted">{t('login.intro')}</p>
+          <h1>Foxalora Mail</h1>
+          <p className="muted">Sign in with your email address and password.</p>
         </div>
         <label>
-          {t('login.emailLabel')}
+          Email address
           <input type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus placeholder="you@example.com" />
         </label>
         <label>
-          {t('login.passwordLabel')}
+          Password
           <div className="password-field">
             <input type={showPassword ? 'text' : 'password'} autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
-            <button type="button" className="icon-btn" onClick={() => setShowPassword((v) => !v)} aria-label={showPassword ? t('login.hidePassword') : t('login.showPassword')} aria-pressed={showPassword}>
+            <button type="button" className="icon-btn" onClick={() => setShowPassword((v) => !v)} aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword}>
               {showPassword ? Icon.eyeOff : Icon.eye}
             </button>
           </div>
         </label>
         {error && <div className="notice error" role="alert">{Icon.alert}<span>{error}</span></div>}
-        <button className="primary" disabled={busy}>{busy ? t('login.signingIn') : t('login.signIn')}</button>
-        <p className="muted small">{t('login.forgotPassword')}</p>
+        <button className="primary" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
+        <p className="muted small">Forgot your password? Contact your hosting provider.</p>
       </form>
     </main>
   );

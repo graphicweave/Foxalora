@@ -32,12 +32,6 @@
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; }
 body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
-/* Script-specific stacks: OS fonts only, no webfonts. Urdu is conventionally Nastaliq,
-   whose tall ascenders/descenders need a looser line-height than the Latin default. */
-:lang(ar) body, body:lang(ar) { font-family: system-ui, -apple-system, "Segoe UI", "Noto Naskh Arabic", "Noto Sans Arabic", "Geeza Pro", Tahoma, sans-serif; }
-:lang(ur) body, body:lang(ur) { font-family: "Noto Nastaliq Urdu", "Urdu Typesetting", "Jameel Noori Nastaleeq", system-ui, "Segoe UI", "Noto Naskh Arabic", Tahoma, sans-serif; line-height: 1.9; }
-/* Direction-relative icons (back, chevrons, reply, undo...) flip with the layout. */
-[dir='rtl'] .rtl-mirror { transform: scaleX(-1); }
 button, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: default; }
@@ -102,7 +96,7 @@ button.ghost { border: 1px solid var(--line); border-radius: 8px; padding: 6px 1
 .pane-head { height: 60px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-bottom: 1px solid var(--line); background: var(--surface); }
 
 .rail { display: flex; flex-direction: column; gap: 2px; padding: 12px 6px; background: var(--surface); border-right: 1px solid var(--line); min-height: 0; }
-.rail-logo { display: grid; place-items: center; height: 44px; margin-bottom: 10px; color: var(--accent); border: 0; padding: 0; background: none; cursor: pointer; }
+.rail-logo { display: grid; place-items: center; height: 44px; margin-bottom: 10px; color: var(--accent); }
 .rail-btn { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; border: 0; background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 500; }
 .rail-icon { display: grid; place-items: center; width: 52px; height: 32px; border-radius: 16px; transition: background .15s; }
 .rail-btn:hover { color: var(--text); }

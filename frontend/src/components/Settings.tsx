@@ -1,9 +1,7 @@
 import type { JSONContent } from '@tiptap/core';
 import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
-import { useTranslation } from 'react-i18next';
 import { api, type Preferences, type SignatureRecord } from '../api';
 import { serializeEmail } from '../editor/serialize';
-import { LANGUAGES, isLanguage } from '../i18n/language';
 import { Icon } from '../ui/icons';
 import { usePrefs } from '../ui/prefs-context';
 import { useConfirm } from '../ui/confirm-context';
@@ -13,10 +11,10 @@ import SignatureEditor from './SignatureEditor';
 
 type Section = 'general' | 'appearance' | 'signatures';
 
-const SECTIONS: { id: Section; icon: ReactNode }[] = [
-  { id: 'general', icon: Icon.user },
-  { id: 'appearance', icon: Icon.palette },
-  { id: 'signatures', icon: Icon.pen },
+const SECTIONS: { id: Section; label: string; hint: string; icon: ReactNode }[] = [
+  { id: 'general', label: 'General', hint: 'Your name and time zone', icon: Icon.user },
+  { id: 'appearance', label: 'Appearance', hint: 'Theme and list density', icon: Icon.palette },
+  { id: 'signatures', label: 'Signatures', hint: 'Added to the messages you write', icon: Icon.pen },
 ];
 
 // Intl.supportedValuesOf is newer than the TypeScript lib this project targets.
@@ -30,30 +28,29 @@ export default function Settings({ email, signatures, onSignaturesChanged, onAbo
   onAbout: () => void;
   onGuide: () => void;
 }) {
-  const { t } = useTranslation('settings');
   const [section, setSection] = useState<Section>('general');
   const [open, setOpen] = useState(false); // phones: section list or section content
 
   return (
     <main id="main" tabIndex={-1} className={`settings-view ${open ? 'has-detail' : ''}`}>
-      <nav className="list settings-nav" aria-label={t('nav.sections')}>
-        <div className="pane-head"><h1 className="pane-title">{t('nav.title')}</h1></div>
+      <nav className="list settings-nav" aria-label="Settings sections">
+        <div className="pane-head"><h1 className="pane-title">Settings</h1></div>
         <ul className="section-list">
           {SECTIONS.map((s) => (
             <li key={s.id}>
               <button type="button" className={`section-btn ${section === s.id ? 'active' : ''}`} aria-current={section === s.id ? 'page' : undefined} onClick={() => { setSection(s.id); setOpen(true); }}>
                 {s.icon}
-                <span><strong>{t(`sections.${s.id}.label`)}</strong><small>{t(`sections.${s.id}.hint`)}</small></span>
+                <span><strong>{s.label}</strong><small>{s.hint}</small></span>
               </button>
             </li>
           ))}
         </ul>
-        <button type="button" className="link about-link" onClick={onAbout}>{Icon.info} {t('nav.about')}</button>
+        <button type="button" className="link about-link" onClick={onAbout}>{Icon.info} About Foxalora Mail</button>
       </nav>
       <section className="reader settings-body" aria-labelledby="settings-title">
         <div className="pane-head toolbar">
-          <button type="button" className="icon-btn only-mobile" aria-label={t('nav.back')} onClick={() => setOpen(false)}>{Icon.back}</button>
-          <h2 id="settings-title" className="pane-title">{t(`sections.${section}.label`)}</h2>
+          <button type="button" className="icon-btn only-mobile" aria-label="Back to settings" onClick={() => setOpen(false)}>{Icon.back}</button>
+          <h2 id="settings-title" className="pane-title">{SECTIONS.find((s) => s.id === section)!.label}</h2>
         </div>
         <div className="reader-body">
           <div className="settings-content">
@@ -71,8 +68,7 @@ export default function Settings({ email, signatures, onSignaturesChanged, onAbo
 function useSave() {
   const { save } = usePrefs();
   const toast = useToast();
-  const { t } = useTranslation('settings');
-  return async (change: Partial<Preferences>, done = t('common:saved')) => {
+  return async (change: Partial<Preferences>, done = 'Saved.') => {
     try {
       await save(change);
       toast('success', done);
@@ -85,7 +81,6 @@ function useSave() {
 }
 
 function General({ email, onGuide }: { email: string; onGuide: () => void }) {
-  const { t } = useTranslation('settings');
   const { prefs, reset } = usePrefs();
   const toast = useToast();
   const confirm = useConfirm();
@@ -102,92 +97,84 @@ function General({ email, onGuide }: { email: string; onGuide: () => void }) {
   async function saveName(e: FormEvent) {
     e.preventDefault();
     if (/[<>"]/.test(name)) {
-      setNameErr(t('general.name.invalid'));
+      setNameErr('Leave out < > and " so the name cannot look like another address.');
       return;
     }
     setNameErr('');
-    await save({ displayName: name.trim() }, t('general.name.saved'));
+    await save({ displayName: name.trim() }, 'Display name saved.');
   }
 
   return (
     <>
       <form className="setting-card" onSubmit={saveName}>
-        <h3>{t('general.name.title')}</h3>
-        <p className="muted small">{t('general.name.hint')}</p>
+        <h3>Display name</h3>
+        <p className="muted small">Shown to people you write to, next to your address.</p>
         <div className="inline-field">
-          <input value={name} onChange={(e) => setName(e.target.value)} maxLength={100} aria-label={t('general.name.title')} placeholder={t('general.name.placeholder')} dir="auto" />
-          <button className="primary" disabled={name.trim() === prefs.displayName}>{t('common:save')}</button>
+          <input value={name} onChange={(e) => setName(e.target.value)} maxLength={100} aria-label="Display name" placeholder="Your name" dir="auto" />
+          <button className="primary" disabled={name.trim() === prefs.displayName}>Save</button>
         </div>
         {nameErr && <div className="notice error" role="alert">{Icon.alert}<span>{nameErr}</span></div>}
         <p className="preview-line">
-          <span className="muted small">{t('general.name.recipientsSee')}</span> <strong dir="auto">{name.trim() ? `${name.trim()} <${email}>` : email}</strong>
+          <span className="muted small">Recipients see:</span> <strong dir="auto">{name.trim() ? `${name.trim()} <${email}>` : email}</strong>
         </p>
       </form>
 
       <div className="setting-card">
-        <h3><label htmlFor="lang">{t('general.language.title')}</label></h3>
-        <p className="muted small">{t('general.language.hint')}</p>
-        <select id="lang" value={prefs.language} onChange={(e) => isLanguage(e.target.value) && save({ language: e.target.value }, t('general.language.saved'))}>
-          {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.native}</option>)}
-        </select>
-      </div>
-
-      <div className="setting-card">
-        <h3><label htmlFor="tz">{t('general.timeZone.title')}</label></h3>
-        <p className="muted small">{t('general.timeZone.hint')}</p>
-        <select id="tz" value={prefs.timeZone} onChange={(e) => save({ timeZone: e.target.value }, t('general.timeZone.saved'))}>
-          <option value="auto">{t('general.timeZone.automatic', { zone: BROWSER_TZ })}</option>
+        <h3><label htmlFor="tz">Time zone</label></h3>
+        <p className="muted small">Used for the dates and times shown in your mail.</p>
+        <select id="tz" value={prefs.timeZone} onChange={(e) => save({ timeZone: e.target.value }, 'Time zone saved.')}>
+          <option value="auto">Automatic (this device: {BROWSER_TZ})</option>
           {TIME_ZONES.map((tz) => <option key={tz} value={tz}>{tz.replace(/_/g, ' ')}</option>)}
         </select>
       </div>
 
       <div className="setting-card">
-        <h3>{t('general.suggestions.title')}</h3>
-        <p className="muted small">{t('general.suggestions.hint')}</p>
+        <h3>Address suggestions</h3>
+        <p className="muted small">While you type a recipient, Foxalora suggests your contacts and the addresses you have written to before. Only the address is kept, never the message.</p>
         <label className="checkbox">
-          <input type="checkbox" checked={prefs.rememberRecipients} onChange={(e) => save({ rememberRecipients: e.target.checked }, e.target.checked ? t('general.suggestions.enabled') : t('general.suggestions.disabled'))} />
-          {t('general.suggestions.remember')}
+          <input type="checkbox" checked={prefs.rememberRecipients} onChange={(e) => save({ rememberRecipients: e.target.checked }, e.target.checked ? 'Addresses you write to will be suggested.' : 'New addresses will not be remembered.')} />
+          Remember the addresses I write to
         </label>
         <button
           type="button"
           className="ghost"
           onClick={async () => {
-            if (!(await confirm({ title: t('general.suggestions.clearTitle'), message: t('general.suggestions.clearMessage'), confirmLabel: t('general.suggestions.clearConfirm'), danger: true }))) return;
+            if (!(await confirm({ title: 'Clear the address history?', message: 'Addresses you have written to are no longer suggested. Your contacts are kept.', confirmLabel: 'Clear history', danger: true }))) return;
             try {
               await api.clearRecent();
-              toast('success', t('general.suggestions.cleared'));
+              toast('success', 'Address history cleared.');
             } catch (e) {
               toast('error', (e as Error).message);
             }
           }}
         >
-          {t('general.suggestions.clear')}
+          Clear address history
         </button>
       </div>
 
       <div className="setting-card">
-        <h3>{t('general.guide.title')}</h3>
-        <p className="muted small">{t('general.guide.hint')}</p>
-        <button type="button" className="ghost" onClick={onGuide}>{t('general.guide.show')}</button>
+        <h3>Getting started</h3>
+        <p className="muted small">A short tour of the main parts of Foxalora Mail.</p>
+        <button type="button" className="ghost" onClick={onGuide}>Show the welcome guide again</button>
       </div>
 
       <div className="setting-card">
-        <h3>{t('general.reset.title')}</h3>
-        <p className="muted small">{t('general.reset.hint')}</p>
+        <h3>Reset settings</h3>
+        <p className="muted small">Puts name, time zone, theme and density back to the defaults. Signatures and contacts are kept.</p>
         <button
           type="button"
           className="ghost danger-text"
           onClick={async () => {
-            if (!(await confirm({ title: t('general.reset.confirmTitle'), message: t('general.reset.confirmMessage'), confirmLabel: t('general.reset.confirmLabel'), danger: true }))) return;
+            if (!(await confirm({ title: 'Reset your settings?', message: 'Name, time zone, theme, density and suggestion settings go back to the defaults. Contacts and signatures are kept.', confirmLabel: 'Reset settings', danger: true }))) return;
             try {
               await reset();
-              toast('success', t('general.reset.done'));
+              toast('success', 'Settings reset.');
             } catch (e) {
               toast('error', (e as Error).message);
             }
           }}
         >
-          {t('general.reset.button')}
+          Reset to defaults
         </button>
       </div>
     </>
@@ -210,33 +197,32 @@ function Choice<T extends string>({ name, value, options, onChange }: { name: st
 }
 
 function Appearance() {
-  const { t } = useTranslation('settings');
   const { prefs } = usePrefs();
   const save = useSave();
   return (
     <>
       <div className="setting-card">
-        <h3>{t('appearance.theme.title')}</h3>
+        <h3>Theme</h3>
         <Choice
-          name={t('appearance.theme.title')}
+          name="Theme"
           value={prefs.theme}
-          onChange={(theme) => save({ theme }, t('appearance.theme.saved'))}
+          onChange={(theme) => save({ theme }, 'Theme saved.')}
           options={[
-            { value: 'system', label: t('appearance.theme.system'), hint: t('appearance.theme.systemHint'), preview: <span className="swatch system" aria-hidden="true" /> },
-            { value: 'light', label: t('appearance.theme.light'), hint: t('appearance.theme.lightHint'), preview: <span className="swatch light" aria-hidden="true" /> },
-            { value: 'dark', label: t('appearance.theme.dark'), hint: t('appearance.theme.darkHint'), preview: <span className="swatch dark" aria-hidden="true" /> },
+            { value: 'system', label: 'System', hint: 'Follows your device', preview: <span className="swatch system" aria-hidden="true" /> },
+            { value: 'light', label: 'Light', hint: 'Light background', preview: <span className="swatch light" aria-hidden="true" /> },
+            { value: 'dark', label: 'Dark', hint: 'Dark background', preview: <span className="swatch dark" aria-hidden="true" /> },
           ]}
         />
       </div>
       <div className="setting-card">
-        <h3>{t('appearance.density.title')}</h3>
+        <h3>Message list density</h3>
         <Choice
-          name={t('appearance.density.label')}
+          name="Density"
           value={prefs.density}
-          onChange={(density) => save({ density }, t('appearance.density.saved'))}
+          onChange={(density) => save({ density }, 'Density saved.')}
           options={[
-            { value: 'comfortable', label: t('appearance.density.comfortable'), hint: t('appearance.density.comfortableHint') },
-            { value: 'compact', label: t('appearance.density.compact'), hint: t('appearance.density.compactHint') },
+            { value: 'comfortable', label: 'Comfortable', hint: 'Sender pictures and more space' },
+            { value: 'compact', label: 'Compact', hint: 'More messages on screen' },
           ]}
         />
       </div>
@@ -248,7 +234,6 @@ const EMPTY_DOC: JSONContent = { type: 'doc', content: [{ type: 'paragraph' }] }
 const previewText = (doc: JSONContent) => serializeEmail(doc).text.trim();
 
 function Signatures({ signatures, onChanged }: { signatures: SignatureRecord[]; onChanged: () => void }) {
-  const { t } = useTranslation('settings');
   const toast = useToast();
   const confirm = useConfirm();
   const [editing, setEditing] = useState<(Omit<SignatureRecord, 'id'> & { id?: string }) | null>(null);
@@ -271,34 +256,34 @@ function Signatures({ signatures, onChanged }: { signatures: SignatureRecord[]; 
     <div className="setting-card">
       <div className="card-head">
         <div>
-          <h3>{t('signatures.title')}</h3>
-          <p className="muted small">{t('signatures.hint')}</p>
+          <h3>Your signatures</h3>
+          <p className="muted small">The default signature is added to new messages, replies and forwards. You can switch or remove it while writing.</p>
         </div>
-        <button type="button" className="primary with-icon" onClick={() => setEditing({ name: signatures.length ? '' : t('signatures.defaultName'), content: EMPTY_DOC, isDefault: !signatures.length })}>
-          {Icon.plus} {t('signatures.new')}
+        <button type="button" className="primary with-icon" onClick={() => setEditing({ name: signatures.length ? '' : 'Default', content: EMPTY_DOC, isDefault: !signatures.length })}>
+          {Icon.plus} New signature
         </button>
       </div>
       {signatures.length === 0 ? (
-        <div className="empty small-empty">{Icon.pen}<strong>{t('signatures.empty')}</strong></div>
+        <div className="empty small-empty">{Icon.pen}<strong>No signatures yet</strong></div>
       ) : (
         <ul className="signature-list">
           {signatures.map((s) => (
             <li key={s.id} className="signature-item">
               <div className="signature-text">
-                <strong dir="auto">{s.name}</strong>
-                {s.isDefault && <span className="badge-soft">{t('signatures.default')}</span>}
-                <p className="muted small signature-preview" dir="auto">{previewText(s.content) || (countImages(s.content) ? '' : t('signatures.emptyPreview'))}</p>
-                {countImages(s.content) > 0 && <p className="muted small">{Icon.paperclip} {t('signatures.images', { count: countImages(s.content) })}</p>}
+                <strong>{s.name}</strong>
+                {s.isDefault && <span className="badge-soft">Default</span>}
+                <p className="muted small signature-preview">{previewText(s.content) || (countImages(s.content) ? '' : '(empty)')}</p>
+                {countImages(s.content) > 0 && <p className="muted small">{Icon.paperclip} {countImages(s.content)} image{countImages(s.content) === 1 ? '' : 's'}</p>}
               </div>
               <div className="row-actions">
-                {!s.isDefault && <button type="button" className="link" onClick={() => run(() => api.updateSignature(s.id, { name: s.name, content: s.content, isDefault: true }), t('signatures.madeDefault', { name: s.name }))}>{t('signatures.makeDefault')}</button>}
-                <button type="button" className="link" onClick={() => setEditing(s)}>{t('common:edit')}</button>
+                {!s.isDefault && <button type="button" className="link" onClick={() => run(() => api.updateSignature(s.id, { name: s.name, content: s.content, isDefault: true }), `“${s.name}” is now the default.`)}>Make default</button>}
+                <button type="button" className="link" onClick={() => setEditing(s)}>Edit</button>
                 <button
                   type="button"
                   className="link danger-text"
-                  onClick={async () => (await confirm({ title: t('signatures.deleteTitle', { name: s.name }), message: t('signatures.deleteMessage'), confirmLabel: t('signatures.deleteConfirm'), danger: true })) && run(() => api.deleteSignature(s.id), t('signatures.deleted'))}
+                  onClick={async () => (await confirm({ title: `Delete the signature “${s.name}”?`, message: 'Messages you already sent are not changed.', confirmLabel: 'Delete signature', danger: true })) && run(() => api.deleteSignature(s.id), 'Signature deleted.')}
                 >
-                  {t('common:delete')}
+                  Delete
                 </button>
               </div>
             </li>
@@ -310,7 +295,6 @@ function Signatures({ signatures, onChanged }: { signatures: SignatureRecord[]; 
 }
 
 function SignatureForm({ initial, onCancel, onSaved }: { initial: Omit<SignatureRecord, 'id'> & { id?: string }; onCancel: () => void; onSaved: () => void }) {
-  const { t } = useTranslation('settings');
   const toast = useToast();
   const [name, setName] = useState(initial.name);
   const [isDefault, setIsDefault] = useState(initial.isDefault);
@@ -322,7 +306,7 @@ function SignatureForm({ initial, onCancel, onSaved }: { initial: Omit<Signature
   async function submit(e: FormEvent) {
     e.preventDefault();
     if (!name.trim()) {
-      setErr(t('signatures.form.nameRequired'));
+      setErr('Give the signature a name.');
       return;
     }
     setBusy(true);
@@ -331,7 +315,7 @@ function SignatureForm({ initial, onCancel, onSaved }: { initial: Omit<Signature
       const body = { name: name.trim(), content, isDefault };
       if (initial.id) await api.updateSignature(initial.id, body);
       else await api.createSignature(body);
-      toast('success', t('signatures.form.saved'));
+      toast('success', 'Signature saved.');
       onSaved();
     } catch (ex) {
       setErr((ex as Error).message);
@@ -341,24 +325,24 @@ function SignatureForm({ initial, onCancel, onSaved }: { initial: Omit<Signature
 
   return (
     <form className="setting-card" onSubmit={submit}>
-      <h3>{initial.id ? t('signatures.form.editTitle') : t('signatures.form.newTitle')}</h3>
+      <h3>{initial.id ? 'Edit signature' : 'New signature'}</h3>
       <label className="field">
-        {t('signatures.form.name')}
-        <input value={name} onChange={(e) => setName(e.target.value)} maxLength={100} placeholder={t('signatures.form.namePlaceholder')} autoFocus dir="auto" />
+        Name
+        <input value={name} onChange={(e) => setName(e.target.value)} maxLength={100} placeholder="For example: Work" autoFocus />
       </label>
       <div className="field">
-        <span id="sig-label">{t('signatures.form.signature')}</span>
+        <span id="sig-label">Signature</span>
         <SignatureEditor initial={start} onChange={setContent} />
-        <small className="muted">{t('signatures.form.contentHint')}</small>
+        <small className="muted">Text, formatting, links and up to 3 images such as your logo (PNG, JPEG or GIF, 64 KB each). Images are sent with each message, so they show without loading anything from the internet.</small>
       </div>
       <label className="checkbox">
         <input type="checkbox" checked={isDefault} onChange={(e) => setIsDefault(e.target.checked)} />
-        {t('signatures.form.makeDefault')}
+        Add this signature to new messages
       </label>
       {err && <div className="notice error" role="alert">{Icon.alert}<span>{err}</span></div>}
       <div className="form-actions">
-        <button type="button" className="ghost" onClick={onCancel}>{t('common:cancel')}</button>
-        <button className="primary" disabled={busy}>{busy ? t('common:saving') : t('signatures.form.save')}</button>
+        <button type="button" className="ghost" onClick={onCancel}>Cancel</button>
+        <button className="primary" disabled={busy}>{busy ? 'Saving…' : 'Save signature'}</button>
       </div>
     </form>
   );

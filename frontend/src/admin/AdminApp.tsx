@@ -1,5 +1,4 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { explainReason, type TestResult } from '../setup/setup-api';
 import '../setup/setup.css';
 import { ConfirmProvider } from '../ui/ConfirmProvider';
@@ -337,7 +336,6 @@ function Servers({ servers, reload }: { servers: AdminServer[]; reload: () => Pr
 }
 
 function ServerEditor({ initial, id, onClose }: { initial: ServerForm; id: string | null; onClose: (changed: boolean) => void }) {
-  const { t } = useTranslation('setup');
   const [f, setF] = useState<ServerForm>(initial);
   const [sameHost, setSameHost] = useState(!initial.smtpHost || initial.smtpHost === initial.imapHost);
   const [mailbox, setMailbox] = useState({ email: '', password: '' });
@@ -404,7 +402,7 @@ function ServerEditor({ initial, id, onClose }: { initial: ServerForm; id: strin
           <button type="button" className="ghost" disabled={busy || !f.imapHost} onClick={runTest}>Test connection</button>
           {test && (['imap', 'smtp'] as const).map((k) => (
             <p key={k} className={`admin-test ${test[k].ok ? 'ok' : 'fail'}`}>
-              <strong>{k.toUpperCase()}</strong> {test[k].ok ? (test.loginTested ? 'connected securely and signed in.' : 'connected securely.') : explainReason(t, test[k].reason)}
+              <strong>{k.toUpperCase()}</strong> {test[k].ok ? (test.loginTested ? 'connected securely and signed in.' : 'connected securely.') : explainReason(test[k].reason)}
             </p>
           ))}
         </fieldset>
