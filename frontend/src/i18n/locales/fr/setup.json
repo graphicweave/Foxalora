@@ -22,7 +22,7 @@
     "invalid": "Ceci n'est pas un lien de configuration."
   },
   "done": {
-    "title": "Foxalora est prêt",
+    "title": "Mintmail est prêt",
     "locked": "La configuration est terminée et cette page de configuration est désormais verrouillée.",
     "signInIntro": "Vos clients peuvent se connecter avec leur adresse e-mail et leur mot de passe habituels à l'adresse :",
     "domains": "Domaines : {{domains}}",
@@ -33,7 +33,7 @@
   },
   "check": {
     "title": "Vérifier l'installation",
-    "intro": "Foxalora vérifie que tout ce que l'installateur a démarré fonctionne.",
+    "intro": "Mintmail vérifie que tout ce que l'installateur a démarré fonctionne.",
     "checking": "Vérification…",
     "statusOk": "OK",
     "statusWarn": "Avertissement",
@@ -57,7 +57,7 @@
   },
   "server": {
     "title": "Votre serveur de messagerie",
-    "intro": "Le serveur IMAP et SMTP qui héberge les boîtes aux lettres de vos clients. Foxalora s'y connecte ; il ne stocke pas le courrier.",
+    "intro": "Le serveur IMAP et SMTP qui héberge les boîtes aux lettres de vos clients. Mintmail s'y connecte ; il ne stocke pas le courrier.",
     "imapLabel": "Serveur IMAP (réception)",
     "securityLabel": "Sécurité",
     "imapModes": {
@@ -139,7 +139,7 @@
       "both": "Échec : IMAP et SMTP (l'envoi ne fonctionnera pas)"
     },
     "sentByServer": "Enregistrés par le serveur de messagerie",
-    "sentByApp": "Enregistrés par Foxalora",
+    "sentByApp": "Enregistrés par Mintmail",
     "lockNote": "Terminer enregistre ces paramètres et verrouille définitivement cette page de configuration.",
     "finish": "Terminer la configuration"
   },

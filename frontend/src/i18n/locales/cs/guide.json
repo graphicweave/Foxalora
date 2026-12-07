@@ -3,10 +3,10 @@
   "skipTour": "Přeskočit prohlídku",
   "showMeAround": "Provést aplikací",
   "next": "Další",
-  "start": "Začít používat aplikaci Foxalora",
+  "start": "Začít používat aplikaci Mintmail",
   "steps": {
     "welcome": {
-      "title": "Vítá vás Foxalora Mail",
+      "title": "Vítá vás Mintmail",
       "body": "Tato krátká prohlídka vás provede aplikací. Zabere asi minutu. Můžete ji přeskočit a kdykoli znovu otevřít z Nápovědy."
     },
     "compose": {
@@ -27,7 +27,7 @@
     },
     "contacts": {
       "title": "Lidé, kterým píšete",
-      "body": "Tady si uchovávejte kontakty. Když do pole Komu napíšete jméno, Foxalora vám navrhne adresu."
+      "body": "Tady si uchovávejte kontakty. Když do pole Komu napíšete jméno, Mintmail vám navrhne adresu."
     },
     "settings": {
       "title": "Přizpůsobte si aplikaci",

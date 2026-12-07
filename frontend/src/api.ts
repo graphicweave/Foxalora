@@ -57,7 +57,7 @@ async function call<T>(method: string, path: string, body?: unknown): Promise<T>
   const res = await fetch(`/api/v1${path}`, {
     method,
     credentials: 'same-origin',
-    headers: { 'X-Requested-With': 'foxalora', ...(body ? { 'Content-Type': 'application/json' } : {}) },
+    headers: { 'X-Requested-With': 'mintmail', ...(body ? { 'Content-Type': 'application/json' } : {}) },
     body: body ? JSON.stringify(body) : undefined,
   });
   if (!res.ok) {

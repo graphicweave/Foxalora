@@ -22,7 +22,7 @@
     "invalid": "Bu bir kurulum bağlantısı değil."
   },
   "done": {
-    "title": "Foxalora hazır",
+    "title": "Mintmail hazır",
     "locked": "Kurulum tamamlandı ve bu kurulum sayfası artık kilitli.",
     "signInIntro": "Müşterileriniz normal e-posta adresleri ve şifreleriyle şu adresten oturum açabilir:",
     "domains": "Alan adları: {{domains}}",
@@ -33,7 +33,7 @@
   },
   "check": {
     "title": "Kurulumu kontrol edin",
-    "intro": "Foxalora, yükleyicinin başlattığı her şeyin çalıştığını kontrol eder.",
+    "intro": "Mintmail, yükleyicinin başlattığı her şeyin çalıştığını kontrol eder.",
     "checking": "Kontrol ediliyor…",
     "statusOk": "Tamam",
     "statusWarn": "Uyarı",
@@ -57,7 +57,7 @@
   },
   "server": {
     "title": "Posta sunucunuz",
-    "intro": "Müşterilerinizin posta kutularının bulunduğu IMAP ve SMTP sunucusu. Foxalora bu sunucuya bağlanır; posta depolamaz.",
+    "intro": "Müşterilerinizin posta kutularının bulunduğu IMAP ve SMTP sunucusu. Mintmail bu sunucuya bağlanır; posta depolamaz.",
     "imapLabel": "IMAP sunucusu (gelen)",
     "securityLabel": "Güvenlik",
     "imapModes": {
@@ -139,7 +139,7 @@
       "both": "Başarısız: IMAP ve SMTP (gönderme çalışmayacak)"
     },
     "sentByServer": "Posta sunucusu tarafından kaydediliyor",
-    "sentByApp": "Foxalora tarafından kaydediliyor",
+    "sentByApp": "Mintmail tarafından kaydediliyor",
     "lockNote": "Bitirmek bu ayarları kaydeder ve bu kurulum sayfasını kalıcı olarak kilitler.",
     "finish": "Kurulumu bitir"
   },

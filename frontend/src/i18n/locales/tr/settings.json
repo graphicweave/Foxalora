@@ -32,7 +32,7 @@
     },
     "suggestions": {
       "title": "Adres önerileri",
-      "hint": "Siz alıcı yazarken Foxalora kişilerinizi ve daha önce yazdığınız adresleri önerir. Yalnızca adres saklanır, ileti asla saklanmaz.",
+      "hint": "Siz alıcı yazarken Mintmail kişilerinizi ve daha önce yazdığınız adresleri önerir. Yalnızca adres saklanır, ileti asla saklanmaz.",
       "remember": "Yazdığım adresleri hatırla",
       "enabled": "Yazdığınız adresler önerilecek.",
       "disabled": "Yeni adresler hatırlanmayacak.",
@@ -119,7 +119,7 @@
   },
   "about": {
     "version": "Sürüm 0.1 (prototip)",
-    "privacy": "Postanız barındırma sağlayıcınızın sunucusunda kalır. Foxalora postayı siz açtığınızda okur ve kopyasını saklamaz.",
+    "privacy": "Postanız barındırma sağlayıcınızın sunucusunda kalır. Mintmail postayı siz açtığınızda okur ve kopyasını saklamaz.",
     "licence": "GNU Genel Kamu Lisansı v3 veya sonraki sürümleri kapsamında, temalar (skin) ve eklentiler için bir istisnayla sunulan özgür yazılım."
   }
 }

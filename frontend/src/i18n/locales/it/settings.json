@@ -32,7 +32,7 @@
     },
     "suggestions": {
       "title": "Suggerimenti di indirizzi",
-      "hint": "Mentre digiti un destinatario, Foxalora suggerisce i tuoi contatti e gli indirizzi a cui hai già scritto. Viene conservato solo l'indirizzo, mai il messaggio.",
+      "hint": "Mentre digiti un destinatario, Mintmail suggerisce i tuoi contatti e gli indirizzi a cui hai già scritto. Viene conservato solo l'indirizzo, mai il messaggio.",
       "remember": "Ricorda gli indirizzi a cui scrivo",
       "enabled": "Gli indirizzi a cui scrivi verranno suggeriti.",
       "disabled": "I nuovi indirizzi non verranno ricordati.",
@@ -119,7 +119,7 @@
   },
   "about": {
     "version": "Versione 0.1 (prototipo)",
-    "privacy": "La tua posta rimane sul server del tuo provider di hosting. Foxalora la legge quando la apri e non ne conserva una copia.",
+    "privacy": "La tua posta rimane sul server del tuo provider di hosting. Mintmail la legge quando la apri e non ne conserva una copia.",
     "licence": "Software libero con licenza GNU General Public License v3 o successiva, con un'eccezione per skin e plugin."
   }
 }

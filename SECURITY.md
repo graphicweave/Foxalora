@@ -1,6 +1,6 @@
 # Security policy
 
-Foxalora Mail gives access to people's email. We treat security reports as our highest priority.
+Mintmail gives access to people's email. We treat security reports as our highest priority.
 
 ## Reporting a vulnerability
 
@@ -26,5 +26,5 @@ Before version 1.0, only the latest release and the `main` branch receive securi
 
 ## Scope
 
-In scope: the Foxalora backend, frontend, render host, installer and official Docker images.
+In scope: the Mintmail backend, frontend, render host, installer and official Docker images.
 Out of scope: the hosting company's own mail servers, DNS, panels and infrastructure, and issues that need a compromised administrator account.

@@ -3,10 +3,10 @@
   "skipTour": "Hoppa över rundturen",
   "showMeAround": "Visa mig runt",
   "next": "Nästa",
-  "start": "Börja använda Foxalora",
+  "start": "Börja använda Mintmail",
   "steps": {
     "welcome": {
-      "title": "Välkommen till Foxalora Mail",
+      "title": "Välkommen till Mintmail",
       "body": "Den här korta rundturen visar dig runt. Den tar ungefär en minut. Du kan hoppa över den och öppna den igen från Hjälp."
     },
     "compose": {
@@ -27,7 +27,7 @@
     },
     "contacts": {
       "title": "Personer du skriver till",
-      "body": "Spara dina kontakter här. När du skriver ett namn i Till-fältet föreslår Foxalora adressen åt dig."
+      "body": "Spara dina kontakter här. När du skriver ett namn i Till-fältet föreslår Mintmail adressen åt dig."
     },
     "settings": {
       "title": "Gör den till din",

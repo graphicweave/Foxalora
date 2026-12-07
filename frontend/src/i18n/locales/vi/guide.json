@@ -3,10 +3,10 @@
   "skipTour": "Bỏ qua hướng dẫn",
   "showMeAround": "Khám phá ngay",
   "next": "Tiếp theo",
-  "start": "Bắt đầu dùng Foxalora",
+  "start": "Bắt đầu dùng Mintmail",
   "steps": {
     "welcome": {
-      "title": "Chào mừng bạn đến với Foxalora Mail",
+      "title": "Chào mừng bạn đến với Mintmail",
       "body": "Hướng dẫn ngắn này sẽ đưa bạn tham quan một vòng. Chỉ mất khoảng một phút. Bạn có thể bỏ qua và mở lại từ mục Trợ giúp."
     },
     "compose": {
@@ -27,7 +27,7 @@
     },
     "contacts": {
       "title": "Những người bạn gửi thư",
-      "body": "Lưu danh bạ của bạn tại đây. Khi bạn nhập tên vào ô Đến, Foxalora sẽ gợi ý địa chỉ cho bạn."
+      "body": "Lưu danh bạ của bạn tại đây. Khi bạn nhập tên vào ô Đến, Mintmail sẽ gợi ý địa chỉ cho bạn."
     },
     "settings": {
       "title": "Tùy chỉnh theo ý bạn",

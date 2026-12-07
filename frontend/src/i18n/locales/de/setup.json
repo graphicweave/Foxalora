@@ -22,7 +22,7 @@
     "invalid": "Das ist kein Einrichtungslink."
   },
   "done": {
-    "title": "Foxalora ist bereit",
+    "title": "Mintmail ist bereit",
     "locked": "Die Einrichtung ist abgeschlossen und diese Einrichtungsseite ist jetzt gesperrt.",
     "signInIntro": "Ihre Kunden können sich mit ihrer normalen E-Mail-Adresse und ihrem Passwort anmelden unter:",
     "domains": "Domains: {{domains}}",
@@ -33,7 +33,7 @@
   },
   "check": {
     "title": "Installation prüfen",
-    "intro": "Foxalora prüft, ob alles funktioniert, was das Installationsprogramm gestartet hat.",
+    "intro": "Mintmail prüft, ob alles funktioniert, was das Installationsprogramm gestartet hat.",
     "checking": "Wird geprüft…",
     "statusOk": "OK",
     "statusWarn": "Warnung",
@@ -57,7 +57,7 @@
   },
   "server": {
     "title": "Ihr Mailserver",
-    "intro": "Der IMAP- und SMTP-Server, auf dem die Postfächer Ihrer Kunden liegen. Foxalora verbindet sich mit ihm; es speichert keine E-Mails.",
+    "intro": "Der IMAP- und SMTP-Server, auf dem die Postfächer Ihrer Kunden liegen. Mintmail verbindet sich mit ihm; es speichert keine E-Mails.",
     "imapLabel": "IMAP-Server (eingehend)",
     "securityLabel": "Sicherheit",
     "imapModes": {
@@ -139,7 +139,7 @@
       "both": "Fehlgeschlagen: IMAP und SMTP (Senden wird nicht funktionieren)"
     },
     "sentByServer": "Vom Mailserver gespeichert",
-    "sentByApp": "Von Foxalora gespeichert",
+    "sentByApp": "Von Mintmail gespeichert",
     "lockNote": "Mit dem Abschluss werden diese Einstellungen gespeichert und diese Einrichtungsseite wird dauerhaft gesperrt.",
     "finish": "Einrichtung abschließen"
   },

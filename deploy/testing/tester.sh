@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Tester mailboxes on the test mail server (@foxalora.test).
+# Tester mailboxes on the test mail server (@mintmail.test).
 # Usage:
-#   ./deploy/testing/tester.sh add <name> [password]   create name@foxalora.test (random password if omitted)
+#   ./deploy/testing/tester.sh add <name> [password]   create name@mintmail.test (random password if omitted)
 #   ./deploy/testing/tester.sh password <name> [password]
 #   ./deploy/testing/tester.sh remove <name>
 #   ./deploy/testing/tester.sh list
 set -euo pipefail
 cd "$(dirname "$0")"
-DOMAIN=foxalora.test
+DOMAIN=mintmail.test
 cmd="${1:-}"; name="${2:-}"
 dms() { ../compose.sh exec -T testmail setup "$@"; }
 valid() { [[ "$name" =~ ^[a-z0-9]([a-z0-9._-]{0,30}[a-z0-9])?$ ]] || { echo "Names: lowercase letters, digits, . _ - (max 32)." >&2; exit 1; }; }

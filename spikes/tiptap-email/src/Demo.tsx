@@ -65,7 +65,7 @@ export default function Demo() {
 
   return (
     <div className="demo">
-      <h1>Foxalora composer (spike FOX-051)</h1>
+      <h1>Mintmail composer (spike FOX-051)</h1>
       <p className="demo-note">Gmail-style formatting bar, bubble menus on selected text, links, images and tables, and a "+" menu on empty lines. Select text, click a link, or click inside a table to see the menus.</p>
 
       <EmailComposer

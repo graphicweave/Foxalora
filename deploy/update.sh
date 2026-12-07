@@ -18,7 +18,7 @@ main() {
   [ -f deploy/.env ] || { echo "Run deploy/install.sh once before automatic deploys." >&2; exit 1; }
 
   # One deploy at a time.
-  exec 9>/tmp/foxalora-deploy.lock
+  exec 9>/tmp/mintmail-deploy.lock
   flock 9
 
   git fetch --quiet origin "+refs/heads/$branch:refs/remotes/origin/$branch"

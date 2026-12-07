@@ -32,7 +32,7 @@
     },
     "suggestions": {
       "title": "Návrhy adres",
-      "hint": "Když píšete příjemce, Foxalora navrhuje vaše kontakty a adresy, na které jste už psali. Ukládá se jen adresa, nikdy zpráva.",
+      "hint": "Když píšete příjemce, Mintmail navrhuje vaše kontakty a adresy, na které jste už psali. Ukládá se jen adresa, nikdy zpráva.",
       "remember": "Pamatovat si adresy, na které píšu",
       "enabled": "Adresy, na které píšete, se budou navrhovat.",
       "disabled": "Nové adresy se nebudou pamatovat.",
@@ -123,7 +123,7 @@
   },
   "about": {
     "version": "Verze 0.1 (prototyp)",
-    "privacy": "Vaše pošta zůstává na serveru vašeho poskytovatele hostingu. Foxalora ji čte, když ji otevřete, a neukládá si kopii.",
+    "privacy": "Vaše pošta zůstává na serveru vašeho poskytovatele hostingu. Mintmail ji čte, když ji otevřete, a neukládá si kopii.",
     "licence": "Svobodný software pod licencí GNU General Public License v3 nebo novější, s výjimkou pro vzhledy a pluginy."
   }
 }

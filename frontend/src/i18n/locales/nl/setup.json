@@ -22,7 +22,7 @@
     "invalid": "Dit is geen installatielink."
   },
   "done": {
-    "title": "Foxalora is klaar",
+    "title": "Mintmail is klaar",
     "locked": "De installatie is voltooid en deze installatiepagina is nu vergrendeld.",
     "signInIntro": "Je klanten kunnen inloggen met hun normale e-mailadres en wachtwoord op:",
     "domains": "Domeinen: {{domains}}",
@@ -33,7 +33,7 @@
   },
   "check": {
     "title": "Controleer de installatie",
-    "intro": "Foxalora controleert of alles wat het installatiescript heeft gestart, werkt.",
+    "intro": "Mintmail controleert of alles wat het installatiescript heeft gestart, werkt.",
     "checking": "Controleren…",
     "statusOk": "OK",
     "statusWarn": "Waarschuwing",
@@ -57,7 +57,7 @@
   },
   "server": {
     "title": "Je mailserver",
-    "intro": "De IMAP- en SMTP-server waarop de mailboxen van je klanten staan. Foxalora maakt er verbinding mee en slaat geen e-mail op.",
+    "intro": "De IMAP- en SMTP-server waarop de mailboxen van je klanten staan. Mintmail maakt er verbinding mee en slaat geen e-mail op.",
     "imapLabel": "IMAP-server (inkomend)",
     "securityLabel": "Beveiliging",
     "imapModes": {
@@ -139,7 +139,7 @@
       "both": "Mislukt: IMAP en SMTP (verzenden werkt niet)"
     },
     "sentByServer": "Opgeslagen door de mailserver",
-    "sentByApp": "Opgeslagen door Foxalora",
+    "sentByApp": "Opgeslagen door Mintmail",
     "lockNote": "Bij het afronden worden deze instellingen opgeslagen en wordt deze installatiepagina definitief vergrendeld.",
     "finish": "Installatie afronden"
   },

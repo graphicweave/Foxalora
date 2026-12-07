@@ -32,7 +32,7 @@
     },
     "suggestions": {
       "title": "Saran alamat",
-      "hint": "Saat Anda mengetik penerima, Foxalora menyarankan kontak Anda dan alamat yang pernah Anda kirimi email. Hanya alamatnya yang disimpan, tidak pernah isi pesannya.",
+      "hint": "Saat Anda mengetik penerima, Mintmail menyarankan kontak Anda dan alamat yang pernah Anda kirimi email. Hanya alamatnya yang disimpan, tidak pernah isi pesannya.",
       "remember": "Ingat alamat yang saya kirimi email",
       "enabled": "Alamat yang Anda kirimi email akan disarankan.",
       "disabled": "Alamat baru tidak akan diingat.",
@@ -117,7 +117,7 @@
   },
   "about": {
     "version": "Versi 0.1 (prototipe)",
-    "privacy": "Email Anda tetap berada di server penyedia hosting Anda. Foxalora membacanya saat Anda membukanya dan tidak menyimpan salinan.",
+    "privacy": "Email Anda tetap berada di server penyedia hosting Anda. Mintmail membacanya saat Anda membukanya dan tidak menyimpan salinan.",
     "licence": "Software bebas di bawah GNU General Public License v3 atau yang lebih baru, dengan pengecualian untuk skin dan plugin."
   }
 }

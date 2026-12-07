@@ -32,7 +32,7 @@
     },
     "suggestions": {
       "title": "Podpowiedzi adresów",
-      "hint": "Podczas wpisywania odbiorcy Foxalora podpowiada Twoje kontakty i adresy, na które pisano wcześniej. Zapisywany jest tylko adres, nigdy wiadomość.",
+      "hint": "Podczas wpisywania odbiorcy Mintmail podpowiada Twoje kontakty i adresy, na które pisano wcześniej. Zapisywany jest tylko adres, nigdy wiadomość.",
       "remember": "Zapamiętuj adresy, na które piszę",
       "enabled": "Adresy, na które piszesz, będą podpowiadane.",
       "disabled": "Nowe adresy nie będą zapamiętywane.",
@@ -123,7 +123,7 @@
   },
   "about": {
     "version": "Wersja 0.1 (prototyp)",
-    "privacy": "Twoja poczta pozostaje na serwerze Twojego dostawcy hostingu. Foxalora odczytuje ją, gdy ją otwierasz, i nie przechowuje kopii.",
+    "privacy": "Twoja poczta pozostaje na serwerze Twojego dostawcy hostingu. Mintmail odczytuje ją, gdy ją otwierasz, i nie przechowuje kopii.",
     "licence": "Wolne oprogramowanie na licencji GNU General Public License v3 lub nowszej, z wyjątkiem dla skórek i wtyczek."
   }
 }

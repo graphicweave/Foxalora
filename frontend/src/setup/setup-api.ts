@@ -20,7 +20,7 @@ async function call<T>(token: string, method: 'GET' | 'POST', path: string, body
     method,
     credentials: 'same-origin',
     headers: {
-      'X-Requested-With': 'foxalora',
+      'X-Requested-With': 'mintmail',
       'X-Setup-Token': token,
       ...(body ? { 'Content-Type': 'application/json' } : {}),
     },

@@ -9,7 +9,7 @@ export const COOKIE_NAME = process.env.NODE_ENV === 'production' ? '__Host-fx_si
 export const CSRF_HEADER = 'x-requested-with';
 
 export function hasCsrfHeader(req: { headers: Record<string, string | string[] | undefined> }): boolean {
-  return req.headers[CSRF_HEADER] === 'foxalora';
+  return req.headers[CSRF_HEADER] === 'mintmail';
 }
 
 export interface AuthedRequest extends Request {

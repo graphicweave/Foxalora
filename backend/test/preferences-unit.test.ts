@@ -83,7 +83,7 @@ describe('signature images (stored as data URIs, like Roundcube identity_image_s
 
   it('keeps a small PNG, JPEG or GIF with alt text and size, and drops editor-only attributes', () => {
     const src = dataUrl('image/png', PNG);
-    const out = sig(img({ src, alt: 'Example Hosting logo', width: 120, height: 40, contentId: 'x@foxalora', title: 'x' }));
+    const out = sig(img({ src, alt: 'Example Hosting logo', width: 120, height: 40, contentId: 'x@mintmail', title: 'x' }));
     expect(imagesOf(out.content as never)).toEqual([{ type: 'image', attrs: { src, alt: 'Example Hosting logo', width: 120, height: 40 } }]);
     const gif = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
     expect(imagesOf(sig(img({ src: dataUrl('image/gif', gif) })).content as never)).toHaveLength(1);

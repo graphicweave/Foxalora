@@ -1,6 +1,6 @@
-# Foxalora Mail: Claude Code handoff
+# Mintmail: Claude Code handoff
 
-You are building **Foxalora Mail**, a free and open-source webmail client for hosting companies. It is a secure email access platform, not just a webmail UI. Read this whole file before writing code, then follow the build plan in section 7.
+You are building **Mintmail**, a free and open-source webmail client for hosting companies. It is a secure email access platform, not just a webmail UI. Read this whole file before writing code, then follow the build plan in section 7.
 
 Dates in this file are from 2026-11-11. Nothing described as "drafted" below has been run yet.
 
@@ -25,8 +25,8 @@ A hosting company adopts this only if three things hold, so treat them as produc
 | --- | --- |
 | `docs/PRD-v1.0.pdf` | What the product must do. Requirement IDs (AUTH-001, MAIL-012, COMP-005 ...) are the source of truth for scope. |
 | `docs/SAD.md` | How it is built (architecture, data, API, security, deployment, ADRs). If missing, export the SAD from the Docs artifact as Markdown into this path. |
-| `docs/Foxalora-Development-Backlog.xlsx` | 147 stories in 23 epics (FOX-134 to FOX-147 added 2026-11-12, see `docs/DECISIONS.md` D-002) with acceptance criteria, PRD refs, priority, release, first-estimate points. |
-| `docs/Foxalora-Jira-Import.csv` | Same backlog for Jira import. |
+| `docs/Mintmail-Development-Backlog.xlsx` | 147 stories in 23 epics (FOX-134 to FOX-147 added 2026-11-12, see `docs/DECISIONS.md` D-002) with acceptance criteria, PRD refs, priority, release, first-estimate points. |
+| `docs/Mintmail-Jira-Import.csv` | Same backlog for Jira import. |
 | `README.md` | How to run the prototype. |
 | `docs/DEVELOPER_HANDOFF.md` | Onboarding for team developers: setup, test accounts, security and UX rules, decisions, how to contribute. Keep it current. |
 | `deploy/`, `backend/Dockerfile`, `frontend/Dockerfile` | Production install for test and pilot servers (`deploy/install.sh`, `deploy/cli.sh`, Compose with Nginx, API, PostgreSQL, Valkey; guide in `docs/runbooks/install.md`). Images built and the stack tested in production mode with plain docker on 2026-11-16; `install.sh` with Compose and the setup wizard run on a fresh Ubuntu 24.04 machine on 2026-11-17 (bare machine to setup link in 178 s, self-signed); real public server on 2026-11-18 (AceCloud, Let's Encrypt, Zoho Mail, about 6.5 min to the setup link, send and receive worked); every green push to `dev` deploys to that test server (`docs/runbooks/auto-deploy.md`). |
@@ -40,7 +40,11 @@ If two documents disagree, the PRD wins on scope and the SAD wins on design. Rep
 
 What exists in draft form: direct login with IMAP and SMTP verification, encrypted in-memory session vault, admin-mapped mail servers, SSRF guard with IP pinning, folder list, paged message list, message read with server-side HTML sanitization, sandboxed iframe viewer, send, flags, delete, attachment download, quick search (subject, sender, recipient), reply, reply all, forward, mark read/unread and star; contacts with search, recipient suggestions, vCard import/export, CSV import with a column-mapping step (FOX-074), and contact groups with filtering and write-to-group (D-014); settings for display name (used in From), theme, density, time zone and spell checking (browser-native, applied in the composer and signature editor); rich-text signatures with up to 3 images (D-008), cleaned on save (`docs/DECISIONS.md` D-006, built ahead of Phase 2 at the product owner's request); drafts saved on close and every 30 s, delete with confirmation and Undo, Restore from Trash, confirmation dialogs, address history for suggestions, first-run guide and tooltips (D-007); folder tree with subfolders, Archive and Junk, move by menu or drag and drop, bulk actions, storage indicator (D-010); sent mail saved to Sent (D-011); file attachments on send (validated server-side: size, extension and sniffed-type checks, executables refused) with drag and drop; search filters (from:, to:, subject:, is:unread/read/starred, before:, after:) and cross-folder search with per-folder, total and time caps; email bodies shown from a separate render origin through one-time links (FOX-045); browser setup wizard at `/setup` with a one-time token from `install.sh`: environment checks, first administrator, mail server with a connection test, domains, locks itself after finishing (FOX-099, FOX-100, D-012). Interface: icon rail, folder pane with role names and icons, paged list, labelled message toolbar, toasts, light and dark themes, phone layout with folder drawer and back button (plain CSS with tokens, `docs/DECISIONS.md` D-005). Development runs against Postfix + Dovecot with real TLS (`dev/up.sh`); GreenMail is kept for fast automated tests only.
 
-Also built: inline `cid:` images in received mail shown as validated data: URIs (FOX-048) and message download as .eml (D-014). What does not exist: language and other preferences beyond the five above, threading, IDLE, connection pooling, admin UI (the setup wizard creates the first administrator, but there is no admin login or console yet), administrator two-step verification, SSO.
+Also built: inline `cid:` images in received mail shown as validated data: URIs (FOX-048) and message download as .eml (D-014).
+
+Admin console at `/admin` (first version, 2026-11-23, `backend/src/admin/`, `frontend/src/admin/`): separate administrator sign-in and session (FOX-081) with required TOTP two-step verification, encrypted secret, single-use codes and hashed backup codes (FOX-134); mail servers add/edit/delete/test and domains add/remove, all audited (FOX-006/007); audit log with filters and CSV export (FOX-085); CLI `admin:reset-2fa` and `admin:reset-password`.
+
+What does not exist: language and other preferences beyond the five above, threading, IDLE, connection pooling, admin console parts beyond the first version (branding FOX-082, login page FOX-083, policies FOX-084, health FOX-086, feature toggles FOX-087, inviting more administrators), SSO.
 
 ## 4. Non-negotiable rules
 
@@ -155,7 +159,7 @@ Roadmap epics E19 to E23 (rules, scheduling, multi-account, OpenPGP, AI) are out
 | OPEN-1 | How SSO obtains mailbox access (OAuth2, master auth, panel credential) | Run the spike on a real cPanel and Dovecot setup, then ask for approval |
 | OPEN-2 | Shared hosting without Docker | Assume Docker-only for v1.0 unless told otherwise |
 | OPEN-3 | Rich-text editor | **Decided 2026-11-12: Tiptap**, made email-specific; Squire is the fallback (`docs/DECISIONS.md` D-003). Spike FOX-051 proves the risky parts |
-| OPEN-4 | Append to Sent through IMAP or rely on the server | **Decided 2026-11-13: Foxalora appends the sent message to Sent through IMAP**, except on servers marked "saves sent mail itself" (Gmail) (`docs/DECISIONS.md` D-011) |
+| OPEN-4 | Append to Sent through IMAP or rely on the server | **Decided 2026-11-13: Mintmail appends the sent message to Sent through IMAP**, except on servers marked "saves sent mail itself" (Gmail) (`docs/DECISIONS.md` D-011) |
 
 Any deviation from the PRD or SAD needs a short written note: justification, security impact, operational impact.
 

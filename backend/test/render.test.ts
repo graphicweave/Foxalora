@@ -17,18 +17,18 @@ describe('render origin configuration', () => {
   });
 
   it('builds an https origin from the domain', () => {
-    expect(renderConfig({ FOXALORA_RENDER_DOMAIN: 'content.mail.example', FOXALORA_APP_ORIGIN: 'https://mail.example' })).toEqual({
+    expect(renderConfig({ MINTMAIL_RENDER_DOMAIN: 'content.mail.example', MINTMAIL_APP_ORIGIN: 'https://mail.example' })).toEqual({
       renderOrigin: 'https://content.mail.example', renderHost: 'content.mail.example', appOrigin: 'https://mail.example',
     });
   });
 
   it('requires the app origin and a different host name (cookies are shared across ports)', () => {
-    expect(() => renderConfig({ FOXALORA_RENDER_DOMAIN: 'content.mail.example' })).toThrow(/APP_ORIGIN/);
-    expect(() => renderConfig({ FOXALORA_RENDER_ORIGIN: 'https://mail.example:8443', FOXALORA_APP_ORIGIN: 'https://mail.example' })).toThrow(/different host/);
+    expect(() => renderConfig({ MINTMAIL_RENDER_DOMAIN: 'content.mail.example' })).toThrow(/APP_ORIGIN/);
+    expect(() => renderConfig({ MINTMAIL_RENDER_ORIGIN: 'https://mail.example:8443', MINTMAIL_APP_ORIGIN: 'https://mail.example' })).toThrow(/different host/);
   });
 
   it('requires https in production', () => {
-    expect(() => renderConfig({ NODE_ENV: 'production', FOXALORA_RENDER_ORIGIN: 'http://content.mail.example', FOXALORA_APP_ORIGIN: 'https://mail.example' })).toThrow(/https/);
+    expect(() => renderConfig({ NODE_ENV: 'production', MINTMAIL_RENDER_ORIGIN: 'http://content.mail.example', MINTMAIL_APP_ORIGIN: 'https://mail.example' })).toThrow(/https/);
   });
 
   it('serves content under a policy without scripts, network or same-origin access', () => {
@@ -44,7 +44,7 @@ describe('render origin configuration', () => {
   });
 });
 
-const VALKEY = process.env.FOXALORA_TEST_VALKEY_URL ?? '';
+const VALKEY = process.env.MINTMAIL_TEST_VALKEY_URL ?? '';
 const PASSWORD = `pw-${randomBytes(6).toString('hex')}`;
 const APP_HOST = 'app.test';
 const RENDER_HOST = 'content.app.test';
@@ -111,10 +111,10 @@ describe.skipIf(!hasPg || !VALKEY)('render host over HTTP (FOX-045)', () => {
     Object.assign(process.env, {
       DATABASE_URL: t.appUrl,
       VALKEY_URL: valkeyUrl.toString(),
-      FOXALORA_VAULT_KEYS: `e2e:${randomBytes(32).toString('base64')}`,
+      MINTMAIL_VAULT_KEYS: `e2e:${randomBytes(32).toString('base64')}`,
       LOGIN_MIN_FAILURE_MS: '0',
-      FOXALORA_RENDER_ORIGIN: `http://${RENDER_HOST}`,
-      FOXALORA_APP_ORIGIN: `http://${APP_HOST}`,
+      MINTMAIL_RENDER_ORIGIN: `http://${RENDER_HOST}`,
+      MINTMAIL_APP_ORIGIN: `http://${APP_HOST}`,
       ALLOWED_HOSTS: APP_HOST,
     });
     redis = new Redis(valkeyUrl.toString());
@@ -129,7 +129,7 @@ describe.skipIf(!hasPg || !VALKEY)('render host over HTTP (FOX-045)', () => {
     await app.listen(0, '127.0.0.1');
     port = (app.getHttpServer().address() as AddressInfo).port;
 
-    const login = await call(APP_HOST, 'POST', '/api/v1/auth/login', { 'X-Requested-With': 'foxalora' }, { email: 'alice@a.example', password: PASSWORD });
+    const login = await call(APP_HOST, 'POST', '/api/v1/auth/login', { 'X-Requested-With': 'mintmail' }, { email: 'alice@a.example', password: PASSWORD });
     expect(login.status).toBe(200);
     cookie = `fx_sid=${/fx_sid=([^;]+)/.exec(String(login.headers['set-cookie']))?.[1]}`;
   });
@@ -139,7 +139,7 @@ describe.skipIf(!hasPg || !VALKEY)('render host over HTTP (FOX-045)', () => {
     await redis?.flushdb();
     redis?.disconnect();
     await t?.drop();
-    for (const k of ['FOXALORA_RENDER_ORIGIN', 'FOXALORA_APP_ORIGIN', 'ALLOWED_HOSTS']) delete process.env[k];
+    for (const k of ['MINTMAIL_RENDER_ORIGIN', 'MINTMAIL_APP_ORIGIN', 'ALLOWED_HOSTS']) delete process.env[k];
   });
 
   it('opening a message returns a one-time link on the render origin, and keeps html for quoting', async () => {
@@ -210,7 +210,7 @@ describe.skipIf(!hasPg || !VALKEY)('render host over HTTP (FOX-045)', () => {
     // ...and the render host serves nothing but email content.
     expect((await call(RENDER_HOST, 'GET', '/api/v1/auth/me', { Cookie: cookie })).status).toBe(404);
     expect((await call(RENDER_HOST, 'GET', '/api/v1/messages/msg-1', { Cookie: cookie })).status).toBe(404);
-    expect((await call(RENDER_HOST, 'POST', '/api/v1/auth/login', { 'X-Requested-With': 'foxalora' }, { email: 'alice@a.example', password: PASSWORD })).status).toBe(404);
+    expect((await call(RENDER_HOST, 'POST', '/api/v1/auth/login', { 'X-Requested-With': 'mintmail' }, { email: 'alice@a.example', password: PASSWORD })).status).toBe(404);
     // The link was not used up by the refused request on the webmail host.
     expect((await call(RENDER_HOST, 'GET', url.pathname)).status).toBe(200);
     // A forged X-Forwarded-Host cannot move a request to the render host (Express would trust it from a proxy).

@@ -22,7 +22,7 @@
     "invalid": "Toto není odkaz pro nastavení."
   },
   "done": {
-    "title": "Foxalora je připravena",
+    "title": "Mintmail je připravena",
     "locked": "Nastavení je dokončeno a tato stránka nastavení je nyní uzamčena.",
     "signInIntro": "Vaši zákazníci se mohou přihlásit svou běžnou e-mailovou adresou a heslem na adrese:",
     "domains": "Domény: {{domains}}",
@@ -33,7 +33,7 @@
   },
   "check": {
     "title": "Kontrola instalace",
-    "intro": "Foxalora kontroluje, že vše, co instalátor spustil, funguje.",
+    "intro": "Mintmail kontroluje, že vše, co instalátor spustil, funguje.",
     "checking": "Kontroluje se…",
     "statusOk": "OK",
     "statusWarn": "Varování",
@@ -57,7 +57,7 @@
   },
   "server": {
     "title": "Váš poštovní server",
-    "intro": "Server IMAP a SMTP, na kterém jsou schránky vašich zákazníků. Foxalora se k němu připojuje; poštu neukládá.",
+    "intro": "Server IMAP a SMTP, na kterém jsou schránky vašich zákazníků. Mintmail se k němu připojuje; poštu neukládá.",
     "imapLabel": "Server IMAP (příchozí)",
     "securityLabel": "Zabezpečení",
     "imapModes": {
@@ -141,7 +141,7 @@
       "both": "Selhal: IMAP a SMTP (odesílání nebude fungovat)"
     },
     "sentByServer": "Ukládá poštovní server",
-    "sentByApp": "Ukládá Foxalora",
+    "sentByApp": "Ukládá Mintmail",
     "lockNote": "Dokončením se tato nastavení uloží a tato stránka nastavení se natrvalo uzamkne.",
     "finish": "Dokončit nastavení"
   },

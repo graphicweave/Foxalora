@@ -3,10 +3,10 @@
   "skipTour": "Salta il tour",
   "showMeAround": "Mostrami come funziona",
   "next": "Avanti",
-  "start": "Inizia a usare Foxalora",
+  "start": "Inizia a usare Mintmail",
   "steps": {
     "welcome": {
-      "title": "Ti diamo il benvenuto in Foxalora Mail",
+      "title": "Ti diamo il benvenuto in Mintmail",
       "body": "Questo breve tour ti mostra le funzioni principali. Richiede circa un minuto. Puoi saltarlo e riaprirlo in qualsiasi momento dalla Guida."
     },
     "compose": {
@@ -27,7 +27,7 @@
     },
     "contacts": {
       "title": "Le persone a cui scrivi",
-      "body": "Tieni qui i tuoi contatti. Quando digiti un nome nel campo A, Foxalora ti suggerisce l'indirizzo."
+      "body": "Tieni qui i tuoi contatti. Quando digiti un nome nel campo A, Mintmail ti suggerisce l'indirizzo."
     },
     "settings": {
       "title": "Rendilo tuo",

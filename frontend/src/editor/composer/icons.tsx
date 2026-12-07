@@ -1,4 +1,4 @@
-// Small stroke icons drawn for Foxalora (24x24 grid, currentColor). No icon library needed.
+// Small stroke icons drawn for Mintmail (24x24 grid, currentColor). No icon library needed.
 import type { ReactNode } from 'react';
 
 // className 'rtl-mirror' flips direction-relative icons under [dir='rtl'] (see styles.css).

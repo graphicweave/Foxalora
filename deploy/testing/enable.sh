@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Turns an installed Foxalora into a test environment for testers:
-#   - private test mail server for @foxalora.test mailboxes (no ports open to the internet)
+# Turns an installed Mintmail into a test environment for testers:
+#   - private test mail server for @mintmail.test mailboxes (no ports open to the internet)
 #   - Mailpit inbox at https://<domain>/mailpit/ for mail sent to outside addresses
 #   - shared password gate in front of the whole site
 # Run after deploy/install.sh:  ./deploy/testing/enable.sh [number-of-tester-mailboxes, default 3]
@@ -16,14 +16,14 @@ step "Test mail server certificate"
 if [ ! -s certs/ca.pem ]; then
   mkdir -p certs
   W=$(mktemp -d); trap 'rm -rf "$W"' EXIT
-  # The CA may only sign names under foxalora.test, and its key is deleted after use, so trusting it
+  # The CA may only sign names under mintmail.test, and its key is deleted after use, so trusting it
   # in the API cannot be used to impersonate any real mail server.
-  openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj "/CN=Foxalora test-install CA" \
+  openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj "/CN=Mintmail test-install CA" \
     -addext "basicConstraints=critical,CA:TRUE,pathlen:0" -addext "keyUsage=critical,keyCertSign,cRLSign" \
-    -addext "nameConstraints=critical,permitted;DNS:foxalora.test,permitted;DNS:.foxalora.test" \
+    -addext "nameConstraints=critical,permitted;DNS:mintmail.test,permitted;DNS:.mintmail.test" \
     -keyout "$W/ca-key.pem" -out certs/ca.pem 2>/dev/null
-  openssl req -newkey rsa:2048 -nodes -subj "/CN=mail.foxalora.test" -keyout certs/testmail-key.pem -out "$W/req.csr" 2>/dev/null
-  printf 'subjectAltName=DNS:mail.foxalora.test\nextendedKeyUsage=serverAuth\nkeyUsage=critical,digitalSignature,keyEncipherment\nbasicConstraints=CA:FALSE\n' > "$W/ext.cnf"
+  openssl req -newkey rsa:2048 -nodes -subj "/CN=mail.mintmail.test" -keyout certs/testmail-key.pem -out "$W/req.csr" 2>/dev/null
+  printf 'subjectAltName=DNS:mail.mintmail.test\nextendedKeyUsage=serverAuth\nkeyUsage=critical,digitalSignature,keyEncipherment\nbasicConstraints=CA:FALSE\n' > "$W/ext.cnf"
   openssl x509 -req -in "$W/req.csr" -CA certs/ca.pem -CAkey "$W/ca-key.pem" -CAcreateserial -CAserial "$W/ca.srl" -days 3650 \
     -extfile "$W/ext.cnf" -out "$W/leaf.pem" 2>/dev/null
   cat "$W/leaf.pem" certs/ca.pem > certs/testmail-fullchain.pem
@@ -41,7 +41,7 @@ else
 fi
 echo "$GATE"
 
-grep -qx 'FOXALORA_TESTING=1' ../.env || echo 'FOXALORA_TESTING=1' >> ../.env
+grep -qx 'MINTMAIL_TESTING=1' ../.env || echo 'MINTMAIL_TESTING=1' >> ../.env
 
 step "Starting the add-on"
 ../compose.sh up -d
@@ -59,24 +59,24 @@ done
 [ "$(docker inspect -f '{{.State.Health.Status}}' "$(../compose.sh ps -q testmail)" 2>/dev/null)" = healthy ] && echo " ok" \
   || { echo " not healthy. Check: ./deploy/compose.sh logs testmail" >&2; exit 1; }
 
-step "Registering the test mail server in Foxalora"
+step "Registering the test mail server in Mintmail"
 TENANT_ID=$(../cli.sh tenant:list | head -1 | awk '{print $1}')
 # Before the setup wizard has run there is no tenant yet; the wizard adopts this one later.
 [ -n "$TENANT_ID" ] || TENANT_ID=$(../cli.sh tenant:create Default | tail -1)
 if ../cli.sh server:list "$TENANT_ID" | grep -q '^testmail:'; then
   echo "Already registered."
 else
-  ../cli.sh server:add "$TENANT_ID" testmail --imap mail.foxalora.test:993:tls --smtp mail.foxalora.test:587:starttls --allow-private >/dev/null
-  ../cli.sh domain:map "$TENANT_ID" foxalora.test testmail
+  ../cli.sh server:add "$TENANT_ID" testmail --imap mail.mintmail.test:993:tls --smtp mail.mintmail.test:587:starttls --allow-private >/dev/null
+  ../cli.sh domain:map "$TENANT_ID" mintmail.test testmail
 fi
 
 step "Tester mailboxes"
-EXISTING=$(../compose.sh exec -T testmail setup email list 2>/dev/null | grep -o '[a-z0-9._-]*@foxalora.test' || true)
+EXISTING=$(../compose.sh exec -T testmail setup email list 2>/dev/null | grep -o '[a-z0-9._-]*@mintmail.test' || true)
 for i in $(seq 1 "$COUNT"); do
   if [ "$i" = 1 ] && [ "$FIRST_CREATED" = yes ]; then
-    echo "Mailbox  tester1@foxalora.test  password: $FIRST_PASS"
-  elif echo "$EXISTING" | grep -qx "tester$i@foxalora.test"; then
-    echo "tester$i@foxalora.test exists (new password: ./deploy/testing/tester.sh password tester$i)"
+    echo "Mailbox  tester1@mintmail.test  password: $FIRST_PASS"
+  elif echo "$EXISTING" | grep -qx "tester$i@mintmail.test"; then
+    echo "tester$i@mintmail.test exists (new password: ./deploy/testing/tester.sh password tester$i)"
   else
     ./tester.sh add "tester$i"
   fi

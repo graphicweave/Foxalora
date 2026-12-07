@@ -1,4 +1,4 @@
-// App icons, drawn for Foxalora in the same style as the editor icons (24x24 grid, 2px
+// App icons, drawn for Mintmail in the same style as the editor icons (24x24 grid, 2px
 // stroke, currentColor). No icon library needed.
 import type { ReactNode } from 'react';
 
@@ -64,12 +64,12 @@ export const Icon = {
 
 export type IconName = keyof typeof Icon;
 
-/** Foxalora mark: a fox head whose chin is an envelope flap. */
+/** Mintmail mark: an envelope with its flap cut out of the fill. */
 export function Logo({ size = 32, className }: { size?: number; className?: string }) {
   return (
     <svg viewBox="0 0 32 32" width={size} height={size} aria-hidden="true" focusable="false" className={className}>
-      <path d="M4 5l7 6h10l7-6v10c0 7-5.4 12-12 12S4 22 4 15Z" fill="currentColor" />
-      <path d="M10 17.5l6 4 6-4" fill="none" stroke="var(--logo-cut, #fff)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="3" y="7" width="26" height="19" rx="4" fill="currentColor" />
+      <path d="M7 12l9 6.5 9-6.5" fill="none" stroke="var(--logo-cut, #fff)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

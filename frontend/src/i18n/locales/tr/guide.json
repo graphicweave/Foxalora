@@ -3,10 +3,10 @@
   "skipTour": "Turu atla",
   "showMeAround": "Turu başlat",
   "next": "İleri",
-  "start": "Foxalora'yı kullanmaya başla",
+  "start": "Mintmail'yı kullanmaya başla",
   "steps": {
     "welcome": {
-      "title": "Foxalora Mail'e hoş geldiniz",
+      "title": "Mintmail'e hoş geldiniz",
       "body": "Bu kısa tur size uygulamayı tanıtır. Yaklaşık bir dakika sürer. Turu atlayabilir ve daha sonra Yardım'dan yeniden açabilirsiniz."
     },
     "compose": {
@@ -27,7 +27,7 @@
     },
     "contacts": {
       "title": "Yazdığınız kişiler",
-      "body": "Kişilerinizi burada tutun. Kime kutusuna bir ad yazdığınızda Foxalora adresi sizin için önerir."
+      "body": "Kişilerinizi burada tutun. Kime kutusuna bir ad yazdığınızda Mintmail adresi sizin için önerir."
     },
     "settings": {
       "title": "Kendinize göre ayarlayın",

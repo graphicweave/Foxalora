@@ -7,7 +7,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { MailService } from '../src/mail/mail.service';
 import { createTestDatabase, hasPg, type TestDatabase } from './helpers/pg';
 
-const VALKEY = process.env.FOXALORA_TEST_VALKEY_URL ?? '';
+const VALKEY = process.env.MINTMAIL_TEST_VALKEY_URL ?? '';
 const CANARY = `Canary-${randomBytes(6).toString('hex')}`; // the mailbox password
 const CANARY_B64 = Buffer.from(CANARY).toString('base64');
 const WRONG = `Wrong-${randomBytes(6).toString('hex')}`;
@@ -54,7 +54,7 @@ describe.skipIf(!hasPg || !VALKEY)('end to end: secrets never leak; cookies and 
     Object.assign(process.env, {
       DATABASE_URL: t.appUrl,
       VALKEY_URL: valkeyUrl.toString(),
-      FOXALORA_VAULT_KEYS: `e2e:${randomBytes(32).toString('base64')}`,
+      MINTMAIL_VAULT_KEYS: `e2e:${randomBytes(32).toString('base64')}`,
       LOGIN_MIN_FAILURE_MS: '0',
     });
     redis = new Redis(valkeyUrl.toString());
@@ -85,7 +85,7 @@ describe.skipIf(!hasPg || !VALKEY)('end to end: secrets never leak; cookies and 
     const res = await fetch(base + path, {
       method,
       headers: {
-        ...(opts.csrf === false ? {} : { 'X-Requested-With': 'foxalora' }),
+        ...(opts.csrf === false ? {} : { 'X-Requested-With': 'mintmail' }),
         ...(opts.body ? { 'Content-Type': 'application/json' } : {}),
         ...(opts.cookie ? { Cookie: opts.cookie } : {}),
         ...opts.headers,

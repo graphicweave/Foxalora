@@ -3,10 +3,10 @@
   "skipTour": "略過導覽",
   "showMeAround": "帶我看看",
   "next": "下一步",
-  "start": "開始使用 Foxalora",
+  "start": "開始使用 Mintmail",
   "steps": {
     "welcome": {
-      "title": "歡迎使用 Foxalora Mail",
+      "title": "歡迎使用 Mintmail",
       "body": "這段快速導覽會帶您認識各項功能，大約需要一分鐘。您可以略過，之後再從「說明」開啟。"
     },
     "compose": {
@@ -27,7 +27,7 @@
     },
     "contacts": {
       "title": "您寫信的對象",
-      "body": "在這裡管理您的聯絡人。在「收件者」欄輸入姓名時，Foxalora 會為您建議地址。"
+      "body": "在這裡管理您的聯絡人。在「收件者」欄輸入姓名時，Mintmail 會為您建議地址。"
     },
     "settings": {
       "title": "打造個人風格",

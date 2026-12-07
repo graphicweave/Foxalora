@@ -22,7 +22,7 @@
     "invalid": "설정 링크가 아닙니다."
   },
   "done": {
-    "title": "Foxalora가 준비되었습니다",
+    "title": "Mintmail가 준비되었습니다",
     "locked": "초기 설정이 완료되었으며 이 설정 페이지는 이제 잠겼습니다.",
     "signInIntro": "고객은 평소 사용하는 이메일 주소와 비밀번호로 다음 주소에서 로그인할 수 있습니다:",
     "domains": "도메인: {{domains}}",
@@ -33,7 +33,7 @@
   },
   "check": {
     "title": "설치 점검",
-    "intro": "설치 프로그램이 시작한 구성 요소가 모두 정상 작동하는지 Foxalora가 점검합니다.",
+    "intro": "설치 프로그램이 시작한 구성 요소가 모두 정상 작동하는지 Mintmail가 점검합니다.",
     "checking": "점검 중…",
     "statusOk": "정상",
     "statusWarn": "경고",
@@ -57,7 +57,7 @@
   },
   "server": {
     "title": "메일 서버",
-    "intro": "고객의 메일함이 있는 IMAP 및 SMTP 서버입니다. Foxalora는 이 서버에 연결만 하며 메일을 저장하지 않습니다.",
+    "intro": "고객의 메일함이 있는 IMAP 및 SMTP 서버입니다. Mintmail는 이 서버에 연결만 하며 메일을 저장하지 않습니다.",
     "imapLabel": "IMAP 서버 (수신)",
     "securityLabel": "보안",
     "imapModes": {
@@ -138,7 +138,7 @@
       "both": "실패: IMAP 및 SMTP (메일을 보낼 수 없음)"
     },
     "sentByServer": "메일 서버가 저장",
-    "sentByApp": "Foxalora가 저장",
+    "sentByApp": "Mintmail가 저장",
     "lockNote": "완료하면 이 설정이 저장되고 이 설정 페이지는 영구적으로 잠깁니다.",
     "finish": "설정 완료"
   },

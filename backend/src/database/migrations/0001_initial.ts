@@ -8,7 +8,7 @@ import { Kysely, sql } from 'kysely';
  * Mailbox-owned tables also require app.mailbox to match.
  *
  * Roles: the migration role owns the tables and is NOT subject to RLS (RLS is
- * enabled, not forced). The runtime role foxalora_app does not own them, so RLS
+ * enabled, not forced). The runtime role mintmail_app does not own them, so RLS
  * always applies to it. The only cross-tenant path is resolve_mail_domain(), used
  * by login before the tenant is known.
  */
@@ -172,14 +172,14 @@ export async function up(db: Kysely<unknown>): Promise<void> {
   await sql`
     DO $$
     BEGIN
-      IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'foxalora_app') THEN
+      IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'mintmail_app') THEN
         REVOKE CREATE ON SCHEMA public FROM PUBLIC;
-        GRANT USAGE ON SCHEMA public TO foxalora_app;
-        GRANT SELECT ON tenants TO foxalora_app;
+        GRANT USAGE ON SCHEMA public TO mintmail_app;
+        GRANT SELECT ON tenants TO mintmail_app;
         GRANT SELECT, INSERT, UPDATE, DELETE ON mail_servers, domain_mappings, user_preferences,
-          signatures, contacts, contact_addresses, system_settings TO foxalora_app;
-        GRANT SELECT, INSERT ON audit_events TO foxalora_app;
-        GRANT EXECUTE ON FUNCTION resolve_mail_domain(text), app_tenant_id(), app_mailbox() TO foxalora_app;
+          signatures, contacts, contact_addresses, system_settings TO mintmail_app;
+        GRANT SELECT, INSERT ON audit_events TO mintmail_app;
+        GRANT EXECUTE ON FUNCTION resolve_mail_domain(text), app_tenant_id(), app_mailbox() TO mintmail_app;
       END IF;
     END $$;
   `.execute(db);

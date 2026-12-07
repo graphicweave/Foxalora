@@ -3,10 +3,10 @@
   "skipTour": "ツアーをスキップ",
   "showMeAround": "ツアーを見る",
   "next": "次へ",
-  "start": "Foxalora を使い始める",
+  "start": "Mintmail を使い始める",
   "steps": {
     "welcome": {
-      "title": "Foxalora Mail へようこそ",
+      "title": "Mintmail へようこそ",
       "body": "この短いツアーで主な機能を紹介します。所要時間は約 1 分です。スキップしても、ヘルプからいつでも開き直せます。"
     },
     "compose": {
@@ -27,7 +27,7 @@
     },
     "contacts": {
       "title": "メールを送る相手",
-      "body": "連絡先はここで管理します。To 欄に名前を入力すると、Foxalora がアドレスを候補として表示します。"
+      "body": "連絡先はここで管理します。To 欄に名前を入力すると、Mintmail がアドレスを候補として表示します。"
     },
     "settings": {
       "title": "自分好みに設定",

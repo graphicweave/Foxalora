@@ -32,7 +32,7 @@
     },
     "suggestions": {
       "title": "Adressuggesties",
-      "hint": "Terwijl je een ontvanger typt, stelt Foxalora je contacten voor en de adressen waarnaar je eerder hebt gemaild. Alleen het adres wordt bewaard, nooit het bericht.",
+      "hint": "Terwijl je een ontvanger typt, stelt Mintmail je contacten voor en de adressen waarnaar je eerder hebt gemaild. Alleen het adres wordt bewaard, nooit het bericht.",
       "remember": "De adressen waarnaar ik mail onthouden",
       "enabled": "Adressen waarnaar je mailt worden voorgesteld.",
       "disabled": "Nieuwe adressen worden niet onthouden.",
@@ -119,7 +119,7 @@
   },
   "about": {
     "version": "Versie 0.1 (prototype)",
-    "privacy": "Je e-mail blijft op de server van je hostingprovider. Foxalora leest je e-mail wanneer je die opent en bewaart geen kopie.",
+    "privacy": "Je e-mail blijft op de server van je hostingprovider. Mintmail leest je e-mail wanneer je die opent en bewaart geen kopie.",
     "licence": "Vrije software onder de GNU General Public License v3 of later, met een uitzondering voor skins en plug-ins."
   }
 }

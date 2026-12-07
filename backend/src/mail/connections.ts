@@ -124,7 +124,7 @@ export interface ProbeResult {
 }
 
 /**
- * Setup wizard and admin console: can Foxalora reach this server over TLS, and, with a
+ * Setup wizard and admin console: can Mintmail reach this server over TLS, and, with a
  * test mailbox, log in? Same SSRF guard, TLS policy and address pinning as real logins.
  * The test password is used for this one attempt and never stored or logged.
  */

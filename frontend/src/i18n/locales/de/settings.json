@@ -32,7 +32,7 @@
     },
     "suggestions": {
       "title": "Adressvorschläge",
-      "hint": "Während Sie einen Empfänger eingeben, schlägt Foxalora Ihre Kontakte und die Adressen vor, an die Sie schon geschrieben haben. Nur die Adresse wird gespeichert, niemals die Nachricht.",
+      "hint": "Während Sie einen Empfänger eingeben, schlägt Mintmail Ihre Kontakte und die Adressen vor, an die Sie schon geschrieben haben. Nur die Adresse wird gespeichert, niemals die Nachricht.",
       "remember": "Adressen merken, an die ich schreibe",
       "enabled": "Adressen, an die Sie schreiben, werden vorgeschlagen.",
       "disabled": "Neue Adressen werden nicht gespeichert.",
@@ -119,7 +119,7 @@
   },
   "about": {
     "version": "Version 0.1 (Prototyp)",
-    "privacy": "Ihre E-Mails bleiben auf dem Server Ihres Hosting-Anbieters. Foxalora liest sie, wenn Sie sie öffnen, und behält keine Kopie.",
+    "privacy": "Ihre E-Mails bleiben auf dem Server Ihres Hosting-Anbieters. Mintmail liest sie, wenn Sie sie öffnen, und behält keine Kopie.",
     "licence": "Freie Software unter der GNU General Public License v3 oder höher, mit einer Ausnahme für Skins und Plugins."
   }
 }

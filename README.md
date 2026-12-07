@@ -1,4 +1,4 @@
-# Foxalora Mail: Prototype (v0.1)
+# Mintmail: Prototype (v0.1)
 
 Technical prototype for the PRD's recommended "prototype before MVP" step.
 It proves: **login, folders, inbox list, open message, send, safe HTML rendering,
@@ -92,17 +92,13 @@ All are planned.
 Nginx, the API, PostgreSQL and Valkey with generated secrets. Full guide, including a free
 server option and how to keep a test install private: `docs/runbooks/install.md`.
 
-## Known gaps to fix before anything beyond a demo
+## Known gaps
 
 1. One IMAP connection per request: slow on big mailboxes. Needs pooling.
-2. Email iframe uses `sandbox` + CSP but is same-origin parent. Move to a dedicated
-   sandbox origin (PRD 5.4).
-3. Inline (`cid:`) images in received mail are shown as attachments, not in the body.
-4. Run `npm audit`, SAST and pen-test before real use (PRD 5.11).
 
 ## Licence
 
-Foxalora Mail is free software: you can redistribute it and/or modify it under the
+Mintmail is free software: you can redistribute it and/or modify it under the
 terms of the GNU General Public License (**with an exception for skins and plugins**)
 as published by the Free Software Foundation, either version 3 of the License, or
 (at your option) any later version. See [LICENSE.md](LICENSE.md).
@@ -111,6 +107,6 @@ This program is distributed in the hope that it will be useful, but WITHOUT ANY
 WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
 PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
-Exception: skins and plugins that only call Foxalora Mail's documented interfaces,
+Exception: skins and plugins that only call Mintmail's documented interfaces,
 and include it by reference for that purpose, are not considered modifications of
-Foxalora Mail and may be licensed separately.
+Mintmail and may be licensed separately.

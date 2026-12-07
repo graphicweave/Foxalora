@@ -32,7 +32,7 @@
     },
     "suggestions": {
       "title": "Gợi ý địa chỉ",
-      "hint": "Khi bạn nhập người nhận, Foxalora gợi ý danh bạ và các địa chỉ bạn đã từng gửi thư. Chỉ địa chỉ được lưu, không bao giờ lưu nội dung thư.",
+      "hint": "Khi bạn nhập người nhận, Mintmail gợi ý danh bạ và các địa chỉ bạn đã từng gửi thư. Chỉ địa chỉ được lưu, không bao giờ lưu nội dung thư.",
       "remember": "Ghi nhớ các địa chỉ tôi gửi thư đến",
       "enabled": "Các địa chỉ bạn gửi thư đến sẽ được gợi ý.",
       "disabled": "Địa chỉ mới sẽ không được ghi nhớ.",
@@ -117,7 +117,7 @@
   },
   "about": {
     "version": "Phiên bản 0.1 (bản thử nghiệm)",
-    "privacy": "Thư của bạn luôn nằm trên máy chủ của nhà cung cấp hosting. Foxalora chỉ đọc thư khi bạn mở và không giữ bản sao.",
+    "privacy": "Thư của bạn luôn nằm trên máy chủ của nhà cung cấp hosting. Mintmail chỉ đọc thư khi bạn mở và không giữ bản sao.",
     "licence": "Phần mềm tự do theo Giấy phép Công cộng GNU phiên bản 3 trở lên, với ngoại lệ cho giao diện (skin) và trình bổ trợ (plugin)."
   }
 }

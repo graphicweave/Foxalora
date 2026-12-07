@@ -22,7 +22,7 @@
     "invalid": "Đây không phải là liên kết thiết lập."
   },
   "done": {
-    "title": "Foxalora đã sẵn sàng",
+    "title": "Mintmail đã sẵn sàng",
     "locked": "Thiết lập đã hoàn tất và trang thiết lập này hiện đã bị khóa.",
     "signInIntro": "Khách hàng của bạn có thể đăng nhập bằng địa chỉ email và mật khẩu thông thường tại:",
     "domains": "Miền: {{domains}}",
@@ -33,7 +33,7 @@
   },
   "check": {
     "title": "Kiểm tra bản cài đặt",
-    "intro": "Foxalora kiểm tra xem mọi thứ mà trình cài đặt đã khởi động có đang hoạt động không.",
+    "intro": "Mintmail kiểm tra xem mọi thứ mà trình cài đặt đã khởi động có đang hoạt động không.",
     "checking": "Đang kiểm tra…",
     "statusOk": "OK",
     "statusWarn": "Cảnh báo",
@@ -57,7 +57,7 @@
   },
   "server": {
     "title": "Máy chủ thư của bạn",
-    "intro": "Máy chủ IMAP và SMTP chứa hộp thư của khách hàng. Foxalora kết nối đến máy chủ này; Foxalora không lưu trữ thư.",
+    "intro": "Máy chủ IMAP và SMTP chứa hộp thư của khách hàng. Mintmail kết nối đến máy chủ này; Mintmail không lưu trữ thư.",
     "imapLabel": "Máy chủ IMAP (thư đến)",
     "securityLabel": "Bảo mật",
     "imapModes": {
@@ -138,7 +138,7 @@
       "both": "Không đạt: IMAP và SMTP (sẽ không gửi được thư)"
     },
     "sentByServer": "Do máy chủ thư lưu",
-    "sentByApp": "Do Foxalora lưu",
+    "sentByApp": "Do Mintmail lưu",
     "lockNote": "Hoàn tất sẽ lưu các cài đặt này và khóa vĩnh viễn trang thiết lập.",
     "finish": "Hoàn tất thiết lập"
   },

@@ -22,7 +22,7 @@
     "invalid": "セットアップリンクではありません。"
   },
   "done": {
-    "title": "Foxalora の準備ができました",
+    "title": "Mintmail の準備ができました",
     "locked": "セットアップが完了し、このセットアップページはロックされました。",
     "signInIntro": "お客様は、普段のメールアドレスとパスワードで次の場所からログインできます:",
     "domains": "ドメイン: {{domains}}",
@@ -33,7 +33,7 @@
   },
   "check": {
     "title": "インストールの確認",
-    "intro": "インストーラーが起動したものがすべて動作しているかを Foxalora が確認します。",
+    "intro": "インストーラーが起動したものがすべて動作しているかを Mintmail が確認します。",
     "checking": "確認しています…",
     "statusOk": "OK",
     "statusWarn": "警告",
@@ -57,7 +57,7 @@
   },
   "server": {
     "title": "メールサーバー",
-    "intro": "お客様のメールボックスがある IMAP / SMTP サーバーです。Foxalora はそこに接続するだけで、メールを保存しません。",
+    "intro": "お客様のメールボックスがある IMAP / SMTP サーバーです。Mintmail はそこに接続するだけで、メールを保存しません。",
     "imapLabel": "IMAP サーバー(受信)",
     "securityLabel": "セキュリティ",
     "imapModes": {
@@ -138,7 +138,7 @@
       "both": "失敗: IMAP と SMTP(送信できません)"
     },
     "sentByServer": "メールサーバーが保存",
-    "sentByApp": "Foxalora が保存",
+    "sentByApp": "Mintmail が保存",
     "lockNote": "完了すると、これらの設定が保存され、このセットアップページは完全にロックされます。",
     "finish": "セットアップを完了"
   },

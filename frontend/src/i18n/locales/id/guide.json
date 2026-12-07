@@ -3,10 +3,10 @@
   "skipTour": "Lewati tur",
   "showMeAround": "Mulai tur",
   "next": "Berikutnya",
-  "start": "Mulai gunakan Foxalora",
+  "start": "Mulai gunakan Mintmail",
   "steps": {
     "welcome": {
-      "title": "Selamat datang di Foxalora Mail",
+      "title": "Selamat datang di Mintmail",
       "body": "Tur singkat ini mengajak Anda berkeliling. Hanya perlu sekitar satu menit. Anda dapat melewatinya dan membukanya lagi dari Bantuan."
     },
     "compose": {
@@ -27,7 +27,7 @@
     },
     "contacts": {
       "title": "Orang yang Anda kirimi email",
-      "body": "Simpan kontak Anda di sini. Saat Anda mengetik nama di kolom Kepada, Foxalora menyarankan alamatnya untuk Anda."
+      "body": "Simpan kontak Anda di sini. Saat Anda mengetik nama di kolom Kepada, Mintmail menyarankan alamatnya untuk Anda."
     },
     "settings": {
       "title": "Sesuaikan dengan gaya Anda",

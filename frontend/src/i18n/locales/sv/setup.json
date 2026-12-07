@@ -22,7 +22,7 @@
     "invalid": "Det där är inte en konfigurationslänk."
   },
   "done": {
-    "title": "Foxalora är klart",
+    "title": "Mintmail är klart",
     "locked": "Konfigurationen är slutförd och den här konfigurationssidan är nu låst.",
     "signInIntro": "Dina kunder kan logga in med sin vanliga e-postadress och sitt lösenord på:",
     "domains": "Domäner: {{domains}}",
@@ -33,7 +33,7 @@
   },
   "check": {
     "title": "Kontrollera installationen",
-    "intro": "Foxalora kontrollerar att allt som installationsprogrammet startade fungerar.",
+    "intro": "Mintmail kontrollerar att allt som installationsprogrammet startade fungerar.",
     "checking": "Kontrollerar…",
     "statusOk": "OK",
     "statusWarn": "Varning",
@@ -57,7 +57,7 @@
   },
   "server": {
     "title": "Din e-postserver",
-    "intro": "IMAP- och SMTP-servern som dina kunders brevlådor finns på. Foxalora ansluter till den; den lagrar ingen e-post.",
+    "intro": "IMAP- och SMTP-servern som dina kunders brevlådor finns på. Mintmail ansluter till den; den lagrar ingen e-post.",
     "imapLabel": "IMAP-server (inkommande)",
     "securityLabel": "Säkerhet",
     "imapModes": {
@@ -139,7 +139,7 @@
       "both": "Misslyckades: IMAP och SMTP (det går inte att skicka)"
     },
     "sentByServer": "Sparas av e-postservern",
-    "sentByApp": "Sparas av Foxalora",
+    "sentByApp": "Sparas av Mintmail",
     "lockNote": "När du slutför sparas inställningarna och den här konfigurationssidan låses för gott.",
     "finish": "Slutför konfigurationen"
   },

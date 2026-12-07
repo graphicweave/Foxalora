@@ -85,7 +85,7 @@ describe('paste from Google Docs', () => {
     expect(imgs).toHaveLength(1);
     expect(imgs[0].attrs.src).toMatch(/^blob:test\//);
     expect(out.contentIds).toEqual([imgs[0].attrs.contentId]);
-    expect(out.html).toMatch(/<img src="cid:[0-9a-f-]+@foxalora"/);
+    expect(out.html).toMatch(/<img src="cid:[0-9a-f-]+@mintmail"/);
     expect(images.get(imgs[0].attrs.contentId)?.blob.type).toBe('image/png');
   });
 });

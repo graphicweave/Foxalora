@@ -88,11 +88,11 @@ describe('email HTML', () => {
   });
 
   it('turns inline images into cid: references and reports their content ids', () => {
-    const img = { type: 'image', attrs: { src: 'blob:x', contentId: 'abc@foxalora', alt: 'Logo', width: 120 } };
+    const img = { type: 'image', attrs: { src: 'blob:x', contentId: 'abc@mintmail', alt: 'Logo', width: 120 } };
     const out = serializeEmail(doc({ type: 'paragraph', content: [img] }));
-    expect(out.html).toContain('<img src="cid:abc@foxalora" alt="Logo" width="120" style="max-width:100%;height:auto;border:0;display:inline-block">');
+    expect(out.html).toContain('<img src="cid:abc@mintmail" alt="Logo" width="120" style="max-width:100%;height:auto;border:0;display:inline-block">');
     expect(out.html).not.toContain('blob:');
-    expect(out.contentIds).toEqual(['abc@foxalora']);
+    expect(out.contentIds).toEqual(['abc@mintmail']);
     expect(out.text).toBe('[image: Logo]\n');
   });
 

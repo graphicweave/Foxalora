@@ -25,7 +25,7 @@ const aadOf = (hash: string) => Buffer.from(`render|${hash}`);
 @Injectable()
 export class RenderService {
   readonly config = renderConfig();
-  private readonly ring = Keyring.parse(process.env.FOXALORA_VAULT_KEYS ?? process.env.SESSION_KEY, 'FOXALORA_VAULT_KEYS');
+  private readonly ring = Keyring.parse(process.env.MINTMAIL_VAULT_KEYS ?? process.env.SESSION_KEY, 'MINTMAIL_VAULT_KEYS');
 
   constructor(@Inject(VALKEY) private readonly redis: Redis) {
     if (!this.config && process.env.NODE_ENV === 'production') {

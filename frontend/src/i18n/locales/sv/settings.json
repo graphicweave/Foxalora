@@ -32,7 +32,7 @@
     },
     "suggestions": {
       "title": "Adressförslag",
-      "hint": "Medan du skriver in en mottagare föreslår Foxalora dina kontakter och adresser du har skrivit till tidigare. Bara adressen sparas, aldrig meddelandet.",
+      "hint": "Medan du skriver in en mottagare föreslår Mintmail dina kontakter och adresser du har skrivit till tidigare. Bara adressen sparas, aldrig meddelandet.",
       "remember": "Kom ihåg adresser jag skriver till",
       "enabled": "Adresser du skriver till kommer att föreslås.",
       "disabled": "Nya adresser kommer inte att sparas.",
@@ -119,7 +119,7 @@
   },
   "about": {
     "version": "Version 0.1 (prototyp)",
-    "privacy": "Din e-post stannar på ditt webbhotells server. Foxalora läser den när du öppnar den och behåller ingen kopia.",
+    "privacy": "Din e-post stannar på ditt webbhotells server. Mintmail läser den när du öppnar den och behåller ingen kopia.",
     "licence": "Fri programvara under GNU General Public License v3 eller senare, med ett undantag för skal och insticksprogram."
   }
 }

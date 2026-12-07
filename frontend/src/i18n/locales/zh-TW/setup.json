@@ -22,7 +22,7 @@
     "invalid": "這不是設定連結。"
   },
   "done": {
-    "title": "Foxalora 已準備就緒",
+    "title": "Mintmail 已準備就緒",
     "locked": "設定已完成，這個設定頁面現已鎖定。",
     "signInIntro": "您的客戶可以使用平常的電子郵件地址和密碼在這裡登入：",
     "domains": "網域：{{domains}}",
@@ -33,7 +33,7 @@
   },
   "check": {
     "title": "檢查安裝",
-    "intro": "Foxalora 會檢查安裝程式啟動的所有項目是否正常運作。",
+    "intro": "Mintmail 會檢查安裝程式啟動的所有項目是否正常運作。",
     "checking": "檢查中…",
     "statusOk": "正常",
     "statusWarn": "警告",
@@ -57,7 +57,7 @@
   },
   "server": {
     "title": "您的郵件伺服器",
-    "intro": "您客戶的信箱所在的 IMAP 和 SMTP 伺服器。Foxalora 只會連線至該伺服器，不會儲存郵件。",
+    "intro": "您客戶的信箱所在的 IMAP 和 SMTP 伺服器。Mintmail 只會連線至該伺服器，不會儲存郵件。",
     "imapLabel": "IMAP 伺服器（內送）",
     "securityLabel": "安全性",
     "imapModes": {
@@ -138,7 +138,7 @@
       "both": "失敗：IMAP 和 SMTP（將無法傳送郵件）"
     },
     "sentByServer": "由郵件伺服器儲存",
-    "sentByApp": "由 Foxalora 儲存",
+    "sentByApp": "由 Mintmail 儲存",
     "lockNote": "完成後會儲存這些設定，並永久鎖定這個設定頁面。",
     "finish": "完成設定"
   },

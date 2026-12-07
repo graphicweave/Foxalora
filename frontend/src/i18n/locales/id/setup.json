@@ -22,7 +22,7 @@
     "invalid": "Itu bukan link penyiapan."
   },
   "done": {
-    "title": "Foxalora siap",
+    "title": "Mintmail siap",
     "locked": "Penyiapan selesai dan halaman penyiapan ini sekarang dikunci.",
     "signInIntro": "Pelanggan Anda dapat login dengan alamat email dan sandi biasa mereka di:",
     "domains": "Domain: {{domains}}",
@@ -33,7 +33,7 @@
   },
   "check": {
     "title": "Periksa instalasi",
-    "intro": "Foxalora memeriksa bahwa semua yang dijalankan installer berfungsi.",
+    "intro": "Mintmail memeriksa bahwa semua yang dijalankan installer berfungsi.",
     "checking": "Memeriksa…",
     "statusOk": "OK",
     "statusWarn": "Peringatan",
@@ -57,7 +57,7 @@
   },
   "server": {
     "title": "Server email Anda",
-    "intro": "Server IMAP dan SMTP tempat kotak surat pelanggan Anda berada. Foxalora terhubung ke server itu; Foxalora tidak menyimpan email.",
+    "intro": "Server IMAP dan SMTP tempat kotak surat pelanggan Anda berada. Mintmail terhubung ke server itu; Mintmail tidak menyimpan email.",
     "imapLabel": "Server IMAP (masuk)",
     "securityLabel": "Keamanan",
     "imapModes": {
@@ -138,7 +138,7 @@
       "both": "Gagal: IMAP dan SMTP (pengiriman tidak akan berfungsi)"
     },
     "sentByServer": "Disimpan oleh server email",
-    "sentByApp": "Disimpan oleh Foxalora",
+    "sentByApp": "Disimpan oleh Mintmail",
     "lockNote": "Menyelesaikan penyiapan akan menyimpan setelan ini dan mengunci halaman penyiapan ini secara permanen.",
     "finish": "Selesaikan penyiapan"
   },
