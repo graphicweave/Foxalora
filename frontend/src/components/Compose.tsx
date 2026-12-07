@@ -1,10 +1,7 @@
-import type { TFunction } from 'i18next';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { api } from '../api';
 import { EmailComposer, type Signature } from '../editor/composer/EmailComposer';
 import { DEFAULT_TOOLBAR, type ToolbarItem } from '../editor/composer/Toolbar';
-import { currentLocale } from '../i18n/language';
 import { ImageStore } from '../editor/images';
 import type { EmailOutput, QuotedOriginal } from '../editor/serialize';
 import { withInlineSignatureImages } from '../editor/signature-images';
@@ -36,18 +33,18 @@ const AUTOSAVE_MS = 30_000;
 const MAX_FILES = 10;
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
 const MAX_FILES_TOTAL_BYTES = 20 * 1024 * 1024;
-const fmtSize = (n: number, t: TFunction) =>
-  n >= 1024 * 1024 ? t('size.mb', { n: (n / (1024 * 1024)).toFixed(1) }) : t('size.kb', { n: Math.max(1, Math.round(n / 1024)) });
+const fmtSize = (n: number) => (n >= 1024 * 1024 ? `${(n / (1024 * 1024)).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
 
 interface AttachedFile { id: string; file: File }
 
 /** Same custom button as the composer demo (FOX-051). */
-const insertDate = (t: TFunction): ToolbarItem => ({
+const insertDate: ToolbarItem = {
   id: 'insertDate',
-  label: t('insertDate.label'),
-  icon: <span style={{ fontSize: 12, fontWeight: 600 }}>{t('insertDate.icon')}</span>,
-  run: ({ editor }) => editor.chain().focus().insertContent(new Date().toLocaleDateString(currentLocale(), { dateStyle: 'long' })).run(),
-});
+  label: 'Insert today’s date',
+  icon: <span style={{ fontSize: 12, fontWeight: 600 }}>Date</span>,
+  run: ({ editor }) => editor.chain().focus().insertContent(new Date().toLocaleDateString('en-GB', { dateStyle: 'long' })).run(),
+};
+const TOOLBAR = [...DEFAULT_TOOLBAR, '|', insertDate];
 
 function blobToBase64(blob: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -71,7 +68,6 @@ export default function Compose({ init, onClose, onSent, onDraftSaved, signature
   signatures?: Record<string, Signature>;
   defaultSignatureId?: string;
 }) {
-  const { t } = useTranslation('compose');
   const toast = useToast();
   const confirm = useConfirm();
   const { prefs } = usePrefs();
@@ -107,15 +103,15 @@ export default function Compose({ init, onClose, onSent, onDraftSaved, signature
     let total = next.reduce((s, f) => s + f.file.size, 0);
     for (const file of incoming) {
       if (next.length >= MAX_FILES) {
-        toast('error', t('attach.limitCount', { max: MAX_FILES }));
+        toast('error', `A message can have up to ${MAX_FILES} attached files.`);
         break;
       }
       if (file.size > MAX_FILE_BYTES) {
-        toast('error', t('attach.fileTooBig', { name: file.name, size: fmtSize(file.size, t), max: fmtSize(MAX_FILE_BYTES, t) }));
+        toast('error', `“${file.name}” is ${fmtSize(file.size)}. Files can be up to ${fmtSize(MAX_FILE_BYTES)} each.`);
         continue;
       }
       if (total + file.size > MAX_FILES_TOTAL_BYTES) {
-        toast('error', t('attach.totalTooBig', { max: fmtSize(MAX_FILES_TOTAL_BYTES, t) }));
+        toast('error', `Attachments can be up to ${fmtSize(MAX_FILES_TOTAL_BYTES)} in total.`);
         continue;
       }
       total += file.size;
@@ -195,23 +191,23 @@ export default function Compose({ init, onClose, onSent, onDraftSaved, signature
     }
     if (files.length) {
       const ok = await confirm({
-        title: t('draft.filesNotSaved.title'),
-        message: t('draft.filesNotSaved.message'),
-        confirmLabel: t('common:close'),
-        cancelLabel: t('draft.keepWriting'),
+        title: 'Attached files are not saved with drafts',
+        message: 'Your text is saved to Drafts, but the attached files are not included yet. Attach them again when you continue.',
+        confirmLabel: 'Close',
+        cancelLabel: 'Keep writing',
       });
       if (!ok) return;
     }
     try {
       await saveDraft();
-      toast('success', t('draft.savedToast'));
+      toast('success', 'Saved to Drafts. Open the Drafts folder to finish it later.');
       onClose();
     } catch (e) {
       const leave = await confirm({
-        title: t('draft.saveFailed.title'),
-        message: t('draft.saveFailed.message', { error: (e as Error).message }),
-        confirmLabel: t('draft.saveFailed.closeAnyway'),
-        cancelLabel: t('draft.keepWriting'),
+        title: 'The draft could not be saved',
+        message: `${(e as Error).message} If you close now, this message is lost.`,
+        confirmLabel: 'Close without saving',
+        cancelLabel: 'Keep writing',
         danger: true,
       });
       if (leave) onClose();
@@ -224,15 +220,15 @@ export default function Compose({ init, onClose, onSent, onDraftSaved, signature
       return;
     }
     const ok = await confirm({
-      title: t('draft.discard.title'),
-      message: draftId.current ? t('draft.discard.messageSaved') : t('draft.discard.messageNew'),
-      confirmLabel: t('draft.discard.confirm'),
-      cancelLabel: t('draft.keepWriting'),
+      title: 'Discard this message?',
+      message: draftId.current ? 'The saved draft is deleted too. This cannot be undone.' : 'What you have written will be lost. This cannot be undone.',
+      confirmLabel: 'Discard',
+      cancelLabel: 'Keep writing',
       danger: true,
     });
     if (!ok) return;
     if (draftId.current) await api.deleteDraft(draftId.current).catch(() => undefined);
-    toast('info', t('draft.discardedToast'));
+    toast('info', 'Message discarded.');
     onClose();
   }
 
@@ -240,7 +236,7 @@ export default function Compose({ init, onClose, onSent, onDraftSaved, signature
     setErr('');
     const recipients = split(to);
     if (!recipients.length) {
-      setErr(t('errors.noRecipient'));
+      setErr('Add at least one recipient in the To field.');
       return;
     }
     setSending(true);
@@ -260,12 +256,12 @@ export default function Compose({ init, onClose, onSent, onDraftSaved, signature
   }
 
   const attachItem = useMemo<ToolbarItem>(
-    () => ({ id: 'attachFiles', label: t('attach.button', { max: fmtSize(MAX_FILE_BYTES, t) }), icon: Icon.paperclip, run: () => fileInput.current?.click() }),
-    [t],
+    () => ({ id: 'attachFiles', label: `Attach files (up to ${fmtSize(MAX_FILE_BYTES)} each)`, icon: Icon.paperclip, run: () => fileInput.current?.click() }),
+    [],
   );
-  const toolbar = useMemo(() => [...DEFAULT_TOOLBAR, '|', insertDate(t), '|', attachItem], [attachItem, t]);
+  const toolbar = useMemo(() => [...TOOLBAR, '|', attachItem], [attachItem]);
 
-  const statusText = { '': '', saving: t('common:saving'), saved: t('status.saved'), failed: t('status.failed') }[status];
+  const statusText = { '': '', saving: 'Saving…', saved: 'Saved to Drafts', failed: 'Not saved' }[status];
   const markInteracted = () => {
     interacted.current = true;
   };
@@ -292,33 +288,33 @@ export default function Compose({ init, onClose, onSent, onDraftSaved, signature
         }}
       >
         <header className="compose-head">
-          <h3 id="compose-title">{init.title ?? t('title')}</h3>
+          <h3 id="compose-title">{init.title ?? 'New message'}</h3>
           <span className={`draft-status ${status}`} aria-live="polite">{statusText}</span>
-          <button type="button" className="ghost icon" aria-label={t('closeButton.label')} data-tip={t('closeButton.tip')} onClick={close}>{Icon.x}</button>
+          <button type="button" className="ghost icon" aria-label="Close (your message is saved to Drafts)" data-tip="Close. Your message is kept in Drafts." onClick={close}>{Icon.x}</button>
         </header>
 
         <div className="compose-fields">
           <label className="compose-line">
-            <span>{t('fields.to')}</span>
-            <RecipientInput label={t('fields.to')} value={to} onChange={setTo} autoFocus={!init.to} />
-            {!showCc && <button type="button" className="link" data-tip={t('fields.ccTip')} onClick={() => setShowCc(true)}>{t('fields.cc')}</button>}
-            {!showBcc && <button type="button" className="link" data-tip={t('fields.bccTip')} onClick={() => setShowBcc(true)}>{t('fields.bcc')}</button>}
+            <span>To</span>
+            <RecipientInput label="To" value={to} onChange={setTo} autoFocus={!init.to} />
+            {!showCc && <button type="button" className="link" data-tip="Add people who should get a copy" onClick={() => setShowCc(true)}>Cc</button>}
+            {!showBcc && <button type="button" className="link" data-tip="Add people who get a hidden copy" onClick={() => setShowBcc(true)}>Bcc</button>}
           </label>
           {showCc && (
             <label className="compose-line">
-              <span>{t('fields.cc')}</span>
-              <RecipientInput label={t('fields.cc')} value={cc} onChange={setCc} />
+              <span>Cc</span>
+              <RecipientInput label="Cc" value={cc} onChange={setCc} />
             </label>
           )}
           {showBcc && (
             <label className="compose-line">
-              <span>{t('fields.bcc')}</span>
-              <RecipientInput label={t('fields.bcc')} value={bcc} onChange={setBcc} />
+              <span>Bcc</span>
+              <RecipientInput label="Bcc" value={bcc} onChange={setBcc} />
             </label>
           )}
           <label className="compose-line">
-            <span className="sr-only">{t('fields.subject')}</span>
-            <input dir="auto" value={subject} onChange={(e) => setSubject(e.target.value)} placeholder={t('fields.subject')} maxLength={998} />
+            <span className="sr-only">Subject</span>
+            <input value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Subject" maxLength={998} />
           </label>
         </div>
 
@@ -326,13 +322,13 @@ export default function Compose({ init, onClose, onSent, onDraftSaved, signature
         {err && <div className="error compose-error" role="alert">{err}</div>}
 
         {files.length > 0 && (
-          <ul className="attach-list" aria-label={t('attach.listLabel')}>
+          <ul className="attach-list" aria-label="Attached files">
             {files.map((f) => (
               <li key={f.id} className="attach-chip">
                 {Icon.paperclip}
                 <span className="attach-name" title={f.file.name}>{f.file.name}</span>
-                <span className="attach-size">{fmtSize(f.file.size, t)}</span>
-                <button type="button" className="ghost icon attach-remove" aria-label={t('attach.remove', { name: f.file.name })} onClick={() => setFiles((cur) => cur.filter((x) => x.id !== f.id))}>
+                <span className="attach-size">{fmtSize(f.file.size)}</span>
+                <button type="button" className="ghost icon attach-remove" aria-label={`Remove ${f.file.name}`} onClick={() => setFiles((cur) => cur.filter((x) => x.id !== f.id))}>
                   {Icon.x}
                 </button>
               </li>

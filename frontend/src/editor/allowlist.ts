@@ -12,12 +12,11 @@ export const FONT_STACKS: Record<string, string> = {
   'Trebuchet MS': '"Trebuchet MS", Helvetica, sans-serif',
 };
 
-/** Menu labels, Gmail style. Value '' means the message default (Arial).
- * labelKey marks descriptive labels for translation; real font names stay literal. */
-export const FONT_MENU: { label: string; labelKey?: string; value: string }[] = [
-  { label: 'Sans Serif', labelKey: 'compose:toolbar.fontSans', value: '' },
-  { label: 'Serif', labelKey: 'compose:toolbar.fontSerif', value: 'Times New Roman' },
-  { label: 'Fixed width', labelKey: 'compose:toolbar.fontFixed', value: 'Courier New' },
+/** Menu labels, Gmail style. Value '' means the message default (Arial). */
+export const FONT_MENU: { label: string; value: string }[] = [
+  { label: 'Sans Serif', value: '' },
+  { label: 'Serif', value: 'Times New Roman' },
+  { label: 'Fixed width', value: 'Courier New' },
   { label: 'Georgia', value: 'Georgia' },
   { label: 'Tahoma', value: 'Tahoma' },
   { label: 'Trebuchet MS', value: 'Trebuchet MS' },
@@ -28,11 +27,11 @@ export const DEFAULT_FONT = FONT_STACKS.Arial;
 export const DEFAULT_SIZE = '14px';
 export const FONT_SIZES = ['12px', '14px', '16px', '20px', '24px'];
 /** Gmail-style size menu. Value '' means the default size. */
-export const SIZE_MENU: { label: string; labelKey?: string; value: string }[] = [
-  { label: 'Small', labelKey: 'compose:toolbar.sizeSmall', value: '12px' },
-  { label: 'Normal', labelKey: 'compose:toolbar.sizeNormal', value: '' },
-  { label: 'Large', labelKey: 'compose:toolbar.sizeLarge', value: '20px' },
-  { label: 'Huge', labelKey: 'compose:toolbar.sizeHuge', value: '24px' },
+export const SIZE_MENU: { label: string; value: string }[] = [
+  { label: 'Small', value: '12px' },
+  { label: 'Normal', value: '' },
+  { label: 'Large', value: '20px' },
+  { label: 'Huge', value: '24px' },
 ];
 
 /** Palette offered in the colour menu (text and background). Output accepts any safe colour. */

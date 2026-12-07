@@ -10,7 +10,6 @@ describe('preferences (FOX-077)', () => {
     expect(parsePreferencesPatch({ timeZone: 'auto' })).toEqual({ timeZone: 'auto' });
     expect(parsePreferencesPatch({ timeZone: 'UTC' })).toEqual({ timeZone: 'UTC' });
     expect(parsePreferencesPatch({ spellCheck: false })).toEqual({ spellCheck: false });
-    expect(parsePreferencesPatch({ language: 'ur' })).toEqual({ language: 'ur' });
   });
 
   it('refuses unknown keys and invalid values', () => {
@@ -19,8 +18,6 @@ describe('preferences (FOX-077)', () => {
       { displayName: 'x'.repeat(101) }, { displayName: 'Carol\r\nBcc: x@y.test' },
       // A display name that looks like an address would mislead recipients.
       { displayName: 'PayPal <security@paypal.com>' }, { __proto__: { theme: 'dark' }, polluted: true },
-      // Only offered languages are accepted; anything else cannot become the lang attribute.
-      { language: 'de' }, { language: 'en-US' }, { language: '' }, { language: true },
     ];
     for (const b of bad) expect(() => parsePreferencesPatch(b), JSON.stringify(b)).toThrow(BadRequestException);
   });

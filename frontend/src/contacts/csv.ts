@@ -4,14 +4,14 @@
 
 export type CsvField = 'ignore' | 'name' | 'firstName' | 'lastName' | 'email' | 'phone' | 'company';
 
-export const FIELD_OPTIONS: { value: CsvField; labelKey: string }[] = [
-  { value: 'ignore', labelKey: 'contacts:import.fields.ignore' },
-  { value: 'name', labelKey: 'contacts:import.fields.name' },
-  { value: 'firstName', labelKey: 'contacts:import.fields.firstName' },
-  { value: 'lastName', labelKey: 'contacts:import.fields.lastName' },
-  { value: 'email', labelKey: 'contacts:import.fields.email' },
-  { value: 'phone', labelKey: 'contacts:import.fields.phone' },
-  { value: 'company', labelKey: 'contacts:import.fields.company' },
+export const FIELD_OPTIONS: { value: CsvField; label: string }[] = [
+  { value: 'ignore', label: 'Do not import' },
+  { value: 'name', label: 'Full name' },
+  { value: 'firstName', label: 'First name' },
+  { value: 'lastName', label: 'Last name' },
+  { value: 'email', label: 'Email address' },
+  { value: 'phone', label: 'Phone' },
+  { value: 'company', label: 'Company' },
 ];
 
 /** Fields that hold at most one column; picking one elsewhere moves it. */

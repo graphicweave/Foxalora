@@ -1,5 +1,4 @@
 import type { CSSProperties } from 'react';
-import { useTranslation } from 'react-i18next';
 import { api, MessageFull } from '../api';
 import { avatarOf, displayName, formatAddr, fullDate } from '../mail/format';
 import { Icon } from '../ui/icons';
@@ -25,7 +24,6 @@ function wrap(html: string) {
 
 /** One opened message: header, sandboxed body and attachments. Flags live in the list item. */
 export default function MessageView({ msg, flagged, onToggleFlag }: { msg: MessageFull; flagged: boolean; onToggleFlag: () => void }) {
-  const { t } = useTranslation('mail');
   const sender = msg.from[0];
   const av = avatarOf(sender);
   // The server inlines referenced cid: images into the HTML as data: URIs (FOX-048);
@@ -36,13 +34,13 @@ export default function MessageView({ msg, flagged, onToggleFlag }: { msg: Messa
     <article className="message-card" aria-labelledby="msg-subject">
       <header className="msg-header">
         <div className="msg-title">
-          <h2 id="msg-subject" dir="auto">{msg.subject || t('common:noSubject')}</h2>
+          <h2 id="msg-subject" dir="auto">{msg.subject || '(no subject)'}</h2>
           <button
             type="button"
             className={`icon-btn star ${flagged ? 'on' : ''}`}
             aria-pressed={flagged}
-            aria-label={flagged ? t('message.removeStar') : t('message.star')}
-            data-tip={flagged ? t('message.removeStar') : t('message.star')}
+            aria-label={flagged ? 'Remove star' : 'Star this message'}
+            data-tip={flagged ? 'Remove star' : 'Star this message'}
             onClick={onToggleFlag}
           >
             {Icon.star}
@@ -55,9 +53,9 @@ export default function MessageView({ msg, flagged, onToggleFlag }: { msg: Messa
               <span className="sender-name" dir="auto">{displayName(sender)}</span>
               {sender?.name && <span className="sender-addr"> &lt;{sender.address}&gt;</span>}
             </div>
-            <div className="recipients" dir="auto">
-              {t('message.to', { list: msg.to.map(formatAddr).join(', ') || t('list.noRecipient') })}
-              {msg.cc.length > 0 && <> · {t('message.cc', { list: msg.cc.map(formatAddr).join(', ') })}</>}
+            <div className="recipients">
+              To: {msg.to.map(formatAddr).join(', ') || '(no recipient)'}
+              {msg.cc.length > 0 && <> · Cc: {msg.cc.map(formatAddr).join(', ')}</>}
             </div>
           </div>
           {msg.date && <time dateTime={msg.date}>{fullDate(msg.date)}</time>}
@@ -66,13 +64,13 @@ export default function MessageView({ msg, flagged, onToggleFlag }: { msg: Messa
 
       <div className="msg-content">
         {msg.renderUrl ? (
-          <iframe key={msg.renderUrl} title={t('message.content')} sandbox={SANDBOX} src={msg.renderUrl} referrerPolicy="no-referrer" />
+          <iframe key={msg.renderUrl} title="Message content" sandbox={SANDBOX} src={msg.renderUrl} referrerPolicy="no-referrer" />
         ) : msg.html ? (
-          <iframe title={t('message.content')} sandbox={SANDBOX} srcDoc={wrap(msg.html)} referrerPolicy="no-referrer" />
+          <iframe title="Message content" sandbox={SANDBOX} srcDoc={wrap(msg.html)} referrerPolicy="no-referrer" />
         ) : (
           <>
             {msg.htmlTooComplex && (
-              <p className="msg-note" role="note">{t('message.tooComplex')}</p>
+              <p className="msg-note" role="note">This message's formatting is too large or too complex to show safely, so it is shown as plain text.</p>
             )}
             <pre dir="auto">{msg.text}</pre>
           </>
@@ -80,12 +78,12 @@ export default function MessageView({ msg, flagged, onToggleFlag }: { msg: Messa
       </div>
 
       {files.length > 0 && (
-        <footer className="attachments" aria-label={t('message.attachments')}>
+        <footer className="attachments" aria-label="Attachments">
           {files.map((a) => (
-            <a key={a.part} className="chip" href={api.attachmentUrl(msg.id, a.part)} download data-tip={t('message.downloadFile', { name: a.filename })}>
+            <a key={a.part} className="chip" href={api.attachmentUrl(msg.id, a.part)} download data-tip={`Download ${a.filename}`}>
               {Icon.paperclip}
-              <span className="ellipsis" dir="auto">{a.filename}</span>
-              <small>{a.size < 1024 ? t('message.sizeB', { n: a.size }) : t('message.sizeKB', { n: Math.ceil(a.size / 1024) })}</small>
+              <span className="ellipsis">{a.filename}</span>
+              <small>{a.size < 1024 ? `${a.size} B` : `${Math.ceil(a.size / 1024)} KB`}</small>
               {Icon.download}
             </a>
           ))}

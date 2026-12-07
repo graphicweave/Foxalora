@@ -1,5 +1,4 @@
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
-import { useTranslation } from 'react-i18next';
 import { api, type Suggestion } from '../api';
 import { avatarOf } from '../mail/format';
 
@@ -11,7 +10,6 @@ const currentToken = (v: string) => v.split(/[,;]/).pop()!.trim();
  * arrows move, Enter or Tab picks, Escape closes.
  */
 export default function RecipientInput({ label, value, onChange, autoFocus }: { label: string; value: string; onChange: (v: string) => void; autoFocus?: boolean }) {
-  const { t } = useTranslation('contacts');
   const [items, setItems] = useState<Suggestion[]>([]);
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState(false);
@@ -86,7 +84,7 @@ export default function RecipientInput({ label, value, onChange, autoFocus }: { 
         autoFocus={autoFocus}
       />
       {open && (
-        <ul role="listbox" id={id} className="suggestions" aria-label={t('suggestions.listLabel', { field: label })}>
+        <ul role="listbox" id={id} className="suggestions" aria-label={`${label} suggestions`}>
           {items.map((s, i) => {
             const av = avatarOf({ name: s.name, address: s.email });
             return (
@@ -103,10 +101,10 @@ export default function RecipientInput({ label, value, onChange, autoFocus }: { 
               >
                 <span className="avatar small" style={{ '--h': av.hue } as CSSProperties} aria-hidden="true">{av.letter}</span>
                 <span className="suggestion-text">
-                  <strong className="ellipsis" dir="auto">{s.name || s.email}</strong>
+                  <strong className="ellipsis">{s.name || s.email}</strong>
                   {s.name && <small className="ellipsis">{s.email}</small>}
                 </span>
-                {s.source === 'recent' && <span className="badge-soft" title={t('suggestions.recentTip')}>{t('suggestions.recent')}</span>}
+                {s.source === 'recent' && <span className="badge-soft" title="You have written to this address before">Recent</span>}
               </li>
             );
           })}

@@ -1,6 +1,4 @@
-import i18next from 'i18next';
 import type { Addr, MessageFull } from '../api';
-import { currentLocale } from '../i18n/language';
 
 // Display time zone from preferences; undefined means the browser's own.
 let timeZone: string | undefined;
@@ -15,16 +13,16 @@ export function shortDate(iso: string | null, now = new Date()): string {
   if (!iso) return '';
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '';
-  if (dayKey(d) === dayKey(now)) return d.toLocaleTimeString(currentLocale(), { hour: '2-digit', minute: '2-digit', timeZone });
-  if (dayKey(d).slice(0, 4) === dayKey(now).slice(0, 4)) return d.toLocaleDateString(currentLocale(), { day: 'numeric', month: 'short', timeZone });
-  return d.toLocaleDateString(currentLocale(), { day: 'numeric', month: 'short', year: 'numeric', timeZone });
+  if (dayKey(d) === dayKey(now)) return d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', timeZone });
+  if (dayKey(d).slice(0, 4) === dayKey(now).slice(0, 4)) return d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', timeZone });
+  return d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric', timeZone });
 }
 
 export const fullDate = (iso: string | null) =>
-  iso ? new Date(iso).toLocaleString(currentLocale(), { dateStyle: 'medium', timeStyle: 'short', timeZone }) : '';
+  iso ? new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short', timeZone }) : '';
 
 export const formatAddr = (a: Addr) => (a.name ? `${a.name} <${a.address}>` : a.address);
-export const displayName = (a: Addr | undefined) => a?.name || a?.address || i18next.t('mail:format.unknownSender');
+export const displayName = (a: Addr | undefined) => a?.name || a?.address || '(unknown sender)';
 
 /** Letter for the sender avatar, and a stable hue from the address. */
 export function avatarOf(a: Addr | undefined): { letter: string; hue: number } {
