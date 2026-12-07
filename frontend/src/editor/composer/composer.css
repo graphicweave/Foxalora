@@ -19,7 +19,8 @@
 
 /* Body mirrors the sent HTML: one line per paragraph, no paragraph margins. */
 .fx-editor-wrap { position: relative; }
-.fx-body { min-height: 220px; padding: 16px; outline: none; }
+/* The inline-start gutter holds the floating "+" insert button (32px + 8px offset). */
+.fx-body { min-height: 220px; padding: 16px; padding-inline-start: 48px; outline: none; }
 .fx-body p { margin: 0; }
 .fx-body h1 { font-size: 24px; margin: 0 0 8px; } .fx-body h2 { font-size: 20px; margin: 0 0 8px; } .fx-body h3 { font-size: 16px; margin: 0 0 8px; }
 .fx-body ul, .fx-body ol { margin: 0; padding-inline-start: 28px; }
@@ -123,7 +124,7 @@
   .fx-swatch-btn { width: 16px; height: 16px; }
 }
 @media (max-width: 600px) {
-  .fx-body { padding: 12px; }
+  .fx-body { padding: 12px; padding-inline-start: 44px; }
   .fx-toolbar { margin: 0 8px; }
   .fx-actions { padding: 8px; }
 }
