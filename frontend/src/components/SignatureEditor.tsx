@@ -1,6 +1,7 @@
 import type { JSONContent } from '@tiptap/core';
 import { EditorContent, useEditor } from '@tiptap/react';
 import { useMemo, useRef, useState, type ChangeEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Icon as EditorIcon } from '../editor/composer/icons';
 import { LinkDialog } from '../editor/composer/LinkDialog';
 import { BUILTIN_ITEMS, Toolbar, type ToolbarContext, type ToolbarEntry, type ToolbarItem } from '../editor/composer/Toolbar';
@@ -11,7 +12,7 @@ import { Icon } from '../ui/icons';
 import '../editor/composer/composer.css';
 
 const ENTRIES: ToolbarEntry[] = ['undo', 'redo', '|', 'font', 'size', '|', 'bold', 'italic', 'underline', 'color', '|', 'link', 'signatureImage', '|', 'align', '|', 'bulletList', 'clear'];
-const kb = (n: number) => `${Math.ceil(n / 1024)} KB`;
+const kb = (n: number) => Math.ceil(n / 1024);
 
 function readAsDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -28,32 +29,38 @@ function readAsDataUrl(file: File): Promise<string> {
  * up to 3 PNG, JPEG or GIF images of 64 KB each, checked again by the server.
  */
 export default function SignatureEditor({ initial, onChange }: { initial: JSONContent; onChange: (doc: JSONContent) => void }) {
+  const { t } = useTranslation('settings');
   const [linkOpen, setLinkOpen] = useState(false);
   const [imageError, setImageError] = useState('');
   const fileInput = useRef<HTMLInputElement>(null);
+  const [doc, setDoc] = useState(initial);
   const editor = useEditor({
-    extensions: emailExtensions({ placeholder: 'Your name, role, phone number…', onLinkShortcut: () => setLinkOpen(true) }),
-    content: initial,
+    extensions: emailExtensions({ placeholder: t('editor.placeholder'), onLinkShortcut: () => setLinkOpen(true) }),
+    content: doc,
     shouldRerenderOnTransaction: true,
     editorProps: {
-      attributes: { 'aria-label': 'Signature', 'aria-multiline': 'true', class: 'fx-body' },
+      attributes: { 'aria-label': t('editor.label'), 'aria-multiline': 'true', class: 'fx-body' },
       // Pasted images are dropped; images are added with the image button, so their size is checked.
       transformPastedHTML: (html) => cleanPastedHtml(html),
     },
-    onUpdate: ({ editor: e }) => onChange(e.getJSON()),
-  });
+    onUpdate: ({ editor: e }) => {
+      const json = e.getJSON();
+      setDoc(json);
+      onChange(json);
+    },
+  }, [t]); // a language switch rebuilds the editor (placeholder, labels) with the text kept
 
   const items = useMemo<Record<string, ToolbarItem>>(
     () => ({
       ...BUILTIN_ITEMS,
       signatureImage: {
         id: 'signatureImage',
-        label: `Add an image, such as your logo (PNG, JPEG or GIF, up to ${kb(MAX_SIGNATURE_IMAGE_BYTES)})`,
+        label: t('editor.addImage', { max: kb(MAX_SIGNATURE_IMAGE_BYTES) }),
         icon: EditorIcon.image,
         run: () => fileInput.current?.click(),
       },
     }),
-    [],
+    [t],
   );
 
   async function addImage(e: ChangeEvent<HTMLInputElement>) {
@@ -62,15 +69,15 @@ export default function SignatureEditor({ initial, onChange }: { initial: JSONCo
     if (!file || !editor) return;
     setImageError('');
     if (!SIGNATURE_IMAGE_TYPES.includes(file.type)) {
-      setImageError('Use a PNG, JPEG or GIF image. Other formats do not show in every mail app.');
+      setImageError(t('editor.imageType'));
       return;
     }
     if (file.size > MAX_SIGNATURE_IMAGE_BYTES) {
-      setImageError(`This image is ${kb(file.size)}. Signature images can be up to ${kb(MAX_SIGNATURE_IMAGE_BYTES)}. Try a smaller version of your logo.`);
+      setImageError(t('editor.imageTooBig', { size: kb(file.size), max: kb(MAX_SIGNATURE_IMAGE_BYTES) }));
       return;
     }
     if (countImages(editor.getJSON()) >= MAX_SIGNATURE_IMAGES) {
-      setImageError(`A signature can have up to ${MAX_SIGNATURE_IMAGES} images.`);
+      setImageError(t('editor.imageCount', { count: MAX_SIGNATURE_IMAGES }));
       return;
     }
     const src = await readAsDataUrl(file);
@@ -83,7 +90,7 @@ export default function SignatureEditor({ initial, onChange }: { initial: JSONCo
 
   return (
     <div className="fx-composer signature-editor">
-      <Toolbar entries={ENTRIES} items={items} ctx={ctx} label="Signature formatting" />
+      <Toolbar entries={ENTRIES} items={items} ctx={ctx} label={t('editor.toolbarLabel')} />
       <div className="fx-editor-wrap">
         <EditorContent editor={editor} />
         {linkOpen && <LinkDialog editor={editor} onClose={() => setLinkOpen(false)} />}

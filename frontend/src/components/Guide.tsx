@@ -1,23 +1,25 @@
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Icon, Logo } from '../ui/icons';
 
-interface Step { target?: string; title: string; body: string }
+interface Step { target?: string; key: string }
 
-// Plain words, one idea per step. Targets are elements with a matching data-guide attribute.
+// Plain words, one idea per step (text in guide.json). Targets are elements with a matching data-guide attribute.
 const STEPS: Step[] = [
-  { title: 'Welcome to Foxalora Mail', body: 'This short tour shows you around. It takes about a minute. You can skip it and open it again from Help.' },
-  { target: 'compose', title: 'Write an email', body: 'Press Compose to start a new message. If you close it before sending, it is kept safe in Drafts.' },
-  { target: 'folders', title: 'Your folders', body: 'New mail arrives in Inbox. Sent, Drafts, Junk and Trash are below it. A number shows how many messages are unread.' },
-  { target: 'search', title: 'Find a message', body: 'Type a name, an address or words from the subject, then press Enter.' },
-  { target: 'toolbar', title: 'Reply, forward or delete', body: 'Open a message, then use these buttons. Point at any button, or move to it with the Tab key, to see what it does.' },
-  { target: 'contacts', title: 'People you write to', body: 'Keep your contacts here. When you type a name in the To box, Foxalora suggests the address for you.' },
-  { target: 'settings', title: 'Make it yours', body: 'Add your name and a signature, switch to dark mode, and more.' },
+  { key: 'welcome' },
+  { target: 'compose', key: 'compose' },
+  { target: 'folders', key: 'folders' },
+  { target: 'search', key: 'search' },
+  { target: 'toolbar', key: 'toolbar' },
+  { target: 'contacts', key: 'contacts' },
+  { target: 'settings', key: 'settings' },
 ];
 
 interface Box { left: number; top: number; width: number; height: number }
 
 /** First-run guide with a highlight on each part of the screen. Escape or Skip ends it. */
 export default function Guide({ onDone }: { onDone: () => void }) {
+  const { t } = useTranslation('guide');
   const [i, setI] = useState(0);
   const [spot, setSpot] = useState<Box | null>(null);
   const [cardPos, setCardPos] = useState<{ left: number; top: number } | null>(null);
@@ -79,18 +81,18 @@ export default function Guide({ onDone }: { onDone: () => void }) {
         style={cardPos ?? { left: -9999, top: 0 }}
       >
         {i === 0 && <Logo size={40} className="brand" />}
-        <p className="guide-count">Step {i + 1} of {STEPS.length}</p>
-        <h2 id="guide-title">{step.title}</h2>
-        <p id="guide-body">{step.body}</p>
+        <p className="guide-count">{t('stepCount', { n: i + 1, total: STEPS.length })}</p>
+        <h2 id="guide-title">{t(`steps.${step.key}.title`)}</h2>
+        <p id="guide-body">{t(`steps.${step.key}.body`)}</p>
         <div className="guide-dots" aria-hidden="true">
           {STEPS.map((_, k) => <span key={k} className={k === i ? 'on' : ''} />)}
         </div>
         <div className="guide-actions">
-          <button type="button" className="link" onClick={onDone}>{last ? 'Close' : 'Skip tour'}</button>
+          <button type="button" className="link" onClick={onDone}>{last ? t('common:close') : t('skipTour')}</button>
           <span className="grow" />
-          {i > 0 && <button type="button" className="ghost" onClick={() => setI(i - 1)}>{Icon.chevronLeft} Back</button>}
+          {i > 0 && <button type="button" className="ghost" onClick={() => setI(i - 1)}>{Icon.chevronLeft} {t('common:back')}</button>}
           <button type="button" className="primary" data-next onClick={() => (last ? onDone() : setI(i + 1))}>
-            {last ? 'Start using Foxalora' : i === 0 ? 'Show me around' : 'Next'}
+            {last ? t('start') : i === 0 ? t('showMeAround') : t('next')}
           </button>
         </div>
       </div>

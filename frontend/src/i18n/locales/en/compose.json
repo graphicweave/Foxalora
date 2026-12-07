@@ -1,0 +1,151 @@
+{
+  "title": "New message",
+  "status": {
+    "saved": "Saved to Drafts",
+    "failed": "Not saved"
+  },
+  "closeButton": {
+    "label": "Close (your message is saved to Drafts)",
+    "tip": "Close. Your message is kept in Drafts."
+  },
+  "fields": {
+    "to": "To",
+    "cc": "Cc",
+    "bcc": "Bcc",
+    "subject": "Subject",
+    "ccTip": "Add people who should get a copy",
+    "bccTip": "Add people who get a hidden copy"
+  },
+  "size": {
+    "mb": "{{n}} MB",
+    "kb": "{{n}} KB"
+  },
+  "attach": {
+    "button": "Attach files (up to {{max}} each)",
+    "listLabel": "Attached files",
+    "remove": "Remove {{name}}",
+    "limitCount": "A message can have up to {{max}} attached files.",
+    "fileTooBig": "“{{name}}” is {{size}}. Files can be up to {{max}} each.",
+    "totalTooBig": "Attachments can be up to {{max}} in total."
+  },
+  "insertDate": {
+    "label": "Insert today’s date",
+    "icon": "Date"
+  },
+  "draft": {
+    "keepWriting": "Keep writing",
+    "filesNotSaved": {
+      "title": "Attached files are not saved with drafts",
+      "message": "Your text is saved to Drafts, but the attached files are not included yet. Attach them again when you continue."
+    },
+    "savedToast": "Saved to Drafts. Open the Drafts folder to finish it later.",
+    "saveFailed": {
+      "title": "The draft could not be saved",
+      "message": "{{error}} If you close now, this message is lost.",
+      "closeAnyway": "Close without saving"
+    },
+    "discard": {
+      "title": "Discard this message?",
+      "messageSaved": "The saved draft is deleted too. This cannot be undone.",
+      "messageNew": "What you have written will be lost. This cannot be undone.",
+      "confirm": "Discard"
+    },
+    "discardedToast": "Message discarded."
+  },
+  "errors": {
+    "noRecipient": "Add at least one recipient in the To field."
+  },
+  "editor": {
+    "placeholder": "Compose email",
+    "bodyLabel": "Message body",
+    "showQuoted": "Show quoted text",
+    "hideQuoted": "Hide quoted text",
+    "formattingOptions": "Formatting options",
+    "messageActions": "Message actions",
+    "send": "Send",
+    "sending": "Sending…",
+    "insertLink": "Insert link",
+    "insertPhoto": "Insert photo",
+    "insertTable": "Insert table",
+    "tableOption": "{{cols}} × {{rows}} with header row",
+    "insertSignature": "Insert signature",
+    "noSignature": "No signature",
+    "textDirection": "Text direction",
+    "dirAuto": "Automatic",
+    "dirLtr": "Left to right",
+    "dirRtl": "Right to left",
+    "discardDraft": "Discard draft"
+  },
+  "toolbar": {
+    "undo": "Undo",
+    "redo": "Redo",
+    "bold": "Bold",
+    "italic": "Italic",
+    "underline": "Underline",
+    "strike": "Strikethrough",
+    "orderedList": "Numbered list",
+    "bulletList": "Bulleted list",
+    "outdent": "Indent less",
+    "indent": "Indent more",
+    "quote": "Quote",
+    "clear": "Remove formatting",
+    "link": "Insert link",
+    "font": "Font",
+    "fontSize": "Size",
+    "color": "Text colour",
+    "align": "Align",
+    "alignLeft": "Align left",
+    "alignCenter": "Align centre",
+    "alignRight": "Align right",
+    "justify": "Justify",
+    "shortcutHint": "{{label}} ({{shortcut}})",
+    "backgroundColour": "Background colour",
+    "textColour": "Text colour",
+    "swatch": "{{name}} {{color}}",
+    "reset": "Reset",
+    "fontSans": "Sans Serif",
+    "fontSerif": "Serif",
+    "fontFixed": "Fixed width",
+    "sizeSmall": "Small",
+    "sizeNormal": "Normal",
+    "sizeLarge": "Large",
+    "sizeHuge": "Huge"
+  },
+  "bubble": {
+    "selectedText": "Selected text",
+    "link": "Link",
+    "change": "Change",
+    "linkMismatch": "The text shows a different address from where this link goes.",
+    "table": "Table",
+    "rowAbove": "Row above",
+    "rowBelow": "Row below",
+    "columnLeft": "Column left",
+    "columnRight": "Column right",
+    "headerRow": "Header row",
+    "deleteRow": "Delete row",
+    "deleteColumn": "Delete column",
+    "deleteTable": "Delete table",
+    "image": "Image",
+    "imageSmall": "Small",
+    "imageBestFit": "Best fit",
+    "imageOriginal": "Original size",
+    "removeImage": "Remove image"
+  },
+  "insert": {
+    "label": "Insert",
+    "table": "Table",
+    "image": "Image",
+    "divider": "Divider"
+  },
+  "linkDialog": {
+    "editTitle": "Edit link",
+    "insertTitle": "Insert link",
+    "textLabel": "Text to display",
+    "addressLabel": "Web address or email address",
+    "addressPlaceholder": "https://example.com or name@example.com",
+    "invalid": "Enter a web address (https://…) or an email address.",
+    "test": "Test this link",
+    "removeLink": "Remove link",
+    "ok": "OK"
+  }
+}

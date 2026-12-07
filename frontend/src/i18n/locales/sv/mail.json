@@ -1,0 +1,209 @@
+{
+  "folders": {
+    "pane": "Mappar",
+    "inbox": "Inkorgen",
+    "drafts": "Utkast",
+    "sent": "Skickat",
+    "archive": "Arkiv",
+    "junk": "Skräppost",
+    "trash": "Papperskorgen",
+    "starred": "Stjärnmärkt",
+    "allMail": "All e-post",
+    "unread_one": "{{count}} oläst",
+    "unread_other": "{{count}} olästa"
+  },
+  "folderActions": {
+    "new": "Ny mapp",
+    "newTip": "Skapa en mapp för att sortera din e-post",
+    "close": "Stäng mappar",
+    "show": "Visa mappar",
+    "hideInside": "Dölj mappar i {{name}}",
+    "showInside": "Visa mappar i {{name}}"
+  },
+  "folderMenu": {
+    "optionsFor": "Mappalternativ för {{name}}",
+    "options": "Mappalternativ",
+    "newInside": "Ny undermapp",
+    "deleteFolder": "Radera mapp"
+  },
+  "folderDialog": {
+    "newInside": "Ny mapp i {{name}}",
+    "hint": "Med mappar sorterar du din e-post. Dra meddelanden till en mapp för att flytta dem.",
+    "create": "Skapa mapp",
+    "renameTitle": "Byt namn på ”{{name}}”",
+    "nameLabel": "Mappnamn",
+    "namePlaceholder": "Till exempel: Arbete",
+    "nameRequired": "Ge mappen ett namn.",
+    "invalidChars": "Mappnamn får inte innehålla {{chars}}/, *, %, \" eller \\."
+  },
+  "deleteFolder": {
+    "title": "Vill du radera mappen ”{{name}}”?",
+    "message_one": "Mappens {{count}} meddelande raderas också. Det här går inte att ångra.",
+    "message_other": "Mappens {{count}} meddelanden raderas också. Det här går inte att ångra.",
+    "messageEmpty": "Det här går inte att ångra.",
+    "confirm": "Radera mapp"
+  },
+  "quota": {
+    "storage": "Lagring",
+    "storageUsed": "Använt lagringsutrymme",
+    "ofUsed": "{{used}} av {{limit}} använt",
+    "ofUsedAlmostFull": "{{used}} av {{limit}} använt – nästan fullt",
+    "usedOnly": "{{used}} använt"
+  },
+  "search": {
+    "inFolder": "Sök i {{folder}}",
+    "allFolders": "Sök i alla mappar",
+    "syntax": "Begränsa en sökning med from: to: subject: is:unread is:read is:starred before:2026-01-31 after:2026-01-01",
+    "scope": "Sök i",
+    "all": "Alla mappar",
+    "truncated": "Visar de närmaste träffarna. Begränsa sökningen för att se resten."
+  },
+  "list": {
+    "region": "Meddelanden i {{folder}}",
+    "refresh": "Uppdatera",
+    "refreshTip": "Leta efter ny e-post",
+    "selectAll": "Markera alla meddelanden på den här sidan",
+    "selectAllTip": "Markera alla på den här sidan",
+    "results_one": "{{count}} resultat för ”{{query}}”",
+    "results_other": "{{count}} resultat för ”{{query}}”",
+    "messages_one": "{{count}} meddelande",
+    "messages_other": "{{count}} meddelanden",
+    "tryAgain": "Försök igen",
+    "toPrefix": "Till: {{name}}",
+    "toPrefixMore": "Till: {{name}} +{{count}}",
+    "noRecipient": "(ingen mottagare)",
+    "selectMessageTo": "Markera meddelande till {{name}}: {{subject}}",
+    "selectMessageFrom": "Markera meddelande från {{name}}: {{subject}}",
+    "hasAttachments": "Har bilagor",
+    "starred": "Stjärnmärkt",
+    "unread": "Oläst",
+    "emptySearch": "Inga meddelanden matchar sökningen",
+    "empty": "Listan är tom"
+  },
+  "pager": {
+    "range": "{{first}}–{{last}} av {{total}}",
+    "found_one": "{{count}} meddelande hittades",
+    "found_other": "{{count}} meddelanden hittades",
+    "noMessages": "Inga meddelanden"
+  },
+  "bulk": {
+    "toolbar": "Åtgärder för markerade meddelanden",
+    "selected_one": "{{count}} markerat",
+    "selected_other": "{{count}} markerade",
+    "clearSelection": "Avmarkera alla"
+  },
+  "actions": {
+    "restore": "Återställ",
+    "notJunk": "Inte skräppost",
+    "notJunkLong": "Inte skräppost: flytta till Inkorgen",
+    "markRead": "Markera som läst",
+    "markUnread": "Markera som oläst",
+    "addStar": "Stjärnmärk",
+    "removeStar": "Ta bort stjärna",
+    "archive": "Arkivera",
+    "junk": "Skräppost",
+    "moveToJunk": "Flytta till Skräppost",
+    "moveToFolder": "Flytta till mapp",
+    "move": "Flytta",
+    "mark": "Markera",
+    "deleteForGood": "Radera permanent",
+    "reply": "Svara",
+    "replyAll": "Svara alla",
+    "forward": "Vidarebefordra",
+    "draft": "Utkast",
+    "continueWriting": "Fortsätt skriva",
+    "download": "Ladda ned"
+  },
+  "tips": {
+    "restore": "Flytta tillbaka meddelandet till mappen det raderades från, eller till Inkorgen",
+    "continueWriting": "Öppna utkastet för att skriva klart och skicka det",
+    "reply": "Svara avsändaren",
+    "replyAll": "Svara avsändaren och alla andra på meddelandet",
+    "forward": "Skicka meddelandet vidare till någon annan",
+    "archive": "Flytta undan till Arkiv. Du hittar det där när som helst.",
+    "notJunk": "Det här är inte skräppost: flytta det till Inkorgen",
+    "junk": "Flytta till Skräppost (oönskad e-post)",
+    "deleteForGood": "Radera permanent. Det här går inte att ångra.",
+    "delete": "Flytta till Papperskorgen. Du kan återställa det senare.",
+    "move": "Flytta till en annan mapp",
+    "mark": "Markera som läst eller oläst, eller stjärnmärk",
+    "download": "Ladda ned hela meddelandet som en .eml-fil"
+  },
+  "reader": {
+    "region": "Meddelande",
+    "toolbar": "Meddelandeåtgärder",
+    "backToList": "Tillbaka till listan",
+    "loading": "Läser in meddelandet…",
+    "selectPrompt": "Välj ett meddelande för att läsa det",
+    "tip": "Tips: bocka för flera meddelanden för att hantera dem tillsammans, eller dra dem till en mapp."
+  },
+  "confirmDelete": {
+    "title_one": "Vill du radera meddelandet permanent?",
+    "title_other": "Vill du radera {{count}} meddelanden permanent?",
+    "message_one": "Det ligger redan i Papperskorgen och kan därför inte återställas efteråt.",
+    "message_other": "De ligger redan i Papperskorgen och kan därför inte återställas efteråt.",
+    "confirm": "Radera permanent"
+  },
+  "confirmTrash": {
+    "title_one": "Vill du flytta meddelandet till Papperskorgen?",
+    "title_other": "Vill du flytta {{count}} meddelanden till Papperskorgen?",
+    "message": "Du kan återställa från Papperskorgen senare.",
+    "confirm": "Flytta till Papperskorgen"
+  },
+  "toast": {
+    "folderChanged": "Mappen ändrades på servern. Listan lästes in på nytt.",
+    "restored_one": "Meddelandet återställdes.",
+    "restored_other": "{{count}} meddelanden återställdes.",
+    "updated_one": "{{count}} meddelande uppdaterades.",
+    "updated_other": "{{count}} meddelanden uppdaterades.",
+    "deletedForGood_one": "Meddelandet raderades permanent.",
+    "deletedForGood_other": "{{count}} meddelanden raderades permanent.",
+    "movedToTrash_one": "Meddelandet flyttades till Papperskorgen.",
+    "movedToTrash_other": "{{count}} meddelanden flyttades till Papperskorgen.",
+    "archived_one": "Meddelandet arkiverades.",
+    "archived_other": "{{count}} meddelanden arkiverades.",
+    "movedToJunk_one": "Meddelandet flyttades till Skräppost.",
+    "movedToJunk_other": "{{count}} meddelanden flyttades till Skräppost.",
+    "movedToInbox_one": "Meddelandet flyttades till Inkorgen.",
+    "movedToInbox_other": "{{count}} meddelanden flyttades till Inkorgen.",
+    "movedTo_one": "Meddelandet flyttades till {{folder}}.",
+    "movedTo_other": "{{count}} meddelanden flyttades till {{folder}}.",
+    "archiveCreated": "En arkivmapp skapades åt dig.",
+    "undo": "Ångra",
+    "restoredTo_one": "Meddelandet återställdes till {{folder}}.",
+    "restoredTo_other": "{{count}} meddelanden återställdes till {{folder}}.",
+    "openFolder": "Öppna {{folder}}",
+    "open": "Öppna",
+    "noInbox": "Det finns ingen inkorg att återställa till.",
+    "folderCreated": "Mappen ”{{name}}” skapades.",
+    "folderRenamed": "Mappen bytte namn till ”{{name}}”.",
+    "folderDeleted": "Mappen ”{{name}}” raderades."
+  },
+  "quote": {
+    "replyHeader": "Den {{date}} skrev {{name}}:",
+    "someone": "någon",
+    "forwardedMessage": "---------- Vidarebefordrat meddelande ---------",
+    "from": "Från: {{value}}",
+    "date": "Datum: {{value}}",
+    "subject": "Ämne: {{value}}",
+    "to": "Till: {{value}}",
+    "cc": "Kopia: {{value}}",
+    "attachmentsNote_one": "Originalbilagan vidarebefordras inte ännu. Ladda ned och bifoga den när bilagor stöds.",
+    "attachmentsNote_other": "De {{count}} originalbilagorna vidarebefordras inte ännu. Ladda ned och bifoga dem när bilagor stöds."
+  },
+  "message": {
+    "star": "Stjärnmärk meddelandet",
+    "removeStar": "Ta bort stjärna",
+    "to": "Till: {{list}}",
+    "cc": "Kopia: {{list}}",
+    "content": "Meddelandeinnehåll",
+    "tooComplex": "Meddelandets formatering är för stor eller för komplex för att visas säkert, så det visas som oformaterad text.",
+    "attachments": "Bilagor",
+    "downloadFile": "Ladda ned {{name}}",
+    "sizeB": "{{n}} B",
+    "sizeKB": "{{n}} KB"
+  },
+  "format": {
+    "unknownSender": "(okänd avsändare)"
+  }
+}

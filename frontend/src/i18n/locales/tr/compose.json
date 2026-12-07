@@ -1,0 +1,151 @@
+{
+  "title": "Yeni ileti",
+  "status": {
+    "saved": "Taslaklar'a kaydedildi",
+    "failed": "Kaydedilmedi"
+  },
+  "closeButton": {
+    "label": "Kapat (iletiniz Taslaklar'a kaydedildi)",
+    "tip": "Kapat. İletiniz Taslaklar'da saklanır."
+  },
+  "fields": {
+    "to": "Kime",
+    "cc": "Cc",
+    "bcc": "Bcc",
+    "subject": "Konu",
+    "ccTip": "Kopya alması gereken kişileri ekleyin",
+    "bccTip": "Gizli kopya alacak kişileri ekleyin"
+  },
+  "size": {
+    "mb": "{{n}} MB",
+    "kb": "{{n}} KB"
+  },
+  "attach": {
+    "button": "Dosya ekle (her biri en fazla {{max}})",
+    "listLabel": "Eklenen dosyalar",
+    "remove": "{{name}} dosyasını kaldır",
+    "limitCount": "Bir iletiye en fazla {{max}} dosya eklenebilir.",
+    "fileTooBig": "“{{name}}” {{size}} boyutunda. Dosyaların her biri en fazla {{max}} olabilir.",
+    "totalTooBig": "Ekler toplamda en fazla {{max}} olabilir."
+  },
+  "insertDate": {
+    "label": "Bugünün tarihini ekle",
+    "icon": "Tarih"
+  },
+  "draft": {
+    "keepWriting": "Yazmaya devam et",
+    "filesNotSaved": {
+      "title": "Eklenen dosyalar taslaklarla kaydedilmez",
+      "message": "Metniniz Taslaklar'a kaydedildi ancak eklenen dosyalar henüz dahil edilmiyor. Devam ettiğinizde dosyaları yeniden ekleyin."
+    },
+    "savedToast": "Taslaklar'a kaydedildi. Daha sonra bitirmek için Taslaklar klasörünü açın.",
+    "saveFailed": {
+      "title": "Taslak kaydedilemedi",
+      "message": "{{error}} Şimdi kapatırsanız bu ileti kaybolur.",
+      "closeAnyway": "Kaydetmeden kapat"
+    },
+    "discard": {
+      "title": "Bu ileti silinsin mi?",
+      "messageSaved": "Kaydedilen taslak da silinir. Bu işlem geri alınamaz.",
+      "messageNew": "Yazdıklarınız kaybolur. Bu işlem geri alınamaz.",
+      "confirm": "Sil"
+    },
+    "discardedToast": "İleti silindi."
+  },
+  "errors": {
+    "noRecipient": "Kime alanına en az bir alıcı ekleyin."
+  },
+  "editor": {
+    "placeholder": "E-posta yazın",
+    "bodyLabel": "İleti gövdesi",
+    "showQuoted": "Alıntılanan metni göster",
+    "hideQuoted": "Alıntılanan metni gizle",
+    "formattingOptions": "Biçimlendirme seçenekleri",
+    "messageActions": "İleti işlemleri",
+    "send": "Gönder",
+    "sending": "Gönderiliyor…",
+    "insertLink": "Bağlantı ekle",
+    "insertPhoto": "Fotoğraf ekle",
+    "insertTable": "Tablo ekle",
+    "tableOption": "Başlık satırıyla {{cols}} × {{rows}}",
+    "insertSignature": "İmza ekle",
+    "noSignature": "İmza yok",
+    "textDirection": "Metin yönü",
+    "dirAuto": "Otomatik",
+    "dirLtr": "Soldan sağa",
+    "dirRtl": "Sağdan sola",
+    "discardDraft": "Taslağı sil"
+  },
+  "toolbar": {
+    "undo": "Geri al",
+    "redo": "Yinele",
+    "bold": "Kalın",
+    "italic": "İtalik",
+    "underline": "Altı çizili",
+    "strike": "Üstü çizili",
+    "orderedList": "Numaralı liste",
+    "bulletList": "Madde işaretli liste",
+    "outdent": "Girintiyi azalt",
+    "indent": "Girintiyi artır",
+    "quote": "Alıntı",
+    "clear": "Biçimlendirmeyi kaldır",
+    "link": "Bağlantı ekle",
+    "font": "Yazı tipi",
+    "fontSize": "Boyut",
+    "color": "Metin rengi",
+    "align": "Hizala",
+    "alignLeft": "Sola hizala",
+    "alignCenter": "Ortala",
+    "alignRight": "Sağa hizala",
+    "justify": "İki yana yasla",
+    "shortcutHint": "{{label}} ({{shortcut}})",
+    "backgroundColour": "Arka plan rengi",
+    "textColour": "Metin rengi",
+    "swatch": "{{name}} {{color}}",
+    "reset": "Sıfırla",
+    "fontSans": "Sans Serif",
+    "fontSerif": "Serif",
+    "fontFixed": "Sabit genişlik",
+    "sizeSmall": "Küçük",
+    "sizeNormal": "Normal",
+    "sizeLarge": "Büyük",
+    "sizeHuge": "Çok büyük"
+  },
+  "bubble": {
+    "selectedText": "Seçili metin",
+    "link": "Bağlantı",
+    "change": "Değiştir",
+    "linkMismatch": "Metin, bu bağlantının gittiği adresten farklı bir adres gösteriyor.",
+    "table": "Tablo",
+    "rowAbove": "Üste satır",
+    "rowBelow": "Alta satır",
+    "columnLeft": "Sola sütun",
+    "columnRight": "Sağa sütun",
+    "headerRow": "Başlık satırı",
+    "deleteRow": "Satırı sil",
+    "deleteColumn": "Sütunu sil",
+    "deleteTable": "Tabloyu sil",
+    "image": "Resim",
+    "imageSmall": "Küçük",
+    "imageBestFit": "En uygun boyut",
+    "imageOriginal": "Özgün boyut",
+    "removeImage": "Resmi kaldır"
+  },
+  "insert": {
+    "label": "Ekle",
+    "table": "Tablo",
+    "image": "Resim",
+    "divider": "Ayırıcı"
+  },
+  "linkDialog": {
+    "editTitle": "Bağlantıyı düzenle",
+    "insertTitle": "Bağlantı ekle",
+    "textLabel": "Görüntülenecek metin",
+    "addressLabel": "Web adresi veya e-posta adresi",
+    "addressPlaceholder": "https://example.com veya name@example.com",
+    "invalid": "Bir web adresi (https://…) veya e-posta adresi girin.",
+    "test": "Bu bağlantıyı test et",
+    "removeLink": "Bağlantıyı kaldır",
+    "ok": "Tamam"
+  }
+}

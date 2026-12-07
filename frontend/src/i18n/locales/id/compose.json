@@ -1,0 +1,151 @@
+{
+  "title": "Pesan baru",
+  "status": {
+    "saved": "Disimpan ke Draf",
+    "failed": "Tidak disimpan"
+  },
+  "closeButton": {
+    "label": "Tutup (pesan Anda disimpan ke Draf)",
+    "tip": "Tutup. Pesan Anda tetap tersimpan di Draf."
+  },
+  "fields": {
+    "to": "Kepada",
+    "cc": "Cc",
+    "bcc": "Bcc",
+    "subject": "Subjek",
+    "ccTip": "Tambahkan orang yang akan menerima salinan",
+    "bccTip": "Tambahkan orang yang menerima salinan tersembunyi"
+  },
+  "size": {
+    "mb": "{{n}} MB",
+    "kb": "{{n}} KB"
+  },
+  "attach": {
+    "button": "Lampirkan file (hingga {{max}} per file)",
+    "listLabel": "File terlampir",
+    "remove": "Hapus {{name}}",
+    "limitCount": "Pesan dapat memiliki hingga {{max}} file terlampir.",
+    "fileTooBig": "“{{name}}” berukuran {{size}}. File maksimal {{max}} per file.",
+    "totalTooBig": "Total lampiran maksimal {{max}}."
+  },
+  "insertDate": {
+    "label": "Sisipkan tanggal hari ini",
+    "icon": "Tanggal"
+  },
+  "draft": {
+    "keepWriting": "Lanjutkan menulis",
+    "filesNotSaved": {
+      "title": "File terlampir tidak disimpan bersama draf",
+      "message": "Teks Anda disimpan ke Draf, tetapi file terlampir belum disertakan. Lampirkan lagi saat Anda melanjutkan."
+    },
+    "savedToast": "Disimpan ke Draf. Buka folder Draf untuk menyelesaikannya nanti.",
+    "saveFailed": {
+      "title": "Draf tidak dapat disimpan",
+      "message": "{{error}} Jika Anda menutup sekarang, pesan ini hilang.",
+      "closeAnyway": "Tutup tanpa menyimpan"
+    },
+    "discard": {
+      "title": "Buang pesan ini?",
+      "messageSaved": "Draf yang tersimpan juga akan dihapus. Tindakan ini tidak dapat diurungkan.",
+      "messageNew": "Apa yang sudah Anda tulis akan hilang. Tindakan ini tidak dapat diurungkan.",
+      "confirm": "Buang"
+    },
+    "discardedToast": "Pesan dibuang."
+  },
+  "errors": {
+    "noRecipient": "Tambahkan minimal satu penerima di kolom Kepada."
+  },
+  "editor": {
+    "placeholder": "Tulis email",
+    "bodyLabel": "Isi pesan",
+    "showQuoted": "Tampilkan teks kutipan",
+    "hideQuoted": "Sembunyikan teks kutipan",
+    "formattingOptions": "Opsi format",
+    "messageActions": "Tindakan pesan",
+    "send": "Kirim",
+    "sending": "Mengirim…",
+    "insertLink": "Sisipkan link",
+    "insertPhoto": "Sisipkan foto",
+    "insertTable": "Sisipkan tabel",
+    "tableOption": "{{cols}} × {{rows}} dengan baris header",
+    "insertSignature": "Sisipkan tanda tangan",
+    "noSignature": "Tanpa tanda tangan",
+    "textDirection": "Arah teks",
+    "dirAuto": "Otomatis",
+    "dirLtr": "Kiri ke kanan",
+    "dirRtl": "Kanan ke kiri",
+    "discardDraft": "Buang draf"
+  },
+  "toolbar": {
+    "undo": "Urungkan",
+    "redo": "Ulangi",
+    "bold": "Tebal",
+    "italic": "Miring",
+    "underline": "Garis bawah",
+    "strike": "Coret",
+    "orderedList": "Daftar bernomor",
+    "bulletList": "Daftar berbutir",
+    "outdent": "Kurangi indentasi",
+    "indent": "Tambah indentasi",
+    "quote": "Kutipan",
+    "clear": "Hapus format",
+    "link": "Sisipkan link",
+    "font": "Font",
+    "fontSize": "Ukuran",
+    "color": "Warna teks",
+    "align": "Perataan",
+    "alignLeft": "Rata kiri",
+    "alignCenter": "Rata tengah",
+    "alignRight": "Rata kanan",
+    "justify": "Rata kanan-kiri",
+    "shortcutHint": "{{label}} ({{shortcut}})",
+    "backgroundColour": "Warna latar belakang",
+    "textColour": "Warna teks",
+    "swatch": "{{name}} {{color}}",
+    "reset": "Reset",
+    "fontSans": "Sans Serif",
+    "fontSerif": "Serif",
+    "fontFixed": "Lebar tetap",
+    "sizeSmall": "Kecil",
+    "sizeNormal": "Normal",
+    "sizeLarge": "Besar",
+    "sizeHuge": "Sangat besar"
+  },
+  "bubble": {
+    "selectedText": "Teks yang dipilih",
+    "link": "Link",
+    "change": "Ubah",
+    "linkMismatch": "Teks menampilkan alamat yang berbeda dari tujuan link ini.",
+    "table": "Tabel",
+    "rowAbove": "Baris di atas",
+    "rowBelow": "Baris di bawah",
+    "columnLeft": "Kolom di kiri",
+    "columnRight": "Kolom di kanan",
+    "headerRow": "Baris header",
+    "deleteRow": "Hapus baris",
+    "deleteColumn": "Hapus kolom",
+    "deleteTable": "Hapus tabel",
+    "image": "Gambar",
+    "imageSmall": "Kecil",
+    "imageBestFit": "Paling pas",
+    "imageOriginal": "Ukuran asli",
+    "removeImage": "Hapus gambar"
+  },
+  "insert": {
+    "label": "Sisipkan",
+    "table": "Tabel",
+    "image": "Gambar",
+    "divider": "Pembatas"
+  },
+  "linkDialog": {
+    "editTitle": "Edit link",
+    "insertTitle": "Sisipkan link",
+    "textLabel": "Teks yang ditampilkan",
+    "addressLabel": "Alamat web atau alamat email",
+    "addressPlaceholder": "https://example.com atau name@example.com",
+    "invalid": "Masukkan alamat web (https://…) atau alamat email.",
+    "test": "Uji link ini",
+    "removeLink": "Hapus link",
+    "ok": "OK"
+  }
+}

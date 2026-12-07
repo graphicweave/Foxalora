@@ -1,0 +1,23 @@
+{
+  "appName": "Mintmail",
+  "loading": "Načítání…",
+  "cancel": "Zrušit",
+  "close": "Zavřít",
+  "save": "Uložit",
+  "saving": "Ukládání…",
+  "saved": "Uloženo.",
+  "delete": "Smazat",
+  "edit": "Upravit",
+  "back": "Zpět",
+  "rename": "Přejmenovat",
+  "remove": "Odebrat",
+  "search": "Hledat",
+  "clearSearch": "Vymazat hledání",
+  "previousPage": "Předchozí stránka",
+  "nextPage": "Další stránka",
+  "firstPage": "První stránka",
+  "lastPage": "Poslední stránka",
+  "pages": "Stránky",
+  "noSubject": "(bez předmětu)",
+  "genericError": "Něco se pokazilo. Zkuste to znovu."
+}

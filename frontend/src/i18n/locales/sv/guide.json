@@ -1,0 +1,37 @@
+{
+  "stepCount": "Steg {{n}} av {{total}}",
+  "skipTour": "Hoppa över rundturen",
+  "showMeAround": "Visa mig runt",
+  "next": "Nästa",
+  "start": "Börja använda Mintmail",
+  "steps": {
+    "welcome": {
+      "title": "Välkommen till Mintmail",
+      "body": "Den här korta rundturen visar dig runt. Den tar ungefär en minut. Du kan hoppa över den och öppna den igen från Hjälp."
+    },
+    "compose": {
+      "title": "Skriv ett e-postmeddelande",
+      "body": "Tryck på Skriv för att börja ett nytt meddelande. Om du stänger det innan du skickar sparas det tryggt i Utkast."
+    },
+    "folders": {
+      "title": "Dina mappar",
+      "body": "Ny e-post kommer till Inkorgen. Skickat, Utkast, Skräppost och Papperskorgen ligger under den. En siffra visar hur många meddelanden som är olästa."
+    },
+    "search": {
+      "title": "Hitta ett meddelande",
+      "body": "Skriv ett namn, en adress eller ord från ämnet och tryck sedan på Enter."
+    },
+    "toolbar": {
+      "title": "Svara, vidarebefordra eller radera",
+      "body": "Öppna ett meddelande och använd de här knapparna. Peka på en knapp, eller gå till den med Tabb-tangenten, för att se vad den gör."
+    },
+    "contacts": {
+      "title": "Personer du skriver till",
+      "body": "Spara dina kontakter här. När du skriver ett namn i Till-fältet föreslår Mintmail adressen åt dig."
+    },
+    "settings": {
+      "title": "Gör den till din",
+      "body": "Lägg till ditt namn och en signatur, byt till mörkt läge med mera."
+    }
+  }
+}

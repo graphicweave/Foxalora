@@ -1,0 +1,21 @@
+{
+  "internal_error": "Něco se pokazilo. Zkuste to znovu.",
+  "unauthorized": "Přihlášení se nezdařilo. Zkontrolujte e-mailovou adresu a heslo.",
+  "forbidden": "Požadavek byl odmítnut. Načtěte stránku znovu a zkuste to znovu.",
+  "not_found": "Nenalezeno.",
+  "payload_too_large": "Toto je příliš velké k odeslání.",
+  "rate_limited": "Příliš mnoho pokusů. Zkuste to znovu později.",
+  "bad_host": "Neznámý server.",
+  "cross_site": "Požadavek z jiného webu byl odmítnut.",
+  "folder_not_found": "Složka nebyla na poštovním serveru nalezena.",
+  "folder_reset": "Tato složka byla na poštovním serveru resetována. Načtěte seznam zpráv znovu.",
+  "message_too_large": "Tato zpráva je příliš velká ke stažení.",
+  "mail_auth_failed": "Poštovní server už toto přihlášení nepřijímá. Přihlaste se znovu.",
+  "mail_server_tls_error": "Zabezpečené připojení k poštovnímu serveru se nezdařilo.",
+  "mail_server_timeout": "Poštovní server neodpověděl včas.",
+  "mail_server_unavailable": "Poštovní server je nedostupný.",
+  "recipient_rejected": "Poštovní server odmítl jednoho nebo více příjemců.",
+  "message_rejected": "Poštovní server zprávu odmítl.",
+  "mail_protocol_error": "Poštovní server požadavek odmítl.",
+  "mail_error": "Při komunikaci s poštovním serverem se něco pokazilo."
+}

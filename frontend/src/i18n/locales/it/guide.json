@@ -1,0 +1,37 @@
+{
+  "stepCount": "Passaggio {{n}} di {{total}}",
+  "skipTour": "Salta il tour",
+  "showMeAround": "Mostrami come funziona",
+  "next": "Avanti",
+  "start": "Inizia a usare Mintmail",
+  "steps": {
+    "welcome": {
+      "title": "Ti diamo il benvenuto in Mintmail",
+      "body": "Questo breve tour ti mostra le funzioni principali. Richiede circa un minuto. Puoi saltarlo e riaprirlo in qualsiasi momento dalla Guida."
+    },
+    "compose": {
+      "title": "Scrivi un'email",
+      "body": "Premi Scrivi per iniziare un nuovo messaggio. Se lo chiudi prima di inviarlo, viene conservato al sicuro in Bozze."
+    },
+    "folders": {
+      "title": "Le tue cartelle",
+      "body": "La nuova posta arriva in Posta in arrivo. Posta inviata, Bozze, Spam e Cestino sono subito sotto. Un numero indica quanti messaggi sono da leggere."
+    },
+    "search": {
+      "title": "Trova un messaggio",
+      "body": "Digita un nome, un indirizzo o alcune parole dell'oggetto, poi premi Invio."
+    },
+    "toolbar": {
+      "title": "Rispondi, inoltra o elimina",
+      "body": "Apri un messaggio, poi usa questi pulsanti. Passa il mouse su un pulsante, o raggiungilo con il tasto Tab, per vedere cosa fa."
+    },
+    "contacts": {
+      "title": "Le persone a cui scrivi",
+      "body": "Tieni qui i tuoi contatti. Quando digiti un nome nel campo A, Mintmail ti suggerisce l'indirizzo."
+    },
+    "settings": {
+      "title": "Rendilo tuo",
+      "body": "Aggiungi il tuo nome e una firma, passa al tema scuro e altro ancora."
+    }
+  }
+}

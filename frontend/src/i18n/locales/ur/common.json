@@ -1,0 +1,23 @@
+{
+  "appName": "Mintmail",
+  "loading": "لوڈ ہو رہا ہے…",
+  "cancel": "منسوخ کریں",
+  "close": "بند کریں",
+  "save": "محفوظ کریں",
+  "saving": "محفوظ ہو رہا ہے…",
+  "saved": "محفوظ ہو گیا۔",
+  "delete": "حذف کریں",
+  "edit": "ترمیم کریں",
+  "back": "واپس",
+  "rename": "نام بدلیں",
+  "remove": "ہٹائیں",
+  "search": "تلاش کریں",
+  "clearSearch": "تلاش صاف کریں",
+  "previousPage": "پچھلا صفحہ",
+  "nextPage": "اگلا صفحہ",
+  "firstPage": "پہلا صفحہ",
+  "lastPage": "آخری صفحہ",
+  "pages": "صفحات",
+  "noSubject": "(کوئی موضوع نہیں)",
+  "genericError": "کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔"
+}

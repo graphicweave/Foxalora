@@ -1,0 +1,37 @@
+{
+  "stepCount": "Paso {{n}} de {{total}}",
+  "skipTour": "Omitir el recorrido",
+  "showMeAround": "Muéstrame cómo funciona",
+  "next": "Siguiente",
+  "start": "Empezar a usar Mintmail",
+  "steps": {
+    "welcome": {
+      "title": "Te damos la bienvenida a Mintmail",
+      "body": "Este breve recorrido te muestra lo principal. Toma alrededor de un minuto. Puedes omitirlo y abrirlo de nuevo desde Ayuda."
+    },
+    "compose": {
+      "title": "Escribe un correo",
+      "body": "Presiona Redactar para empezar un mensaje nuevo. Si lo cierras antes de enviarlo, queda a salvo en Borradores."
+    },
+    "folders": {
+      "title": "Tus carpetas",
+      "body": "El correo nuevo llega a la Bandeja de entrada. Enviados, Borradores, Spam y Papelera están debajo. Un número muestra cuántos mensajes hay sin leer."
+    },
+    "search": {
+      "title": "Encuentra un mensaje",
+      "body": "Escribe un nombre, una dirección o palabras del asunto y presiona Intro."
+    },
+    "toolbar": {
+      "title": "Responde, reenvía o elimina",
+      "body": "Abre un mensaje y usa estos botones. Apunta a cualquier botón, o llega a él con la tecla Tab, para ver qué hace."
+    },
+    "contacts": {
+      "title": "Las personas a las que escribes",
+      "body": "Guarda aquí tus contactos. Cuando escribes un nombre en el campo Para, Mintmail te sugiere la dirección."
+    },
+    "settings": {
+      "title": "Hazlo tuyo",
+      "body": "Agrega tu nombre y una firma, cambia al modo oscuro y más."
+    }
+  }
+}

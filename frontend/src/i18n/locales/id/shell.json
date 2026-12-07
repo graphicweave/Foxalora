@@ -1,0 +1,44 @@
+{
+  "rail": {
+    "skipToMain": "Langsung ke konten utama",
+    "mainNav": "Utama",
+    "goToInbox": "Buka kotak masuk Anda",
+    "compose": "Tulis",
+    "composeTip": "Tulis email baru",
+    "mail": "Email",
+    "mailTip": "Kotak masuk dan folder Anda",
+    "contacts": "Kontak",
+    "contactsTip": "Orang yang Anda kirimi email",
+    "settings": "Setelan",
+    "settingsTip": "Nama, tanda tangan, tema Anda, dan lainnya",
+    "help": "Bantuan",
+    "helpTip": "Tampilkan tur singkat Mintmail",
+    "lightMode": "Mode terang",
+    "lightModeTip": "Beralih ke latar belakang terang",
+    "darkMode": "Mode gelap",
+    "darkModeTip": "Beralih ke latar belakang gelap, lebih nyaman di mata pada malam hari",
+    "about": "Tentang",
+    "aboutTip": "Versi, lisensi, dan privasi",
+    "signOut": "Logout",
+    "signOutTip": "Logout dari kotak surat Anda di perangkat ini"
+  },
+  "send": {
+    "sent": "Pesan terkirim.",
+    "sentCopyFailed": "Pesan terkirim, tetapi salinannya tidak dapat disimpan di Terkirim.",
+    "sentNoSentFolder": "Pesan terkirim. Server email Anda tidak memiliki folder Terkirim, jadi tidak ada salinan yang disimpan."
+  },
+  "login": {
+    "intro": "Login dengan alamat email dan sandi Anda.",
+    "emailLabel": "Alamat email",
+    "passwordLabel": "Sandi",
+    "showPassword": "Tampilkan sandi",
+    "hidePassword": "Sembunyikan sandi",
+    "signIn": "Login",
+    "signingIn": "Sedang login…",
+    "forgotPassword": "Lupa sandi? Hubungi penyedia hosting Anda.",
+    "failed": "Login gagal"
+  },
+  "toasts": {
+    "dismiss": "Tutup pesan"
+  }
+}

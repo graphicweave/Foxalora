@@ -1,0 +1,23 @@
+{
+  "appName": "Mintmail",
+  "loading": "Läser in…",
+  "cancel": "Avbryt",
+  "close": "Stäng",
+  "save": "Spara",
+  "saving": "Sparar…",
+  "saved": "Sparat.",
+  "delete": "Radera",
+  "edit": "Redigera",
+  "back": "Tillbaka",
+  "rename": "Byt namn",
+  "remove": "Ta bort",
+  "search": "Sök",
+  "clearSearch": "Rensa sökningen",
+  "previousPage": "Föregående sida",
+  "nextPage": "Nästa sida",
+  "firstPage": "Första sidan",
+  "lastPage": "Sista sidan",
+  "pages": "Sidor",
+  "noSubject": "(inget ämne)",
+  "genericError": "Något gick fel. Försök igen."
+}

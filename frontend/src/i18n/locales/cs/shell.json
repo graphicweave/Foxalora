@@ -1,0 +1,44 @@
+{
+  "rail": {
+    "skipToMain": "Přeskočit na hlavní obsah",
+    "mainNav": "Hlavní",
+    "goToInbox": "Přejít do doručené pošty",
+    "compose": "Napsat",
+    "composeTip": "Napsat nový e-mail",
+    "mail": "Pošta",
+    "mailTip": "Vaše doručená pošta a složky",
+    "contacts": "Kontakty",
+    "contactsTip": "Lidé, kterým píšete",
+    "settings": "Nastavení",
+    "settingsTip": "Vaše jméno, podpis, motiv a další",
+    "help": "Nápověda",
+    "helpTip": "Zobrazit krátkou prohlídku aplikace Mintmail",
+    "lightMode": "Světlý režim",
+    "lightModeTip": "Přepnout na světlé pozadí",
+    "darkMode": "Tmavý režim",
+    "darkModeTip": "Přepnout na tmavé pozadí, které v noci méně namáhá oči",
+    "about": "O aplikaci",
+    "aboutTip": "Verze, licence a soukromí",
+    "signOut": "Odhlásit se",
+    "signOutTip": "Odhlásit se ze schránky na tomto zařízení"
+  },
+  "send": {
+    "sent": "Zpráva odeslána.",
+    "sentCopyFailed": "Zpráva odeslána, ale kopii se nepodařilo uložit do složky Odeslané.",
+    "sentNoSentFolder": "Zpráva odeslána. Váš poštovní server nemá složku Odeslané, takže se žádná kopie neuložila."
+  },
+  "login": {
+    "intro": "Přihlaste se e-mailovou adresou a heslem.",
+    "emailLabel": "E-mailová adresa",
+    "passwordLabel": "Heslo",
+    "showPassword": "Zobrazit heslo",
+    "hidePassword": "Skrýt heslo",
+    "signIn": "Přihlásit se",
+    "signingIn": "Přihlašování…",
+    "forgotPassword": "Zapomněli jste heslo? Obraťte se na svého poskytovatele hostingu.",
+    "failed": "Přihlášení se nezdařilo"
+  },
+  "toasts": {
+    "dismiss": "Zavřít oznámení"
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "folders": {
+    "pane": "Thư mục",
+    "inbox": "Hộp thư đến",
+    "drafts": "Thư nháp",
+    "sent": "Đã gửi",
+    "archive": "Lưu trữ",
+    "junk": "Thư rác",
+    "trash": "Thùng rác",
+    "starred": "Có gắn dấu sao",
+    "allMail": "Tất cả thư",
+    "unread_other": "{{count}} chưa đọc"
+  },
+  "folderActions": {
+    "new": "Thư mục mới",
+    "newTip": "Tạo thư mục để sắp xếp thư của bạn",
+    "close": "Đóng ngăn thư mục",
+    "show": "Hiện ngăn thư mục",
+    "hideInside": "Ẩn các thư mục bên trong {{name}}",
+    "showInside": "Hiện các thư mục bên trong {{name}}"
+  },
+  "folderMenu": {
+    "optionsFor": "Tùy chọn cho thư mục {{name}}",
+    "options": "Tùy chọn thư mục",
+    "newInside": "Thư mục mới bên trong",
+    "deleteFolder": "Xóa thư mục"
+  },
+  "folderDialog": {
+    "newInside": "Thư mục mới bên trong {{name}}",
+    "hint": "Thư mục giúp bạn sắp xếp thư. Kéo thư vào một thư mục để di chuyển.",
+    "create": "Tạo thư mục",
+    "renameTitle": "Đổi tên “{{name}}”",
+    "nameLabel": "Tên thư mục",
+    "namePlaceholder": "Ví dụ: Công việc",
+    "nameRequired": "Hãy đặt tên cho thư mục.",
+    "invalidChars": "Tên thư mục không được chứa {{chars}}/, *, %, \" hoặc \\."
+  },
+  "deleteFolder": {
+    "title": "Xóa thư mục “{{name}}”?",
+    "message_other": "{{count}} thư trong đó cũng sẽ bị xóa. Không thể hoàn tác thao tác này.",
+    "messageEmpty": "Không thể hoàn tác thao tác này.",
+    "confirm": "Xóa thư mục"
+  },
+  "quota": {
+    "storage": "Bộ nhớ",
+    "storageUsed": "Bộ nhớ đã dùng",
+    "ofUsed": "Đã dùng {{used}} trong {{limit}}",
+    "ofUsedAlmostFull": "Đã dùng {{used}} trong {{limit}} - sắp đầy",
+    "usedOnly": "Đã dùng {{used}}"
+  },
+  "search": {
+    "inFolder": "Tìm trong {{folder}}",
+    "allFolders": "Tìm trong tất cả thư mục",
+    "syntax": "Thu hẹp tìm kiếm bằng from: to: subject: is:unread is:read is:starred before:2026-01-31 after:2026-01-01",
+    "scope": "Tìm trong",
+    "all": "Tất cả thư mục",
+    "truncated": "Đang hiển thị những kết quả khớp nhất. Hãy thu hẹp tìm kiếm để xem phần còn lại."
+  },
+  "list": {
+    "region": "Thư trong {{folder}}",
+    "refresh": "Làm mới",
+    "refreshTip": "Kiểm tra thư mới",
+    "selectAll": "Chọn tất cả thư trên trang này",
+    "selectAllTip": "Chọn tất cả trên trang này",
+    "results_other": "{{count}} kết quả cho “{{query}}”",
+    "messages_other": "{{count}} thư",
+    "tryAgain": "Thử lại",
+    "toPrefix": "Đến: {{name}}",
+    "toPrefixMore": "Đến: {{name}} +{{count}}",
+    "noRecipient": "(không có người nhận)",
+    "selectMessageTo": "Chọn thư gửi đến {{name}}: {{subject}}",
+    "selectMessageFrom": "Chọn thư từ {{name}}: {{subject}}",
+    "hasAttachments": "Có tệp đính kèm",
+    "starred": "Có gắn dấu sao",
+    "unread": "Chưa đọc",
+    "emptySearch": "Không có thư nào khớp với tìm kiếm của bạn",
+    "empty": "Danh sách trống"
+  },
+  "pager": {
+    "range": "{{first}}–{{last}} trong {{total}}",
+    "found_other": "Đã tìm thấy {{count}} thư",
+    "noMessages": "Không có thư"
+  },
+  "bulk": {
+    "toolbar": "Thao tác cho các thư đã chọn",
+    "selected_other": "Đã chọn {{count}}",
+    "clearSelection": "Bỏ chọn"
+  },
+  "actions": {
+    "restore": "Khôi phục",
+    "notJunk": "Không phải thư rác",
+    "notJunkLong": "Không phải thư rác: chuyển vào Hộp thư đến",
+    "markRead": "Đánh dấu là đã đọc",
+    "markUnread": "Đánh dấu là chưa đọc",
+    "addStar": "Gắn dấu sao",
+    "removeStar": "Bỏ dấu sao",
+    "archive": "Lưu trữ",
+    "junk": "Thư rác",
+    "moveToJunk": "Chuyển vào Thư rác",
+    "moveToFolder": "Chuyển vào thư mục",
+    "move": "Di chuyển",
+    "mark": "Đánh dấu",
+    "deleteForGood": "Xóa vĩnh viễn",
+    "reply": "Trả lời",
+    "replyAll": "Trả lời tất cả",
+    "forward": "Chuyển tiếp",
+    "draft": "Thư nháp",
+    "continueWriting": "Viết tiếp",
+    "download": "Tải xuống"
+  },
+  "tips": {
+    "restore": "Chuyển thư này về thư mục nó đã bị xóa khỏi, hoặc về Hộp thư đến",
+    "continueWriting": "Mở thư nháp này để viết xong và gửi",
+    "reply": "Trả lời người gửi",
+    "replyAll": "Trả lời người gửi và mọi người khác trong thư",
+    "forward": "Gửi tiếp thư này cho người khác",
+    "archive": "Chuyển vào Lưu trữ cho gọn. Bạn có thể tìm lại ở đó bất cứ lúc nào.",
+    "notJunk": "Đây không phải thư rác: chuyển vào Hộp thư đến",
+    "junk": "Chuyển vào Thư rác (thư không mong muốn)",
+    "deleteForGood": "Xóa vĩnh viễn. Không thể hoàn tác thao tác này.",
+    "delete": "Chuyển vào Thùng rác. Bạn có thể khôi phục sau.",
+    "move": "Chuyển sang thư mục khác",
+    "mark": "Đánh dấu là đã đọc hoặc chưa đọc, hoặc gắn dấu sao",
+    "download": "Tải xuống toàn bộ thư dưới dạng tệp .eml"
+  },
+  "reader": {
+    "region": "Thư",
+    "toolbar": "Thao tác với thư",
+    "backToList": "Quay lại danh sách",
+    "loading": "Đang tải thư…",
+    "selectPrompt": "Chọn một thư để đọc",
+    "tip": "Mẹo: đánh dấu chọn nhiều thư để thao tác cùng lúc, hoặc kéo chúng vào một thư mục."
+  },
+  "confirmDelete": {
+    "title_other": "Xóa vĩnh viễn {{count}} thư?",
+    "message_other": "Các thư này đã ở trong Thùng rác nên sẽ không thể khôi phục sau đó.",
+    "confirm": "Xóa vĩnh viễn"
+  },
+  "confirmTrash": {
+    "title_other": "Chuyển {{count}} thư vào Thùng rác?",
+    "message": "Bạn có thể khôi phục từ Thùng rác sau.",
+    "confirm": "Chuyển vào Thùng rác"
+  },
+  "toast": {
+    "folderChanged": "Thư mục này đã thay đổi trên máy chủ. Danh sách đã được tải lại.",
+    "restored_other": "Đã khôi phục {{count}} thư.",
+    "updated_other": "Đã cập nhật {{count}} thư.",
+    "deletedForGood_other": "Đã xóa vĩnh viễn {{count}} thư.",
+    "movedToTrash_other": "Đã chuyển {{count}} thư vào Thùng rác.",
+    "archived_other": "Đã lưu trữ {{count}} thư.",
+    "movedToJunk_other": "Đã chuyển {{count}} thư vào Thư rác.",
+    "movedToInbox_other": "Đã chuyển {{count}} thư vào Hộp thư đến.",
+    "movedTo_other": "Đã chuyển {{count}} thư vào {{folder}}.",
+    "archiveCreated": "Đã tạo thư mục Lưu trữ cho bạn.",
+    "undo": "Hoàn tác",
+    "restoredTo_other": "Đã khôi phục {{count}} thư về {{folder}}.",
+    "openFolder": "Mở {{folder}}",
+    "open": "Mở",
+    "noInbox": "Không có Hộp thư đến để khôi phục về.",
+    "folderCreated": "Đã tạo thư mục “{{name}}”.",
+    "folderRenamed": "Đã đổi tên thư mục thành “{{name}}”.",
+    "folderDeleted": "Đã xóa thư mục “{{name}}”."
+  },
+  "quote": {
+    "replyHeader": "Vào {{date}}, {{name}} đã viết:",
+    "someone": "ai đó",
+    "forwardedMessage": "---------- Thư được chuyển tiếp ---------",
+    "from": "Từ: {{value}}",
+    "date": "Ngày: {{value}}",
+    "subject": "Chủ đề: {{value}}",
+    "to": "Đến: {{value}}",
+    "cc": "Cc: {{value}}",
+    "attachmentsNote_other": "{{count}} tệp đính kèm gốc chưa được chuyển tiếp. Hãy tải xuống và đính kèm lại khi tính năng đính kèm được hỗ trợ."
+  },
+  "message": {
+    "star": "Gắn dấu sao cho thư này",
+    "removeStar": "Bỏ dấu sao",
+    "to": "Đến: {{list}}",
+    "cc": "Cc: {{list}}",
+    "content": "Nội dung thư",
+    "tooComplex": "Định dạng của thư này quá lớn hoặc quá phức tạp để hiển thị một cách an toàn, nên thư được hiển thị dưới dạng văn bản thuần.",
+    "attachments": "Tệp đính kèm",
+    "downloadFile": "Tải xuống {{name}}",
+    "sizeB": "{{n}} B",
+    "sizeKB": "{{n}} KB"
+  },
+  "format": {
+    "unknownSender": "(không rõ người gửi)"
+  }
+}

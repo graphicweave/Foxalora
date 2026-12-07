@@ -1,0 +1,23 @@
+{
+  "appName": "Mintmail",
+  "loading": "載入中…",
+  "cancel": "取消",
+  "close": "關閉",
+  "save": "儲存",
+  "saving": "儲存中…",
+  "saved": "已儲存。",
+  "delete": "刪除",
+  "edit": "編輯",
+  "back": "返回",
+  "rename": "重新命名",
+  "remove": "移除",
+  "search": "搜尋",
+  "clearSearch": "清除搜尋",
+  "previousPage": "上一頁",
+  "nextPage": "下一頁",
+  "firstPage": "第一頁",
+  "lastPage": "最後一頁",
+  "pages": "頁數",
+  "noSubject": "（無主旨）",
+  "genericError": "發生錯誤，請再試一次。"
+}

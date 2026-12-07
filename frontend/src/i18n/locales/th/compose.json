@@ -1,0 +1,151 @@
+{
+  "title": "ข้อความใหม่",
+  "status": {
+    "saved": "บันทึกลงร่างจดหมายแล้ว",
+    "failed": "ยังไม่ได้บันทึก"
+  },
+  "closeButton": {
+    "label": "ปิด (ข้อความของคุณถูกบันทึกลงร่างจดหมาย)",
+    "tip": "ปิด ข้อความของคุณจะถูกเก็บไว้ในร่างจดหมาย"
+  },
+  "fields": {
+    "to": "ถึง",
+    "cc": "สำเนา",
+    "bcc": "สำเนาลับ",
+    "subject": "เรื่อง",
+    "ccTip": "เพิ่มผู้ที่ควรได้รับสำเนา",
+    "bccTip": "เพิ่มผู้ที่ได้รับสำเนาแบบซ่อน"
+  },
+  "size": {
+    "mb": "{{n}} MB",
+    "kb": "{{n}} KB"
+  },
+  "attach": {
+    "button": "แนบไฟล์ (สูงสุดไฟล์ละ {{max}})",
+    "listLabel": "ไฟล์ที่แนบ",
+    "remove": "นำ {{name}} ออก",
+    "limitCount": "ข้อความหนึ่งฉบับแนบไฟล์ได้สูงสุด {{max}} ไฟล์",
+    "fileTooBig": "“{{name}}” มีขนาด {{size}} ไฟล์แต่ละไฟล์มีขนาดได้สูงสุด {{max}}",
+    "totalTooBig": "ไฟล์แนบทั้งหมดรวมกันมีขนาดได้สูงสุด {{max}}"
+  },
+  "insertDate": {
+    "label": "แทรกวันที่ของวันนี้",
+    "icon": "วันที่"
+  },
+  "draft": {
+    "keepWriting": "เขียนต่อ",
+    "filesNotSaved": {
+      "title": "ไฟล์ที่แนบจะไม่ถูกบันทึกไว้กับร่างจดหมาย",
+      "message": "ข้อความของคุณถูกบันทึกลงร่างจดหมายแล้ว แต่ยังไม่รวมไฟล์ที่แนบ โปรดแนบอีกครั้งเมื่อกลับมาเขียนต่อ"
+    },
+    "savedToast": "บันทึกลงร่างจดหมายแล้ว เปิดโฟลเดอร์ร่างจดหมายเพื่อเขียนให้เสร็จภายหลัง",
+    "saveFailed": {
+      "title": "บันทึกร่างจดหมายไม่ได้",
+      "message": "{{error}} หากปิดตอนนี้ ข้อความนี้จะหายไป",
+      "closeAnyway": "ปิดโดยไม่บันทึก"
+    },
+    "discard": {
+      "title": "ทิ้งข้อความนี้ไหม?",
+      "messageSaved": "ร่างจดหมายที่บันทึกไว้จะถูกลบไปด้วย การดำเนินการนี้เลิกทำไม่ได้",
+      "messageNew": "สิ่งที่คุณเขียนไว้จะหายไป การดำเนินการนี้เลิกทำไม่ได้",
+      "confirm": "ทิ้ง"
+    },
+    "discardedToast": "ทิ้งข้อความแล้ว"
+  },
+  "errors": {
+    "noRecipient": "เพิ่มผู้รับอย่างน้อยหนึ่งรายในช่อง “ถึง”"
+  },
+  "editor": {
+    "placeholder": "เขียนอีเมล",
+    "bodyLabel": "เนื้อหาข้อความ",
+    "showQuoted": "แสดงข้อความที่อ้างอิง",
+    "hideQuoted": "ซ่อนข้อความที่อ้างอิง",
+    "formattingOptions": "ตัวเลือกการจัดรูปแบบ",
+    "messageActions": "การดำเนินการกับข้อความ",
+    "send": "ส่ง",
+    "sending": "กำลังส่ง…",
+    "insertLink": "แทรกลิงก์",
+    "insertPhoto": "แทรกรูปภาพ",
+    "insertTable": "แทรกตาราง",
+    "tableOption": "{{cols}} × {{rows}} พร้อมแถวส่วนหัว",
+    "insertSignature": "แทรกลายเซ็น",
+    "noSignature": "ไม่มีลายเซ็น",
+    "textDirection": "ทิศทางข้อความ",
+    "dirAuto": "อัตโนมัติ",
+    "dirLtr": "ซ้ายไปขวา",
+    "dirRtl": "ขวาไปซ้าย",
+    "discardDraft": "ทิ้งร่างจดหมาย"
+  },
+  "toolbar": {
+    "undo": "เลิกทำ",
+    "redo": "ทำซ้ำ",
+    "bold": "ตัวหนา",
+    "italic": "ตัวเอียง",
+    "underline": "ขีดเส้นใต้",
+    "strike": "ขีดฆ่า",
+    "orderedList": "รายการลำดับเลข",
+    "bulletList": "รายการหัวข้อย่อย",
+    "outdent": "ลดการเยื้อง",
+    "indent": "เพิ่มการเยื้อง",
+    "quote": "อ้างข้อความ",
+    "clear": "ล้างการจัดรูปแบบ",
+    "link": "แทรกลิงก์",
+    "font": "แบบอักษร",
+    "fontSize": "ขนาด",
+    "color": "สีข้อความ",
+    "align": "จัดแนว",
+    "alignLeft": "จัดชิดซ้าย",
+    "alignCenter": "จัดกึ่งกลาง",
+    "alignRight": "จัดชิดขวา",
+    "justify": "จัดเต็มแนว",
+    "shortcutHint": "{{label}} ({{shortcut}})",
+    "backgroundColour": "สีพื้นหลัง",
+    "textColour": "สีข้อความ",
+    "swatch": "{{name}} {{color}}",
+    "reset": "รีเซ็ต",
+    "fontSans": "Sans Serif",
+    "fontSerif": "Serif",
+    "fontFixed": "ความกว้างคงที่",
+    "sizeSmall": "เล็ก",
+    "sizeNormal": "ปกติ",
+    "sizeLarge": "ใหญ่",
+    "sizeHuge": "ใหญ่มาก"
+  },
+  "bubble": {
+    "selectedText": "ข้อความที่เลือก",
+    "link": "ลิงก์",
+    "change": "เปลี่ยน",
+    "linkMismatch": "ข้อความที่แสดงเป็นคนละที่อยู่กับปลายทางจริงของลิงก์นี้",
+    "table": "ตาราง",
+    "rowAbove": "แถวด้านบน",
+    "rowBelow": "แถวด้านล่าง",
+    "columnLeft": "คอลัมน์ด้านซ้าย",
+    "columnRight": "คอลัมน์ด้านขวา",
+    "headerRow": "แถวส่วนหัว",
+    "deleteRow": "ลบแถว",
+    "deleteColumn": "ลบคอลัมน์",
+    "deleteTable": "ลบตาราง",
+    "image": "รูปภาพ",
+    "imageSmall": "เล็ก",
+    "imageBestFit": "ขนาดพอดี",
+    "imageOriginal": "ขนาดเดิม",
+    "removeImage": "นำรูปภาพออก"
+  },
+  "insert": {
+    "label": "แทรก",
+    "table": "ตาราง",
+    "image": "รูปภาพ",
+    "divider": "เส้นคั่น"
+  },
+  "linkDialog": {
+    "editTitle": "แก้ไขลิงก์",
+    "insertTitle": "แทรกลิงก์",
+    "textLabel": "ข้อความที่จะแสดง",
+    "addressLabel": "ที่อยู่เว็บหรือที่อยู่อีเมล",
+    "addressPlaceholder": "https://example.com หรือ name@example.com",
+    "invalid": "โปรดกรอกที่อยู่เว็บ (https://…) หรือที่อยู่อีเมล",
+    "test": "ทดสอบลิงก์นี้",
+    "removeLink": "นำลิงก์ออก",
+    "ok": "ตกลง"
+  }
+}
