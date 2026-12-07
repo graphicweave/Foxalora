@@ -1,0 +1,160 @@
+{
+  "tagline": "Konfiguration",
+  "continue": "Fortsätt",
+  "steps": {
+    "ariaLabel": "Konfigurationssteg",
+    "check": "Kontroll",
+    "administrator": "Administratör",
+    "mailServer": "E-postserver",
+    "domains": "Domäner",
+    "finish": "Slutför"
+  },
+  "closed": {
+    "title": "Konfigurationen är inte tillgänglig",
+    "body": "Antingen är konfigurationen redan slutförd, eller så är den här länken inte den som hör till den här servern.",
+    "hint": "För att se länken igen, kör <cmd>grep SETUP_TOKEN deploy/.env</cmd> på servern och öppna <url>https://{{host}}/setup#token=</url> följt av värdet.",
+    "goToWebmail": "Gå till webbmailen"
+  },
+  "link": {
+    "title": "Öppna din konfigurationslänk",
+    "intro": "Installationsprogrammet skrev ut en konfigurationslänk som slutar med <c>#token=…</c>. Klistra in den här.",
+    "label": "Konfigurationslänk",
+    "invalid": "Det där är inte en konfigurationslänk."
+  },
+  "done": {
+    "title": "Mintmail är klart",
+    "locked": "Konfigurationen är slutförd och den här konfigurationssidan är nu låst.",
+    "signInIntro": "Dina kunder kan logga in med sin vanliga e-postadress och sitt lösenord på:",
+    "domains": "Domäner: {{domains}}",
+    "mailServer": "E-postserver: {{host}}",
+    "administrator": "Administratör: {{email}}",
+    "adminCliNote": "Administratörskonsolen är inte byggd ännu. Lägg tills vidare till servrar och domäner på servern med <cmd>./deploy/cli.sh</cmd> (se docs/runbooks/install.md).",
+    "openWebmail": "Öppna webbmailen"
+  },
+  "check": {
+    "title": "Kontrollera installationen",
+    "intro": "Mintmail kontrollerar att allt som installationsprogrammet startade fungerar.",
+    "checking": "Kontrollerar…",
+    "statusOk": "OK",
+    "statusWarn": "Varning",
+    "statusFail": "Problem",
+    "checkAgain": "Kontrollera igen",
+    "fixAndRetry": "Åtgärda problemen som är markerade ovan och kontrollera sedan igen."
+  },
+  "admin": {
+    "title": "Ditt företag och din administratör",
+    "companyName": "Företagsnamn",
+    "companyPlaceholder": "HostCo Ltd",
+    "email": "Administratörens e-postadress",
+    "password": "Lösenord",
+    "repeatPassword": "Upprepa lösenordet",
+    "passwordHint": "Minst 12 tecken. En kort mening är lätt att komma ihåg och svår att gissa. Det här kontot är för administratörskonsolen, inte för att läsa e-post.",
+    "errors": {
+      "tooShort": "Lösenordet måste ha minst 12 tecken.",
+      "mismatch": "De två lösenorden stämmer inte överens.",
+      "equalsEmail": "Lösenordet får inte vara e-postadressen."
+    }
+  },
+  "server": {
+    "title": "Din e-postserver",
+    "intro": "IMAP- och SMTP-servern som dina kunders brevlådor finns på. Mintmail ansluter till den; den lagrar ingen e-post.",
+    "imapLabel": "IMAP-server (inkommande)",
+    "securityLabel": "Säkerhet",
+    "imapModes": {
+      "993-tls": "SSL/TLS, port 993 (rekommenderas)",
+      "143-starttls": "STARTTLS, port 143"
+    },
+    "smtpSame": "Utgående e-post (SMTP) använder samma server",
+    "smtpLabel": "SMTP-server (utgående)",
+    "smtpSecurityLabel": "SMTP-säkerhet",
+    "smtpModes": {
+      "465-tls": "SSL/TLS, port 465",
+      "587-starttls": "STARTTLS, port 587 (rekommenderas)",
+      "25-starttls": "STARTTLS, port 25"
+    },
+    "advanced": "Avancerat",
+    "allowPrivate": "E-postservern finns på ett privat nätverk (10.x, 192.168.x, samma maskin)",
+    "savesSent": "Servern sparar skickad e-post själv (Gmail, Microsoft 365)",
+    "test": {
+      "legend": "Testa anslutningen",
+      "hint": "Valfritt: logga in med en riktig brevlåda på servern för att testa inloggningen också. Lösenordet används en gång och sparas inte.",
+      "mailbox": "Testbrevlåda",
+      "password": "Dess lösenord",
+      "run": "Testa anslutningen",
+      "running": "Testar…",
+      "targetImap": "IMAP {{host}}:{{port}}",
+      "targetSmtp": "SMTP {{host}}:{{port}}",
+      "okSignedIn": "Säkert ansluten och inloggad.",
+      "okCertValid": "Säkert ansluten; certifikatet är giltigt.",
+      "stale": "Inställningarna har ändrats sedan senaste testet. Testa igen."
+    },
+    "smtpHint": {
+      "withGuess": "IMAP fungerar men inte SMTP på <hl>{{host}}</hl>. Många leverantörer använder en annan server för utgående e-post, till exempel <hl>{{guess}}</hl>.",
+      "noGuess": "IMAP fungerar men inte SMTP på <hl>{{host}}</hl>. Många leverantörer använder en annan server för utgående e-post.",
+      "useGuess": "Använd {{guess}}",
+      "enterDifferent": "Ange en annan SMTP-server"
+    },
+    "savesSentHint": {
+      "body": "{{name}} sparar skickad e-post själv. Utan den här inställningen visas varje skickat meddelande två gånger i Skickat.",
+      "turnOn": "Aktivera ”Servern sparar skickad e-post själv”"
+    },
+    "skip": {
+      "imap": "Fortsätt ändå. Kunderna kommer inte att kunna logga in förrän det här är åtgärdat.",
+      "smtp": "Fortsätt ändå. Kunderna kommer inte att kunna skicka e-post förrän det här är åtgärdat.",
+      "both": "Fortsätt ändå. Kunderna kommer inte att kunna logga in eller skicka e-post förrän det här är åtgärdat."
+    },
+    "errors": {
+      "testFirst": "Testa anslutningen först.",
+      "stale": "Inställningarna har ändrats sedan senaste testet. Testa anslutningen igen.",
+      "failed": "Anslutningstestet misslyckades. Rätta inställningarna och testa igen, eller bocka för ”Fortsätt ändå”."
+    }
+  },
+  "domains": {
+    "title": "E-postdomäner",
+    "intro": "Kunder vars adress slutar på någon av de här domänerna loggar in via <hl>{{host}}</hl>. En per rad. Du kan lägga till fler senare.",
+    "label": "Domäner",
+    "count_one": "{{count}} domän",
+    "count_other": "{{count}} domäner",
+    "notValidSuffix": "; ogiltiga: {{list}}",
+    "errors": {
+      "empty": "Lägg till minst en e-postdomän.",
+      "invalid": "Ogiltig domän: {{list}}"
+    }
+  },
+  "review": {
+    "title": "Granska och slutför",
+    "company": "Företag",
+    "administrator": "Administratör",
+    "imap": "IMAP",
+    "smtp": "SMTP",
+    "connectionTest": "Anslutningstest",
+    "sentMail": "Skickad e-post",
+    "domains": "Domäner",
+    "tls": "SSL/TLS",
+    "starttls": "STARTTLS",
+    "testPassed": "Godkänt",
+    "testFailed": {
+      "imap": "Misslyckades: IMAP",
+      "smtp": "Misslyckades: SMTP (det går inte att skicka)",
+      "both": "Misslyckades: IMAP och SMTP (det går inte att skicka)"
+    },
+    "sentByServer": "Sparas av e-postservern",
+    "sentByApp": "Sparas av Mintmail",
+    "lockNote": "När du slutför sparas inställningarna och den här konfigurationssidan låses för gott.",
+    "finish": "Slutför konfigurationen"
+  },
+  "explain": {
+    "ssrfBlocked": "Det här värdnamnet pekar på en privat eller reserverad adress. Om din e-postserver verkligen finns på ditt privata nätverk, aktivera ”E-postservern finns på ett privat nätverk” under Avancerat.",
+    "dns": "Värdnamnet hittades inte. Kontrollera stavningen och DNS-posten.",
+    "refused": "Anslutningen nekades på den här porten. Kontrollera att tjänsten körs och att porten är öppen.",
+    "timeout": "Inget svar från servern. En brandvägg kan blockera porten, eller så stämmer säkerhetsinställningen inte med porten.",
+    "certExpired": "Serverns TLS-certifikat har gått ut.",
+    "certUntrusted": "Serverns TLS-certifikat är inte betrott (självsignerat eller saknar sitt mellancertifikat). Använd ett certifikat från en offentlig utfärdare, till exempel Let's Encrypt.",
+    "certAltname": "TLS-certifikatet gäller ett annat värdnamn. Ange namnet som står på certifikatet.",
+    "noStarttls": "Servern erbjuder inte STARTTLS på den här porten. Prova SSL/TLS i stället.",
+    "handshake": "TLS-handskakningen misslyckades. Kontrollera att säkerhetsinställningen stämmer med porten.",
+    "auth": "Servern nåddes, men testbrevlådan kunde inte logga in. Kontrollera dess adress och lösenord.",
+    "couldNotConnect": "Det gick inte att ansluta ({{reason}}).",
+    "unknownError": "okänt fel"
+  }
+}

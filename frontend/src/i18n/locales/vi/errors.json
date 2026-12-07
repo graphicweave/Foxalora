@@ -1,0 +1,21 @@
+{
+  "internal_error": "Đã xảy ra lỗi. Hãy thử lại.",
+  "unauthorized": "Đăng nhập không thành công. Hãy kiểm tra địa chỉ email và mật khẩu.",
+  "forbidden": "Yêu cầu đã bị từ chối. Hãy tải lại trang rồi thử lại.",
+  "not_found": "Không tìm thấy.",
+  "payload_too_large": "Nội dung này quá lớn để gửi.",
+  "rate_limited": "Quá nhiều lần thử. Hãy thử lại sau.",
+  "bad_host": "Máy chủ không xác định.",
+  "cross_site": "Đã từ chối yêu cầu từ trang web khác.",
+  "folder_not_found": "Không tìm thấy thư mục trên máy chủ thư.",
+  "folder_reset": "Thư mục này đã được đặt lại trên máy chủ thư. Hãy tải lại danh sách thư.",
+  "message_too_large": "Thư này quá lớn để tải xuống.",
+  "mail_auth_failed": "Máy chủ thư không còn chấp nhận thông tin đăng nhập này. Hãy đăng nhập lại.",
+  "mail_server_tls_error": "Kết nối bảo mật đến máy chủ thư không thành công.",
+  "mail_server_timeout": "Máy chủ thư không phản hồi kịp thời.",
+  "mail_server_unavailable": "Không thể kết nối đến máy chủ thư.",
+  "recipient_rejected": "Máy chủ thư đã từ chối một hoặc nhiều người nhận.",
+  "message_rejected": "Máy chủ thư đã từ chối thư này.",
+  "mail_protocol_error": "Máy chủ thư đã từ chối yêu cầu.",
+  "mail_error": "Đã xảy ra lỗi khi giao tiếp với máy chủ thư."
+}

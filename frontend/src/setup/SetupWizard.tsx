@@ -1,4 +1,5 @@
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import { Icon, Logo } from '../ui/icons';
 import { explainReason, SetupError, setupApi, type ServerSettings, type SetupCheck, type TestResult } from './setup-api';
 import './setup.css';
@@ -10,11 +11,11 @@ import './setup.css';
  * access logs) and is passed in a header. Once setup finishes, the API locks the wizard.
  */
 
-const STEPS = ['Check', 'Administrator', 'Mail server', 'Domains', 'Finish'] as const;
-const IMAP_MODES = { '993-tls': 'SSL/TLS, port 993 (recommended)', '143-starttls': 'STARTTLS, port 143' } as const;
-const SMTP_MODES = { '465-tls': 'SSL/TLS, port 465', '587-starttls': 'STARTTLS, port 587 (recommended)', '25-starttls': 'STARTTLS, port 25' } as const;
-type ImapMode = keyof typeof IMAP_MODES;
-type SmtpMode = keyof typeof SMTP_MODES;
+const STEP_KEYS = ['check', 'administrator', 'mailServer', 'domains', 'finish'] as const;
+const IMAP_MODE_KEYS = ['993-tls', '143-starttls'] as const;
+const SMTP_MODE_KEYS = ['465-tls', '587-starttls', '25-starttls'] as const;
+type ImapMode = (typeof IMAP_MODE_KEYS)[number];
+type SmtpMode = (typeof SMTP_MODE_KEYS)[number];
 
 const mode = (m: string) => { const [p, t] = m.split('-'); return { port: Number(p), tls: t as 'tls' | 'starttls' }; };
 const tokenFrom = (s: string) => (/(?:^|[#&?])token=([A-Za-z0-9_-]+)/.exec(s)?.[1] ?? (/^[A-Za-z0-9_-]{32,}$/.test(s.trim()) ? s.trim() : ''));
@@ -33,6 +34,7 @@ const knownProvider = (host: string) => {
 const DOMAIN = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/;
 
 export default function SetupWizard() {
+  const { t } = useTranslation('setup');
   const [token, setToken] = useState(() => tokenFrom(window.location.hash));
   const [pasted, setPasted] = useState('');
   const [closed, setClosed] = useState(false);
@@ -77,6 +79,7 @@ export default function SetupWizard() {
   const testPassed = !!testCurrent && testCurrent.imap.ok && testCurrent.smtp.ok;
   const skipTest = !!testCurrent && !testPassed && skipKey === serverKey;
   const failedParts = testCurrent ? (['imap', 'smtp'] as const).filter((k) => !testCurrent[k].ok) : [];
+  const failedKey = failedParts.length === 2 ? 'both' : failedParts[0];
   const provider = knownProvider(server.imapHost);
   // SMTP failed on the IMAP host: the usual cause is a provider with a separate outgoing server.
   const suggestSmtp = smtpSame && !!testCurrent && testCurrent.imap.ok && !testCurrent.smtp.ok;
@@ -86,8 +89,8 @@ export default function SetupWizard() {
 
   const fail = useCallback((e: unknown) => {
     if (e instanceof SetupError && e.status === 404) setClosed(true);
-    else setError(e instanceof Error ? e.message : 'Something went wrong. Try again.');
-  }, []);
+    else setError(e instanceof Error ? e.message : t('common:genericError'));
+  }, [t]);
 
   const loadChecks = useCallback(async () => {
     setBusy(true); setError('');
@@ -111,9 +114,9 @@ export default function SetupWizard() {
 
   function submitAdmin(e: FormEvent) {
     e.preventDefault();
-    if (adminPassword.length < 12) return setError('The password must have at least 12 characters.');
-    if (adminPassword !== adminPassword2) return setError('The two passwords do not match.');
-    if (adminPassword.trim().toLowerCase() === adminEmail.trim().toLowerCase()) return setError('The password must not be the email address.');
+    if (adminPassword.length < 12) return setError(t('admin.errors.tooShort'));
+    if (adminPassword !== adminPassword2) return setError(t('admin.errors.mismatch'));
+    if (adminPassword.trim().toLowerCase() === adminEmail.trim().toLowerCase()) return setError(t('admin.errors.equalsEmail'));
     go(2);
   }
 
@@ -133,16 +136,16 @@ export default function SetupWizard() {
 
   function submitServer(e: FormEvent) {
     e.preventDefault();
-    if (!testCurrent) return setError(test ? 'Settings changed since the last test. Test the connection again.' : 'Test the connection first.');
-    if (!testPassed && !skipTest) return setError('The connection test failed. Fix the settings and test again, or tick "Continue anyway".');
+    if (!testCurrent) return setError(test ? t('server.errors.stale') : t('server.errors.testFirst'));
+    if (!testPassed && !skipTest) return setError(t('server.errors.failed'));
     if (!domainsText && imapHost.includes('.')) setDomainsText(imapHost.trim().toLowerCase().replace(/^(mail|imap|mx)\./, ''));
     go(3);
   }
 
   function submitDomains(e: FormEvent) {
     e.preventDefault();
-    if (!domains.length) return setError('Add at least one email domain.');
-    if (badDomains.length) return setError(`Not a valid domain: ${badDomains.join(', ')}`);
+    if (!domains.length) return setError(t('domains.errors.empty'));
+    if (badDomains.length) return setError(t('domains.errors.invalid', { list: badDomains.join(', ') }));
     go(4);
   }
 
@@ -163,13 +166,13 @@ export default function SetupWizard() {
       <div className="setup-card">
         <header className="setup-head">
           <Logo size={34} className="brand" />
-          <div><div className="setup-product">Mintmail</div><div className="muted small">Setup</div></div>
+          <div><div className="setup-product">{t('common:appName')}</div><div className="muted small">{t('tagline')}</div></div>
         </header>
         {showSteps && (
-          <ol className="setup-steps" aria-label="Setup steps">
-            {STEPS.map((s, i) => (
+          <ol className="setup-steps" aria-label={t('steps.ariaLabel')}>
+            {STEP_KEYS.map((s, i) => (
               <li key={s} className={i < step ? 'done' : i === step ? 'current' : ''} aria-current={i === step ? 'step' : undefined}>
-                <span className="dot">{i < step ? Icon.check : i + 1}</span><span className="label">{s}</span>
+                <span className="dot">{i < step ? Icon.check : i + 1}</span><span className="label">{t(`steps.${s}`)}</span>
               </li>
             ))}
           </ol>
@@ -182,116 +185,116 @@ export default function SetupWizard() {
   );
 
   if (closed) {
-    return shell('Setup is not available', (
+    return shell(t('closed.title'), (
       <>
-        <p>Either setup has already been completed, or this link is not the one for this server.</p>
-        <p className="muted">To see the link again, run <code>grep SETUP_TOKEN deploy/.env</code> on the server and open <code>https://{window.location.host}/setup#token=</code> followed by the value.</p>
-        <a className="button-link" href="/">Go to webmail</a>
+        <p>{t('closed.body')}</p>
+        <p className="muted"><Trans t={t} i18nKey="closed.hint" values={{ host: window.location.host }} components={{ cmd: <code />, url: <code /> }} /></p>
+        <a className="button-link" href="/">{t('closed.goToWebmail')}</a>
       </>
     ), false);
   }
 
   if (!token) {
-    return shell('Open your setup link', (
-      <form className="setup-form" onSubmit={(e) => { e.preventDefault(); const t = tokenFrom(pasted); if (t) { setPasted(''); setToken(t); } else setError('That is not a setup link.'); }}>
-        <p>The installer printed a setup link that ends in <code>#token=…</code>. Paste it here.</p>
-        <label>Setup link<input value={pasted} onChange={(e) => setPasted(e.target.value)} autoComplete="off" spellCheck={false} placeholder={`https://${window.location.host}/setup#token=...`} required /></label>
-        <div className="setup-actions"><span /><button className="primary">Continue</button></div>
+    return shell(t('link.title'), (
+      <form className="setup-form" onSubmit={(e) => { e.preventDefault(); const tok = tokenFrom(pasted); if (tok) { setPasted(''); setToken(tok); } else setError(t('link.invalid')); }}>
+        <p><Trans t={t} i18nKey="link.intro" components={{ c: <code /> }} /></p>
+        <label>{t('link.label')}<input value={pasted} onChange={(e) => setPasted(e.target.value)} autoComplete="off" spellCheck={false} placeholder={`https://${window.location.host}/setup#token=...`} required /></label>
+        <div className="setup-actions"><span /><button className="primary">{t('continue')}</button></div>
       </form>
     ), false);
   }
 
   if (done) {
     const url = `${window.location.origin}/`;
-    return shell('Mintmail is ready', (
+    return shell(t('done.title'), (
       <>
-        <div className="setup-success">{Icon.check}<span>Setup is complete and this setup page is now locked.</span></div>
-        <p>Your customers can sign in with their normal email address and password at:</p>
+        <div className="setup-success">{Icon.check}<span>{t('done.locked')}</span></div>
+        <p>{t('done.signInIntro')}</p>
         <p className="setup-url"><a href={url}>{url}</a></p>
         <ul className="setup-list">
-          <li>Domains: {domains.join(', ')}</li>
-          <li>Mail server: {server.imapHost}</li>
-          <li>Administrator: {adminEmail.trim().toLowerCase()}</li>
+          <li>{t('done.domains', { domains: domains.join(', ') })}</li>
+          <li>{t('done.mailServer', { host: server.imapHost })}</li>
+          <li>{t('done.administrator', { email: adminEmail.trim().toLowerCase() })}</li>
         </ul>
-        <p className="muted small">The admin console is not built yet. Until then, add servers and domains on the server with <code>./deploy/cli.sh</code> (see docs/runbooks/install.md).</p>
-        <div className="setup-actions"><span /><a className="button-link primary" href="/">Open webmail</a></div>
+        <p className="muted small"><Trans t={t} i18nKey="done.adminCliNote" components={{ cmd: <code /> }} /></p>
+        <div className="setup-actions"><span /><a className="button-link primary" href="/">{t('done.openWebmail')}</a></div>
       </>
     ), false);
   }
 
   if (step === 0) {
     const failed = checks?.some((c) => c.status === 'fail');
-    return shell('Check the installation', (
+    return shell(t('check.title'), (
       <>
-        <p className="muted">Mintmail checks that everything the installer started is working.</p>
-        {checks === null ? <p className="muted">Checking…</p> : (
+        <p className="muted">{t('check.intro')}</p>
+        {checks === null ? <p className="muted">{t('check.checking')}</p> : (
           <ul className="setup-checks" aria-live="polite">
             {checks.map((c) => (
               <li key={c.id} className={c.status}>
-                <span className="status" aria-label={c.status === 'ok' ? 'OK' : c.status === 'warn' ? 'Warning' : 'Problem'}>{c.status === 'ok' ? Icon.check : Icon.alert}</span>
+                <span className="status" aria-label={c.status === 'ok' ? t('check.statusOk') : c.status === 'warn' ? t('check.statusWarn') : t('check.statusFail')}>{c.status === 'ok' ? Icon.check : Icon.alert}</span>
                 <div><strong>{c.label}</strong><div className="muted small">{c.detail}</div></div>
               </li>
             ))}
           </ul>
         )}
         <div className="setup-actions">
-          <button type="button" className="ghost" onClick={loadChecks} disabled={busy}>Check again</button>
-          <button type="button" className="primary" disabled={!checks || failed || busy} onClick={() => go(1)}>Continue</button>
+          <button type="button" className="ghost" onClick={loadChecks} disabled={busy}>{t('check.checkAgain')}</button>
+          <button type="button" className="primary" disabled={!checks || failed || busy} onClick={() => go(1)}>{t('continue')}</button>
         </div>
-        {failed && <p className="muted small">Fix the problems marked above, then check again.</p>}
+        {failed && <p className="muted small">{t('check.fixAndRetry')}</p>}
       </>
     ));
   }
 
   if (step === 1) {
-    return shell('Your company and administrator', (
+    return shell(t('admin.title'), (
       <form className="setup-form" onSubmit={submitAdmin}>
-        <label>Company name<input value={organisation} onChange={(e) => setOrganisation(e.target.value)} maxLength={200} required autoFocus placeholder="HostCo Ltd" /></label>
-        <label>Administrator email<input type="email" value={adminEmail} onChange={(e) => setAdminEmail(e.target.value)} autoComplete="username" required placeholder="admin@hostco.com" /></label>
-        <label>Password<input type="password" value={adminPassword} onChange={(e) => setAdminPassword(e.target.value)} autoComplete="new-password" minLength={12} maxLength={200} required aria-describedby="pw-hint" /></label>
-        <label>Repeat password<input type="password" value={adminPassword2} onChange={(e) => setAdminPassword2(e.target.value)} autoComplete="new-password" required /></label>
-        <p id="pw-hint" className="muted small">At least 12 characters. A short sentence is easy to remember and hard to guess. This account is for the admin console, not for reading mail.</p>
-        <div className="setup-actions"><button type="button" className="ghost" onClick={() => go(0)}>Back</button><button className="primary">Continue</button></div>
+        <label>{t('admin.companyName')}<input value={organisation} onChange={(e) => setOrganisation(e.target.value)} maxLength={200} required autoFocus placeholder={t('admin.companyPlaceholder')} /></label>
+        <label>{t('admin.email')}<input type="email" value={adminEmail} onChange={(e) => setAdminEmail(e.target.value)} autoComplete="username" required placeholder="admin@hostco.com" /></label>
+        <label>{t('admin.password')}<input type="password" value={adminPassword} onChange={(e) => setAdminPassword(e.target.value)} autoComplete="new-password" minLength={12} maxLength={200} required aria-describedby="pw-hint" /></label>
+        <label>{t('admin.repeatPassword')}<input type="password" value={adminPassword2} onChange={(e) => setAdminPassword2(e.target.value)} autoComplete="new-password" required /></label>
+        <p id="pw-hint" className="muted small">{t('admin.passwordHint')}</p>
+        <div className="setup-actions"><button type="button" className="ghost" onClick={() => go(0)}>{t('common:back')}</button><button className="primary">{t('continue')}</button></div>
       </form>
     ));
   }
 
   if (step === 2) {
-    return shell('Your mail server', (
+    return shell(t('server.title'), (
       <form className="setup-form" onSubmit={submitServer}>
-        <p className="muted">The IMAP and SMTP server your customers' mailboxes are on. Mintmail connects to it; it does not store mail.</p>
+        <p className="muted">{t('server.intro')}</p>
         <div className="setup-row">
-          <label>IMAP server (incoming)<input value={imapHost} onChange={(e) => setImapHost(e.target.value)} required autoFocus placeholder="mail.hostco.com" spellCheck={false} autoCapitalize="off" /></label>
-          <label>Security<select value={imapMode} onChange={(e) => setImapMode(e.target.value as ImapMode)}>{Object.entries(IMAP_MODES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
+          <label>{t('server.imapLabel')}<input value={imapHost} onChange={(e) => setImapHost(e.target.value)} required autoFocus placeholder="mail.hostco.com" spellCheck={false} autoCapitalize="off" /></label>
+          <label>{t('server.securityLabel')}<select value={imapMode} onChange={(e) => setImapMode(e.target.value as ImapMode)}>{IMAP_MODE_KEYS.map((k) => <option key={k} value={k}>{t(`server.imapModes.${k}`)}</option>)}</select></label>
         </div>
-        <label className="check"><input type="checkbox" checked={smtpSame} onChange={(e) => setSmtpSame(e.target.checked)} />Outgoing mail (SMTP) uses the same server</label>
+        <label className="check"><input type="checkbox" checked={smtpSame} onChange={(e) => setSmtpSame(e.target.checked)} />{t('server.smtpSame')}</label>
         <div className="setup-row">
-          {!smtpSame && <label>SMTP server (outgoing)<input value={smtpHost} onChange={(e) => setSmtpHost(e.target.value)} required placeholder="smtp.hostco.com" spellCheck={false} autoCapitalize="off" /></label>}
-          <label>SMTP security<select value={smtpMode} onChange={(e) => setSmtpMode(e.target.value as SmtpMode)}>{Object.entries(SMTP_MODES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
+          {!smtpSame && <label>{t('server.smtpLabel')}<input value={smtpHost} onChange={(e) => setSmtpHost(e.target.value)} required placeholder="smtp.hostco.com" spellCheck={false} autoCapitalize="off" /></label>}
+          <label>{t('server.smtpSecurityLabel')}<select value={smtpMode} onChange={(e) => setSmtpMode(e.target.value as SmtpMode)}>{SMTP_MODE_KEYS.map((k) => <option key={k} value={k}>{t(`server.smtpModes.${k}`)}</option>)}</select></label>
         </div>
         <details className="setup-advanced" open={advancedOpen} onToggle={(e) => setAdvancedOpen(e.currentTarget.open)}>
-          <summary>Advanced</summary>
-          <label className="check"><input type="checkbox" checked={allowPrivate} onChange={(e) => setAllowPrivate(e.target.checked)} />Mail server is on a private network (10.x, 192.168.x, same machine)</label>
-          <label className="check"><input type="checkbox" checked={savesSent} onChange={(e) => setSavesSent(e.target.checked)} />The server saves sent mail itself (Gmail, Microsoft 365)</label>
+          <summary>{t('server.advanced')}</summary>
+          <label className="check"><input type="checkbox" checked={allowPrivate} onChange={(e) => setAllowPrivate(e.target.checked)} />{t('server.allowPrivate')}</label>
+          <label className="check"><input type="checkbox" checked={savesSent} onChange={(e) => setSavesSent(e.target.checked)} />{t('server.savesSent')}</label>
         </details>
 
         <fieldset className="setup-test">
-          <legend>Test the connection</legend>
-          <p className="muted small">Optional: sign in with any real mailbox on this server to test the login too. The password is used once and not saved.</p>
+          <legend>{t('server.test.legend')}</legend>
+          <p className="muted small">{t('server.test.hint')}</p>
           <div className="setup-row">
-            <label>Test mailbox<input type="email" value={testEmail} onChange={(e) => setTestEmail(e.target.value)} autoComplete="off" placeholder="someone@hostco.com" /></label>
-            <label>Its password<input type="password" value={testPassword} onChange={(e) => setTestPassword(e.target.value)} autoComplete="off" /></label>
+            <label>{t('server.test.mailbox')}<input type="email" value={testEmail} onChange={(e) => setTestEmail(e.target.value)} autoComplete="off" placeholder="someone@hostco.com" /></label>
+            <label>{t('server.test.password')}<input type="password" value={testPassword} onChange={(e) => setTestPassword(e.target.value)} autoComplete="off" /></label>
           </div>
-          <button type="button" className="ghost" onClick={runTest} disabled={busy || !imapHost.trim()}>{busy ? 'Testing…' : 'Test connection'}</button>
+          <button type="button" className="ghost" onClick={runTest} disabled={busy || !imapHost.trim()}>{busy ? t('server.test.running') : t('server.test.run')}</button>
           {testCurrent && (
             <ul className="setup-checks" aria-live="polite">
               {(['imap', 'smtp'] as const).map((k) => {
                 const r = testCurrent[k];
-                const what = k === 'imap' ? `IMAP ${server.imapHost}:${server.imapPort}` : `SMTP ${server.smtpHost}:${server.smtpPort}`;
+                const what = k === 'imap' ? t('server.test.targetImap', { host: server.imapHost, port: server.imapPort }) : t('server.test.targetSmtp', { host: server.smtpHost, port: server.smtpPort });
                 return (
                   <li key={k} className={r.ok ? 'ok' : 'fail'}>
                     <span className="status">{r.ok ? Icon.check : Icon.alert}</span>
-                    <div><strong>{what}</strong><div className="muted small">{r.ok ? (testCurrent.loginTested ? 'Connected securely and signed in.' : 'Connected securely; certificate valid.') : explainReason(r.reason)}</div></div>
+                    <div><strong>{what}</strong><div className="muted small">{r.ok ? (testCurrent.loginTested ? t('server.test.okSignedIn') : t('server.test.okCertValid')) : explainReason(t, r.reason)}</div></div>
                   </li>
                 );
               })}
@@ -299,59 +302,59 @@ export default function SetupWizard() {
           )}
           {suggestSmtp && (
             <div className="notice setup-hint" role="status">
-              <p>IMAP works but SMTP does not on <strong>{server.imapHost}</strong>. Many providers use a different server for outgoing mail{smtpGuess ? <>, for example <strong>{smtpGuess}</strong></> : ''}.</p>
+              <p><Trans t={t} i18nKey={smtpGuess ? 'server.smtpHint.withGuess' : 'server.smtpHint.noGuess'} values={{ host: server.imapHost, guess: smtpGuess }} components={{ hl: <strong /> }} /></p>
               <button type="button" className="ghost" onClick={() => {
                 setSmtpSame(false);
                 if (smtpGuess) setSmtpHost(smtpGuess);
                 if (provider) setSmtpMode(provider.smtpMode);
-              }}>{smtpGuess ? `Use ${smtpGuess}` : 'Enter a different SMTP server'}</button>
+              }}>{smtpGuess ? t('server.smtpHint.useGuess', { guess: smtpGuess }) : t('server.smtpHint.enterDifferent')}</button>
             </div>
           )}
-          {test && !testCurrent && <p className="muted small">Settings changed since the last test. Test again.</p>}
+          {test && !testCurrent && <p className="muted small">{t('server.test.stale')}</p>}
         </fieldset>
         {provider?.savesSent && !savesSent && (
           <div className="notice setup-hint" role="status">
-            <p>{provider.name} saves sent mail by itself. Without this setting, every sent message appears twice in Sent.</p>
-            <button type="button" className="ghost" onClick={() => setSavesSent(true)}>Turn on "server saves sent mail itself"</button>
+            <p>{t('server.savesSentHint.body', { name: provider.name })}</p>
+            <button type="button" className="ghost" onClick={() => setSavesSent(true)}>{t('server.savesSentHint.turnOn')}</button>
           </div>
         )}
         {testCurrent && !testPassed && (
           <label className="check setup-skip">
             <input type="checkbox" checked={skipTest} onChange={(e) => setSkipKey(e.target.checked ? serverKey : null)} />
-            <span>Continue anyway. {failedParts.includes('smtp') ? 'Customers will not be able to send mail' : 'Customers will not be able to sign in'}{failedParts.length === 2 ? ' or send mail' : ''} until this is fixed.</span>
+            <span>{t(`server.skip.${failedKey}`)}</span>
           </label>
         )}
-        <div className="setup-actions"><button type="button" className="ghost" onClick={() => go(1)}>Back</button><button className="primary">Continue</button></div>
+        <div className="setup-actions"><button type="button" className="ghost" onClick={() => go(1)}>{t('common:back')}</button><button className="primary">{t('continue')}</button></div>
       </form>
     ));
   }
 
   if (step === 3) {
-    return shell('Email domains', (
+    return shell(t('domains.title'), (
       <form className="setup-form" onSubmit={submitDomains}>
-        <p className="muted">Customers whose address ends in one of these domains sign in through <strong>{server.imapHost}</strong>. One per line. You can add more later.</p>
-        <label>Domains<textarea rows={6} value={domainsText} onChange={(e) => setDomainsText(e.target.value)} autoFocus spellCheck={false} placeholder={'hostco.com\nclient-one.com'} /></label>
-        {domains.length > 0 && <p className="muted small">{domains.length} domain{domains.length === 1 ? '' : 's'}{badDomains.length ? `; not valid: ${badDomains.join(', ')}` : ''}</p>}
-        <div className="setup-actions"><button type="button" className="ghost" onClick={() => go(2)}>Back</button><button className="primary">Continue</button></div>
+        <p className="muted"><Trans t={t} i18nKey="domains.intro" values={{ host: server.imapHost }} components={{ hl: <strong /> }} /></p>
+        <label>{t('domains.label')}<textarea rows={6} value={domainsText} onChange={(e) => setDomainsText(e.target.value)} autoFocus spellCheck={false} placeholder={'hostco.com\nclient-one.com'} /></label>
+        {domains.length > 0 && <p className="muted small">{t('domains.count', { count: domains.length })}{badDomains.length ? t('domains.notValidSuffix', { list: badDomains.join(', ') }) : ''}</p>}
+        <div className="setup-actions"><button type="button" className="ghost" onClick={() => go(2)}>{t('common:back')}</button><button className="primary">{t('continue')}</button></div>
       </form>
     ));
   }
 
-  return shell('Review and finish', (
+  return shell(t('review.title'), (
     <>
       <dl className="setup-review">
-        <dt>Company</dt><dd>{organisation}</dd>
-        <dt>Administrator</dt><dd>{adminEmail.trim().toLowerCase()}</dd>
-        <dt>IMAP</dt><dd>{server.imapHost}:{server.imapPort} ({server.imapTls === 'tls' ? 'SSL/TLS' : 'STARTTLS'})</dd>
-        <dt>SMTP</dt><dd>{server.smtpHost}:{server.smtpPort} ({server.smtpTls === 'tls' ? 'SSL/TLS' : 'STARTTLS'})</dd>
-        <dt>Connection test</dt><dd className={testPassed ? '' : 'setup-failed'}>{testPassed ? 'Passed' : `Failed: ${failedParts.map((k) => k.toUpperCase()).join(' and ')}${failedParts.includes('smtp') ? ' (sending will not work)' : ''}`}</dd>
-        <dt>Sent mail</dt><dd>{savesSent ? 'Saved by the mail server' : 'Saved by Mintmail'}</dd>
-        <dt>Domains</dt><dd>{domains.join(', ')}</dd>
+        <dt>{t('review.company')}</dt><dd>{organisation}</dd>
+        <dt>{t('review.administrator')}</dt><dd>{adminEmail.trim().toLowerCase()}</dd>
+        <dt>{t('review.imap')}</dt><dd>{server.imapHost}:{server.imapPort} ({server.imapTls === 'tls' ? t('review.tls') : t('review.starttls')})</dd>
+        <dt>{t('review.smtp')}</dt><dd>{server.smtpHost}:{server.smtpPort} ({server.smtpTls === 'tls' ? t('review.tls') : t('review.starttls')})</dd>
+        <dt>{t('review.connectionTest')}</dt><dd className={testPassed ? '' : 'setup-failed'}>{testPassed ? t('review.testPassed') : t(`review.testFailed.${failedKey}`)}</dd>
+        <dt>{t('review.sentMail')}</dt><dd>{savesSent ? t('review.sentByServer') : t('review.sentByApp')}</dd>
+        <dt>{t('review.domains')}</dt><dd>{domains.join(', ')}</dd>
       </dl>
-      <p className="muted small">Finishing saves these settings and locks this setup page for good.</p>
+      <p className="muted small">{t('review.lockNote')}</p>
       <div className="setup-actions">
-        <button type="button" className="ghost" onClick={() => go(3)} disabled={busy}>Back</button>
-        <button type="button" className="primary" onClick={finish} disabled={busy}>{busy ? 'Saving…' : 'Finish setup'}</button>
+        <button type="button" className="ghost" onClick={() => go(3)} disabled={busy}>{t('common:back')}</button>
+        <button type="button" className="primary" onClick={finish} disabled={busy}>{busy ? t('common:saving') : t('review.finish')}</button>
       </div>
     </>
   ));

@@ -1,0 +1,209 @@
+{
+  "folders": {
+    "pane": "Folders",
+    "inbox": "Inbox",
+    "drafts": "Drafts",
+    "sent": "Sent",
+    "archive": "Archive",
+    "junk": "Junk",
+    "trash": "Trash",
+    "starred": "Starred",
+    "allMail": "All mail",
+    "unread_one": "{{count}} unread",
+    "unread_other": "{{count}} unread"
+  },
+  "folderActions": {
+    "new": "New folder",
+    "newTip": "Create a folder to sort your mail",
+    "close": "Close folders",
+    "show": "Show folders",
+    "hideInside": "Hide folders inside {{name}}",
+    "showInside": "Show folders inside {{name}}"
+  },
+  "folderMenu": {
+    "optionsFor": "Folder options for {{name}}",
+    "options": "Folder options",
+    "newInside": "New folder inside",
+    "deleteFolder": "Delete folder"
+  },
+  "folderDialog": {
+    "newInside": "New folder inside {{name}}",
+    "hint": "Folders help you sort your mail. Drag messages onto a folder to move them.",
+    "create": "Create folder",
+    "renameTitle": "Rename “{{name}}”",
+    "nameLabel": "Folder name",
+    "namePlaceholder": "For example: Work",
+    "nameRequired": "Give the folder a name.",
+    "invalidChars": "Folder names cannot contain {{chars}}/, *, %, \" or \\."
+  },
+  "deleteFolder": {
+    "title": "Delete the folder “{{name}}”?",
+    "message_one": "Its {{count}} message is deleted too. This cannot be undone.",
+    "message_other": "Its {{count}} messages are deleted too. This cannot be undone.",
+    "messageEmpty": "This cannot be undone.",
+    "confirm": "Delete folder"
+  },
+  "quota": {
+    "storage": "Storage",
+    "storageUsed": "Storage used",
+    "ofUsed": "{{used}} of {{limit}} used",
+    "ofUsedAlmostFull": "{{used}} of {{limit}} used - almost full",
+    "usedOnly": "{{used}} used"
+  },
+  "search": {
+    "inFolder": "Search {{folder}}",
+    "allFolders": "Search all folders",
+    "syntax": "Narrow a search with from: to: subject: is:unread is:read is:starred before:2026-01-31 after:2026-01-01",
+    "scope": "Search in",
+    "all": "All folders",
+    "truncated": "Showing the closest matches. Narrow the search to see the rest."
+  },
+  "list": {
+    "region": "{{folder}} messages",
+    "refresh": "Refresh",
+    "refreshTip": "Check for new mail",
+    "selectAll": "Select all messages on this page",
+    "selectAllTip": "Select all on this page",
+    "results_one": "{{count}} result for “{{query}}”",
+    "results_other": "{{count}} results for “{{query}}”",
+    "messages_one": "{{count}} message",
+    "messages_other": "{{count}} messages",
+    "tryAgain": "Try again",
+    "toPrefix": "To: {{name}}",
+    "toPrefixMore": "To: {{name}} +{{count}}",
+    "noRecipient": "(no recipient)",
+    "selectMessageTo": "Select message to {{name}}: {{subject}}",
+    "selectMessageFrom": "Select message from {{name}}: {{subject}}",
+    "hasAttachments": "Has attachments",
+    "starred": "Starred",
+    "unread": "Unread",
+    "emptySearch": "No messages match your search",
+    "empty": "The list is empty"
+  },
+  "pager": {
+    "range": "{{first}}–{{last}} of {{total}}",
+    "found_one": "{{count}} message found",
+    "found_other": "{{count}} messages found",
+    "noMessages": "No messages"
+  },
+  "bulk": {
+    "toolbar": "Actions for the selected messages",
+    "selected_one": "{{count}} selected",
+    "selected_other": "{{count}} selected",
+    "clearSelection": "Clear selection"
+  },
+  "actions": {
+    "restore": "Restore",
+    "notJunk": "Not junk",
+    "notJunkLong": "Not junk: move to Inbox",
+    "markRead": "Mark as read",
+    "markUnread": "Mark as unread",
+    "addStar": "Add star",
+    "removeStar": "Remove star",
+    "archive": "Archive",
+    "junk": "Junk",
+    "moveToJunk": "Move to Junk",
+    "moveToFolder": "Move to folder",
+    "move": "Move",
+    "mark": "Mark",
+    "deleteForGood": "Delete for good",
+    "reply": "Reply",
+    "replyAll": "Reply all",
+    "forward": "Forward",
+    "draft": "Draft",
+    "continueWriting": "Continue writing",
+    "download": "Download"
+  },
+  "tips": {
+    "restore": "Move this message back to the folder it was deleted from, or to Inbox",
+    "continueWriting": "Open this draft to finish and send it",
+    "reply": "Reply to the sender",
+    "replyAll": "Reply to the sender and everyone else on the message",
+    "forward": "Send this message on to someone else",
+    "archive": "Move out of the way to Archive. Find it there any time.",
+    "notJunk": "This is not junk: move it to Inbox",
+    "junk": "Move to Junk (unwanted mail)",
+    "deleteForGood": "Delete for good. This cannot be undone.",
+    "delete": "Move to Trash. You can restore it later.",
+    "move": "Move to another folder",
+    "mark": "Mark as read or unread, or add a star",
+    "download": "Download the full message as a .eml file"
+  },
+  "reader": {
+    "region": "Message",
+    "toolbar": "Message actions",
+    "backToList": "Back to list",
+    "loading": "Loading message…",
+    "selectPrompt": "Select a message to read it",
+    "tip": "Tip: tick several messages to act on them together, or drag them onto a folder."
+  },
+  "confirmDelete": {
+    "title_one": "Delete this message for good?",
+    "title_other": "Delete {{count}} messages for good?",
+    "message_one": "It is already in Trash, so it cannot be restored afterwards.",
+    "message_other": "They are already in Trash, so they cannot be restored afterwards.",
+    "confirm": "Delete for good"
+  },
+  "confirmTrash": {
+    "title_one": "Move this message to Trash?",
+    "title_other": "Move {{count}} messages to Trash?",
+    "message": "You can restore from Trash later.",
+    "confirm": "Move to Trash"
+  },
+  "toast": {
+    "folderChanged": "This folder changed on the server. The list was reloaded.",
+    "restored_one": "Message restored.",
+    "restored_other": "{{count}} messages restored.",
+    "updated_one": "{{count}} message updated.",
+    "updated_other": "{{count}} messages updated.",
+    "deletedForGood_one": "Message deleted for good.",
+    "deletedForGood_other": "{{count}} messages deleted for good.",
+    "movedToTrash_one": "Message moved to Trash.",
+    "movedToTrash_other": "{{count}} messages moved to Trash.",
+    "archived_one": "Message archived.",
+    "archived_other": "{{count}} messages archived.",
+    "movedToJunk_one": "Message moved to Junk.",
+    "movedToJunk_other": "{{count}} messages moved to Junk.",
+    "movedToInbox_one": "Message moved to Inbox.",
+    "movedToInbox_other": "{{count}} messages moved to Inbox.",
+    "movedTo_one": "Message moved to {{folder}}.",
+    "movedTo_other": "{{count}} messages moved to {{folder}}.",
+    "archiveCreated": "An Archive folder was created for you.",
+    "undo": "Undo",
+    "restoredTo_one": "Message restored to {{folder}}.",
+    "restoredTo_other": "{{count}} messages restored to {{folder}}.",
+    "openFolder": "Open {{folder}}",
+    "open": "Open",
+    "noInbox": "There is no Inbox to restore to.",
+    "folderCreated": "Folder “{{name}}” created.",
+    "folderRenamed": "Folder renamed to “{{name}}”.",
+    "folderDeleted": "Folder “{{name}}” deleted."
+  },
+  "quote": {
+    "replyHeader": "On {{date}}, {{name}} wrote:",
+    "someone": "someone",
+    "forwardedMessage": "---------- Forwarded message ---------",
+    "from": "From: {{value}}",
+    "date": "Date: {{value}}",
+    "subject": "Subject: {{value}}",
+    "to": "To: {{value}}",
+    "cc": "Cc: {{value}}",
+    "attachmentsNote_one": "The original attachment is not forwarded yet. Download and attach them once attachments are supported.",
+    "attachmentsNote_other": "The original {{count}} attachments are not forwarded yet. Download and attach them once attachments are supported."
+  },
+  "message": {
+    "star": "Star this message",
+    "removeStar": "Remove star",
+    "to": "To: {{list}}",
+    "cc": "Cc: {{list}}",
+    "content": "Message content",
+    "tooComplex": "This message's formatting is too large or too complex to show safely, so it is shown as plain text.",
+    "attachments": "Attachments",
+    "downloadFile": "Download {{name}}",
+    "sizeB": "{{n}} B",
+    "sizeKB": "{{n}} KB"
+  },
+  "format": {
+    "unknownSender": "(unknown sender)"
+  }
+}

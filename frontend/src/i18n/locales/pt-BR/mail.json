@@ -1,0 +1,209 @@
+{
+  "folders": {
+    "pane": "Pastas",
+    "inbox": "Caixa de entrada",
+    "drafts": "Rascunhos",
+    "sent": "Enviados",
+    "archive": "Arquivo",
+    "junk": "Spam",
+    "trash": "Lixeira",
+    "starred": "Com estrela",
+    "allMail": "Todos os e-mails",
+    "unread_one": "{{count}} não lida",
+    "unread_other": "{{count}} não lidas"
+  },
+  "folderActions": {
+    "new": "Nova pasta",
+    "newTip": "Crie uma pasta para organizar seus e-mails",
+    "close": "Fechar pastas",
+    "show": "Mostrar pastas",
+    "hideInside": "Ocultar pastas dentro de {{name}}",
+    "showInside": "Mostrar pastas dentro de {{name}}"
+  },
+  "folderMenu": {
+    "optionsFor": "Opções da pasta {{name}}",
+    "options": "Opções da pasta",
+    "newInside": "Nova pasta dentro",
+    "deleteFolder": "Excluir pasta"
+  },
+  "folderDialog": {
+    "newInside": "Nova pasta dentro de {{name}}",
+    "hint": "As pastas ajudam a organizar seus e-mails. Arraste mensagens para uma pasta para movê-las.",
+    "create": "Criar pasta",
+    "renameTitle": "Renomear “{{name}}”",
+    "nameLabel": "Nome da pasta",
+    "namePlaceholder": "Por exemplo: Trabalho",
+    "nameRequired": "Dê um nome à pasta.",
+    "invalidChars": "Nomes de pasta não podem conter {{chars}}/, *, %, \" ou \\."
+  },
+  "deleteFolder": {
+    "title": "Excluir a pasta “{{name}}”?",
+    "message_one": "{{count}} mensagem dentro dela também será excluída. Isso não pode ser desfeito.",
+    "message_other": "{{count}} mensagens dentro dela também serão excluídas. Isso não pode ser desfeito.",
+    "messageEmpty": "Isso não pode ser desfeito.",
+    "confirm": "Excluir pasta"
+  },
+  "quota": {
+    "storage": "Armazenamento",
+    "storageUsed": "Armazenamento usado",
+    "ofUsed": "{{used}} de {{limit}} usados",
+    "ofUsedAlmostFull": "{{used}} de {{limit}} usados - quase cheio",
+    "usedOnly": "{{used}} usados"
+  },
+  "search": {
+    "inFolder": "Pesquisar em {{folder}}",
+    "allFolders": "Pesquisar em todas as pastas",
+    "syntax": "Refine a pesquisa com from: to: subject: is:unread is:read is:starred before:2026-01-31 after:2026-01-01",
+    "scope": "Pesquisar em",
+    "all": "Todas as pastas",
+    "truncated": "Mostrando os resultados mais próximos. Refine a pesquisa para ver o restante."
+  },
+  "list": {
+    "region": "Mensagens de {{folder}}",
+    "refresh": "Atualizar",
+    "refreshTip": "Verificar se há e-mails novos",
+    "selectAll": "Selecionar todas as mensagens desta página",
+    "selectAllTip": "Selecionar todas desta página",
+    "results_one": "{{count}} resultado para “{{query}}”",
+    "results_other": "{{count}} resultados para “{{query}}”",
+    "messages_one": "{{count}} mensagem",
+    "messages_other": "{{count}} mensagens",
+    "tryAgain": "Tentar novamente",
+    "toPrefix": "Para: {{name}}",
+    "toPrefixMore": "Para: {{name}} +{{count}}",
+    "noRecipient": "(sem destinatário)",
+    "selectMessageTo": "Selecionar mensagem para {{name}}: {{subject}}",
+    "selectMessageFrom": "Selecionar mensagem de {{name}}: {{subject}}",
+    "hasAttachments": "Tem anexos",
+    "starred": "Com estrela",
+    "unread": "Não lida",
+    "emptySearch": "Nenhuma mensagem corresponde à sua pesquisa",
+    "empty": "A lista está vazia"
+  },
+  "pager": {
+    "range": "{{first}}–{{last}} de {{total}}",
+    "found_one": "{{count}} mensagem encontrada",
+    "found_other": "{{count}} mensagens encontradas",
+    "noMessages": "Nenhuma mensagem"
+  },
+  "bulk": {
+    "toolbar": "Ações para as mensagens selecionadas",
+    "selected_one": "{{count}} selecionada",
+    "selected_other": "{{count}} selecionadas",
+    "clearSelection": "Limpar seleção"
+  },
+  "actions": {
+    "restore": "Restaurar",
+    "notJunk": "Não é spam",
+    "notJunkLong": "Não é spam: mover para a Caixa de entrada",
+    "markRead": "Marcar como lida",
+    "markUnread": "Marcar como não lida",
+    "addStar": "Adicionar estrela",
+    "removeStar": "Remover estrela",
+    "archive": "Arquivar",
+    "junk": "Spam",
+    "moveToJunk": "Mover para Spam",
+    "moveToFolder": "Mover para pasta",
+    "move": "Mover",
+    "mark": "Marcar",
+    "deleteForGood": "Excluir definitivamente",
+    "reply": "Responder",
+    "replyAll": "Responder a todos",
+    "forward": "Encaminhar",
+    "draft": "Rascunho",
+    "continueWriting": "Continuar escrevendo",
+    "download": "Baixar"
+  },
+  "tips": {
+    "restore": "Mover esta mensagem de volta para a pasta de onde foi excluída, ou para a Caixa de entrada",
+    "continueWriting": "Abrir este rascunho para terminar e enviar",
+    "reply": "Responder ao remetente",
+    "replyAll": "Responder ao remetente e a todas as outras pessoas na mensagem",
+    "forward": "Encaminhar esta mensagem para outra pessoa",
+    "archive": "Tirar do caminho movendo para o Arquivo. Você pode encontrá-la lá a qualquer momento.",
+    "notJunk": "Isto não é spam: mover para a Caixa de entrada",
+    "junk": "Mover para Spam (e-mails indesejados)",
+    "deleteForGood": "Excluir definitivamente. Isso não pode ser desfeito.",
+    "delete": "Mover para a Lixeira. Você pode restaurá-la depois.",
+    "move": "Mover para outra pasta",
+    "mark": "Marcar como lida ou não lida, ou adicionar estrela",
+    "download": "Baixar a mensagem completa como arquivo .eml"
+  },
+  "reader": {
+    "region": "Mensagem",
+    "toolbar": "Ações da mensagem",
+    "backToList": "Voltar à lista",
+    "loading": "Carregando mensagem…",
+    "selectPrompt": "Selecione uma mensagem para lê-la",
+    "tip": "Dica: marque várias mensagens para aplicar ações a todas de uma vez, ou arraste-as para uma pasta."
+  },
+  "confirmDelete": {
+    "title_one": "Excluir esta mensagem definitivamente?",
+    "title_other": "Excluir {{count}} mensagens definitivamente?",
+    "message_one": "Ela já está na Lixeira, então não poderá ser restaurada depois.",
+    "message_other": "Elas já estão na Lixeira, então não poderão ser restauradas depois.",
+    "confirm": "Excluir definitivamente"
+  },
+  "confirmTrash": {
+    "title_one": "Mover esta mensagem para a Lixeira?",
+    "title_other": "Mover {{count}} mensagens para a Lixeira?",
+    "message": "Você pode restaurar da Lixeira depois.",
+    "confirm": "Mover para a Lixeira"
+  },
+  "toast": {
+    "folderChanged": "Esta pasta mudou no servidor. A lista foi recarregada.",
+    "restored_one": "Mensagem restaurada.",
+    "restored_other": "{{count}} mensagens restauradas.",
+    "updated_one": "{{count}} mensagem atualizada.",
+    "updated_other": "{{count}} mensagens atualizadas.",
+    "deletedForGood_one": "Mensagem excluída definitivamente.",
+    "deletedForGood_other": "{{count}} mensagens excluídas definitivamente.",
+    "movedToTrash_one": "Mensagem movida para a Lixeira.",
+    "movedToTrash_other": "{{count}} mensagens movidas para a Lixeira.",
+    "archived_one": "Mensagem arquivada.",
+    "archived_other": "{{count}} mensagens arquivadas.",
+    "movedToJunk_one": "Mensagem movida para Spam.",
+    "movedToJunk_other": "{{count}} mensagens movidas para Spam.",
+    "movedToInbox_one": "Mensagem movida para a Caixa de entrada.",
+    "movedToInbox_other": "{{count}} mensagens movidas para a Caixa de entrada.",
+    "movedTo_one": "Mensagem movida para {{folder}}.",
+    "movedTo_other": "{{count}} mensagens movidas para {{folder}}.",
+    "archiveCreated": "Uma pasta Arquivo foi criada para você.",
+    "undo": "Desfazer",
+    "restoredTo_one": "Mensagem restaurada para {{folder}}.",
+    "restoredTo_other": "{{count}} mensagens restauradas para {{folder}}.",
+    "openFolder": "Abrir {{folder}}",
+    "open": "Abrir",
+    "noInbox": "Não há Caixa de entrada para onde restaurar.",
+    "folderCreated": "Pasta “{{name}}” criada.",
+    "folderRenamed": "Pasta renomeada para “{{name}}”.",
+    "folderDeleted": "Pasta “{{name}}” excluída."
+  },
+  "quote": {
+    "replyHeader": "Em {{date}}, {{name}} escreveu:",
+    "someone": "alguém",
+    "forwardedMessage": "---------- Mensagem encaminhada ---------",
+    "from": "De: {{value}}",
+    "date": "Data: {{value}}",
+    "subject": "Assunto: {{value}}",
+    "to": "Para: {{value}}",
+    "cc": "Cc: {{value}}",
+    "attachmentsNote_one": "O anexo original ainda não é encaminhado. Baixe-o e anexe-o novamente quando houver suporte a anexos.",
+    "attachmentsNote_other": "Os {{count}} anexos originais ainda não são encaminhados. Baixe-os e anexe-os novamente quando houver suporte a anexos."
+  },
+  "message": {
+    "star": "Marcar esta mensagem com estrela",
+    "removeStar": "Remover estrela",
+    "to": "Para: {{list}}",
+    "cc": "Cc: {{list}}",
+    "content": "Conteúdo da mensagem",
+    "tooComplex": "A formatação desta mensagem é grande ou complexa demais para ser exibida com segurança, por isso ela é mostrada como texto simples.",
+    "attachments": "Anexos",
+    "downloadFile": "Baixar {{name}}",
+    "sizeB": "{{n}} B",
+    "sizeKB": "{{n}} KB"
+  },
+  "format": {
+    "unknownSender": "(remetente desconhecido)"
+  }
+}

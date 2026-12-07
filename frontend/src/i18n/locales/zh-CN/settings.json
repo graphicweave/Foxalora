@@ -1,0 +1,123 @@
+{
+  "nav": {
+    "title": "设置",
+    "sections": "设置分区",
+    "back": "返回设置",
+    "about": "关于 $t(common:appName)"
+  },
+  "sections": {
+    "general": { "label": "常规", "hint": "您的姓名和时区" },
+    "appearance": { "label": "外观", "hint": "主题和列表密度" },
+    "signatures": { "label": "签名", "hint": "添加到您撰写的邮件中" }
+  },
+  "general": {
+    "name": {
+      "title": "显示名称",
+      "hint": "显示在您的地址旁边，您写信的对象可以看到。",
+      "placeholder": "您的姓名",
+      "invalid": "请勿使用 < > 和 \"，以免此名称看起来像另一个地址。",
+      "saved": "显示名称已保存。",
+      "recipientsSee": "收件人看到的是："
+    },
+    "language": {
+      "title": "语言",
+      "hint": "按钮、菜单和提示信息的语言。您的邮件永远不会被翻译。",
+      "saved": "语言已保存。"
+    },
+    "timeZone": {
+      "title": "时区",
+      "hint": "用于邮件中显示的日期和时间。",
+      "saved": "时区已保存。",
+      "automatic": "自动（此设备：{{zone}}）"
+    },
+    "suggestions": {
+      "title": "地址建议",
+      "hint": "输入收件人时，Mintmail 会建议您的联系人以及您之前写过邮件的地址。只保留地址，绝不保留邮件内容。",
+      "remember": "记住我写过邮件的地址",
+      "enabled": "将为您建议写过邮件的地址。",
+      "disabled": "不再记住新的地址。",
+      "clear": "清除地址历史记录",
+      "clearTitle": "要清除地址历史记录吗？",
+      "clearMessage": "您写过邮件的地址将不再被建议。您的联系人会保留。",
+      "clearConfirm": "清除历史记录",
+      "cleared": "地址历史记录已清除。"
+    },
+    "guide": {
+      "title": "使用入门",
+      "hint": "简要介绍 $t(common:appName) 的主要功能。",
+      "show": "再次显示欢迎导览"
+    },
+    "reset": {
+      "title": "重置设置",
+      "hint": "将姓名、时区、主题和密度恢复为默认值。签名和联系人会保留。",
+      "confirmTitle": "要重置您的设置吗？",
+      "confirmMessage": "姓名、时区、主题、密度和建议设置将恢复为默认值。联系人和签名会保留。",
+      "confirmLabel": "重置设置",
+      "done": "设置已重置。",
+      "button": "恢复默认值"
+    }
+  },
+  "appearance": {
+    "theme": {
+      "title": "主题",
+      "saved": "主题已保存。",
+      "system": "跟随系统",
+      "systemHint": "跟随您的设备",
+      "light": "浅色",
+      "lightHint": "浅色背景",
+      "dark": "深色",
+      "darkHint": "深色背景"
+    },
+    "density": {
+      "title": "邮件列表密度",
+      "label": "密度",
+      "saved": "密度已保存。",
+      "comfortable": "舒适",
+      "comfortableHint": "显示发件人头像，间距更大",
+      "compact": "紧凑",
+      "compactHint": "屏幕上显示更多邮件"
+    }
+  },
+  "signatures": {
+    "title": "您的签名",
+    "hint": "默认签名会添加到新邮件、回复和转发中。撰写时可以切换或移除。",
+    "new": "新建签名",
+    "empty": "还没有签名",
+    "default": "默认",
+    "defaultName": "默认",
+    "emptyPreview": "（空）",
+    "images_other": "{{count}} 张图片",
+    "makeDefault": "设为默认",
+    "madeDefault": "“{{name}}”现在是默认签名。",
+    "deleteTitle": "要删除签名“{{name}}”吗？",
+    "deleteMessage": "已发送的邮件不会改变。",
+    "deleteConfirm": "删除签名",
+    "deleted": "签名已删除。",
+    "form": {
+      "newTitle": "新建签名",
+      "editTitle": "编辑签名",
+      "name": "名称",
+      "namePlaceholder": "例如：工作",
+      "signature": "签名",
+      "contentHint": "可包含文本、格式、链接和最多 3 张图片（如您的徽标；PNG、JPEG 或 GIF，每张最大 64 KB）。图片随每封邮件一起发送，因此无需从互联网加载任何内容即可显示。",
+      "makeDefault": "将此签名添加到新邮件",
+      "nameRequired": "请为签名输入名称。",
+      "saved": "签名已保存。",
+      "save": "保存签名"
+    }
+  },
+  "editor": {
+    "placeholder": "您的姓名、职务、电话号码…",
+    "label": "签名",
+    "toolbarLabel": "签名格式",
+    "addImage": "添加图片，例如您的徽标（PNG、JPEG 或 GIF，最大 {{max}} KB）",
+    "imageType": "请使用 PNG、JPEG 或 GIF 图片。其他格式并非在所有邮件应用中都能显示。",
+    "imageTooBig": "此图片为 {{size}} KB。签名图片最大为 {{max}} KB。请尝试使用较小版本的徽标。",
+    "imageCount_other": "一个签名最多可包含 {{count}} 张图片。"
+  },
+  "about": {
+    "version": "版本 0.1（原型）",
+    "privacy": "您的邮件保存在您的主机服务商的服务器上。Mintmail 仅在您打开邮件时读取，不会保留副本。",
+    "licence": "本软件为自由软件，基于 GNU General Public License v3 或更高版本发布，并对皮肤和插件作出例外规定。"
+  }
+}

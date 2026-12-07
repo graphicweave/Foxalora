@@ -1,4 +1,5 @@
 import { useCallback, useRef, useState, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Icon } from './icons';
 import { ToastContext, type ToastAction, type ToastKind } from './toast-context';
 
@@ -9,6 +10,7 @@ const ICON = { success: Icon.check, error: Icon.alert, info: Icon.info };
 const LIFETIME = { success: 5000, info: 6000, action: 10000 };
 
 export function ToastProvider({ children }: { children: ReactNode }) {
+  const { t } = useTranslation('shell');
   const [toasts, setToasts] = useState<Toast[]>([]);
   const nextId = useRef(1);
   const timers = useRef(new Map<number, number>());
@@ -46,30 +48,30 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     <ToastContext.Provider value={show}>
       {children}
       <div className="toasts" aria-live="polite">
-        {toasts.map((t) => (
+        {toasts.map((item) => (
           <div
-            key={t.id}
-            className={`toast ${t.kind}`}
-            role={t.kind === 'error' ? 'alert' : 'status'}
-            onMouseEnter={() => pause(t.id)}
-            onFocus={() => pause(t.id)}
-            onMouseLeave={() => schedule(t)}
+            key={item.id}
+            className={`toast ${item.kind}`}
+            role={item.kind === 'error' ? 'alert' : 'status'}
+            onMouseEnter={() => pause(item.id)}
+            onFocus={() => pause(item.id)}
+            onMouseLeave={() => schedule(item)}
           >
-            {ICON[t.kind]}
-            <span>{t.text}</span>
-            {t.action && (
+            {ICON[item.kind]}
+            <span>{item.text}</span>
+            {item.action && (
               <button
                 type="button"
                 className="toast-action"
                 onClick={() => {
-                  dismiss(t.id);
-                  t.action!.run();
+                  dismiss(item.id);
+                  item.action!.run();
                 }}
               >
-                {t.action.label}
+                {item.action.label}
               </button>
             )}
-            <button type="button" className="icon-btn" aria-label="Dismiss message" onClick={() => dismiss(t.id)}>{Icon.x}</button>
+            <button type="button" className="icon-btn" aria-label={t('toasts.dismiss')} onClick={() => dismiss(item.id)}>{Icon.x}</button>
           </div>
         ))}
       </div>

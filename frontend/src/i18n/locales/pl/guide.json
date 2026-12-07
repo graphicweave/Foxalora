@@ -1,0 +1,37 @@
+{
+  "stepCount": "Krok {{n}} z {{total}}",
+  "skipTour": "Pomiń przewodnik",
+  "showMeAround": "Oprowadź mnie",
+  "next": "Dalej",
+  "start": "Zacznij korzystać z aplikacji Mintmail",
+  "steps": {
+    "welcome": {
+      "title": "Witamy w Mintmail",
+      "body": "Ten krótki przewodnik pokaże Ci aplikację. Zajmie to około minuty. Możesz go pominąć i otworzyć ponownie z menu Pomoc."
+    },
+    "compose": {
+      "title": "Napisz wiadomość",
+      "body": "Naciśnij Utwórz, aby rozpocząć nową wiadomość. Jeśli zamkniesz ją przed wysłaniem, zostanie bezpiecznie zachowana w Wersjach roboczych."
+    },
+    "folders": {
+      "title": "Twoje foldery",
+      "body": "Nowa poczta trafia do Odebranych. Poniżej znajdują się Wysłane, Wersje robocze, Spam i Kosz. Liczba pokazuje, ile wiadomości jest nieprzeczytanych."
+    },
+    "search": {
+      "title": "Znajdź wiadomość",
+      "body": "Wpisz nazwę, adres lub słowa z tematu, a następnie naciśnij Enter."
+    },
+    "toolbar": {
+      "title": "Odpowiadaj, przekazuj dalej lub usuwaj",
+      "body": "Otwórz wiadomość, a następnie użyj tych przycisków. Wskaż dowolny przycisk lub przejdź do niego klawiszem Tab, aby zobaczyć, co robi."
+    },
+    "contacts": {
+      "title": "Osoby, do których piszesz",
+      "body": "Tutaj przechowujesz swoje kontakty. Gdy wpiszesz nazwę w polu Do, Mintmail podpowie Ci adres."
+    },
+    "settings": {
+      "title": "Dostosuj do siebie",
+      "body": "Dodaj swoje imię i nazwisko oraz podpis, przełącz na tryb ciemny i nie tylko."
+    }
+  }
+}

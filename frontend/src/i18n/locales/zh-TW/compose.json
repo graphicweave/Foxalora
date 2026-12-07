@@ -1,0 +1,151 @@
+{
+  "title": "新郵件",
+  "status": {
+    "saved": "已儲存至草稿",
+    "failed": "未儲存"
+  },
+  "closeButton": {
+    "label": "關閉（郵件已儲存至草稿）",
+    "tip": "關閉。郵件會保留在草稿中。"
+  },
+  "fields": {
+    "to": "收件者",
+    "cc": "副本",
+    "bcc": "密件副本",
+    "subject": "主旨",
+    "ccTip": "新增應收到副本的人",
+    "bccTip": "新增收到隱藏副本的人"
+  },
+  "size": {
+    "mb": "{{n}} MB",
+    "kb": "{{n}} KB"
+  },
+  "attach": {
+    "button": "附加檔案（每個最大 {{max}}）",
+    "listLabel": "已附加的檔案",
+    "remove": "移除 {{name}}",
+    "limitCount": "一封郵件最多可附加 {{max}} 個檔案。",
+    "fileTooBig": "「{{name}}」為 {{size}}。每個檔案最大為 {{max}}。",
+    "totalTooBig": "附件總大小最大為 {{max}}。"
+  },
+  "insertDate": {
+    "label": "插入今天的日期",
+    "icon": "日期"
+  },
+  "draft": {
+    "keepWriting": "繼續撰寫",
+    "filesNotSaved": {
+      "title": "附加的檔案不會隨草稿儲存",
+      "message": "您的文字已儲存至草稿，但附加的檔案尚未包含在內。繼續撰寫時請重新附加。"
+    },
+    "savedToast": "已儲存至草稿。之後可開啟草稿資料夾完成這封郵件。",
+    "saveFailed": {
+      "title": "無法儲存草稿",
+      "message": "{{error}} 如果現在關閉，這封郵件將會遺失。",
+      "closeAnyway": "直接關閉，不儲存"
+    },
+    "discard": {
+      "title": "要捨棄這封郵件嗎？",
+      "messageSaved": "已儲存的草稿也會一併刪除。這項操作無法復原。",
+      "messageNew": "您已撰寫的內容將會遺失。這項操作無法復原。",
+      "confirm": "捨棄"
+    },
+    "discardedToast": "已捨棄郵件。"
+  },
+  "errors": {
+    "noRecipient": "請在「收件者」欄位中新增至少一位收件者。"
+  },
+  "editor": {
+    "placeholder": "撰寫郵件",
+    "bodyLabel": "郵件內文",
+    "showQuoted": "顯示引用文字",
+    "hideQuoted": "隱藏引用文字",
+    "formattingOptions": "格式選項",
+    "messageActions": "郵件動作",
+    "send": "傳送",
+    "sending": "傳送中…",
+    "insertLink": "插入連結",
+    "insertPhoto": "插入相片",
+    "insertTable": "插入表格",
+    "tableOption": "{{cols}} × {{rows}}，含標題列",
+    "insertSignature": "插入簽名檔",
+    "noSignature": "無簽名檔",
+    "textDirection": "文字方向",
+    "dirAuto": "自動",
+    "dirLtr": "由左至右",
+    "dirRtl": "由右至左",
+    "discardDraft": "捨棄草稿"
+  },
+  "toolbar": {
+    "undo": "復原",
+    "redo": "重做",
+    "bold": "粗體",
+    "italic": "斜體",
+    "underline": "底線",
+    "strike": "刪除線",
+    "orderedList": "編號清單",
+    "bulletList": "項目符號清單",
+    "outdent": "減少縮排",
+    "indent": "增加縮排",
+    "quote": "引用",
+    "clear": "清除格式",
+    "link": "插入連結",
+    "font": "字型",
+    "fontSize": "大小",
+    "color": "文字顏色",
+    "align": "對齊",
+    "alignLeft": "靠左對齊",
+    "alignCenter": "置中對齊",
+    "alignRight": "靠右對齊",
+    "justify": "左右對齊",
+    "shortcutHint": "{{label}}（{{shortcut}}）",
+    "backgroundColour": "背景顏色",
+    "textColour": "文字顏色",
+    "swatch": "{{name}} {{color}}",
+    "reset": "重設",
+    "fontSans": "無襯線字型",
+    "fontSerif": "襯線字型",
+    "fontFixed": "等寬字型",
+    "sizeSmall": "小",
+    "sizeNormal": "一般",
+    "sizeLarge": "大",
+    "sizeHuge": "特大"
+  },
+  "bubble": {
+    "selectedText": "選取的文字",
+    "link": "連結",
+    "change": "變更",
+    "linkMismatch": "顯示的文字與這個連結實際前往的地址不同。",
+    "table": "表格",
+    "rowAbove": "在上方插入列",
+    "rowBelow": "在下方插入列",
+    "columnLeft": "在左側插入欄",
+    "columnRight": "在右側插入欄",
+    "headerRow": "標題列",
+    "deleteRow": "刪除列",
+    "deleteColumn": "刪除欄",
+    "deleteTable": "刪除表格",
+    "image": "圖片",
+    "imageSmall": "小",
+    "imageBestFit": "最適大小",
+    "imageOriginal": "原始大小",
+    "removeImage": "移除圖片"
+  },
+  "insert": {
+    "label": "插入",
+    "table": "表格",
+    "image": "圖片",
+    "divider": "分隔線"
+  },
+  "linkDialog": {
+    "editTitle": "編輯連結",
+    "insertTitle": "插入連結",
+    "textLabel": "顯示文字",
+    "addressLabel": "網址或電子郵件地址",
+    "addressPlaceholder": "https://example.com 或 name@example.com",
+    "invalid": "請輸入網址（https://…）或電子郵件地址。",
+    "test": "測試這個連結",
+    "removeLink": "移除連結",
+    "ok": "確定"
+  }
+}

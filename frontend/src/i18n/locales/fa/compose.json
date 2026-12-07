@@ -1,0 +1,151 @@
+{
+  "title": "پیام جدید",
+  "status": {
+    "saved": "در پیش‌نویس‌ها ذخیره شد",
+    "failed": "ذخیره نشد"
+  },
+  "closeButton": {
+    "label": "بستن (پیام شما در پیش‌نویس‌ها ذخیره می‌شود)",
+    "tip": "بستن. پیام شما در پیش‌نویس‌ها نگه داشته می‌شود."
+  },
+  "fields": {
+    "to": "به",
+    "cc": "رونوشت",
+    "bcc": "رونوشت پنهان",
+    "subject": "موضوع",
+    "ccTip": "افزودن افرادی که باید رونوشتی دریافت کنند",
+    "bccTip": "افزودن افرادی که رونوشت پنهان دریافت می‌کنند"
+  },
+  "size": {
+    "mb": "‎{{n}} MB‎",
+    "kb": "‎{{n}} KB‎"
+  },
+  "attach": {
+    "button": "پیوست کردن فایل (هرکدام حداکثر {{max}})",
+    "listLabel": "فایل‌های پیوست‌شده",
+    "remove": "برداشتن {{name}}",
+    "limitCount": "هر پیام می‌تواند حداکثر {{max}} فایل پیوست داشته باشد.",
+    "fileTooBig": "حجم «{{name}}» {{size}} است. هر فایل می‌تواند حداکثر {{max}} باشد.",
+    "totalTooBig": "مجموع پیوست‌ها می‌تواند حداکثر {{max}} باشد."
+  },
+  "insertDate": {
+    "label": "درج تاریخ امروز",
+    "icon": "تاریخ"
+  },
+  "draft": {
+    "keepWriting": "ادامه نوشتن",
+    "filesNotSaved": {
+      "title": "فایل‌های پیوست با پیش‌نویس ذخیره نمی‌شوند",
+      "message": "متن شما در پیش‌نویس‌ها ذخیره می‌شود، اما فایل‌های پیوست هنوز همراه آن نیستند. هنگام ادامه، دوباره آن‌ها را پیوست کنید."
+    },
+    "savedToast": "در پیش‌نویس‌ها ذخیره شد. برای تکمیل آن، بعداً پوشه پیش‌نویس‌ها را باز کنید.",
+    "saveFailed": {
+      "title": "پیش‌نویس ذخیره نشد",
+      "message": "{{error}} اگر اکنون ببندید، این پیام از دست می‌رود.",
+      "closeAnyway": "بستن بدون ذخیره"
+    },
+    "discard": {
+      "title": "از این پیام صرف‌نظر شود؟",
+      "messageSaved": "پیش‌نویس ذخیره‌شده هم حذف می‌شود. این کار قابل بازگشت نیست.",
+      "messageNew": "آنچه نوشته‌اید از بین می‌رود. این کار قابل بازگشت نیست.",
+      "confirm": "صرف‌نظر"
+    },
+    "discardedToast": "از پیام صرف‌نظر شد."
+  },
+  "errors": {
+    "noRecipient": "دست‌کم یک گیرنده در قسمت «به» اضافه کنید."
+  },
+  "editor": {
+    "placeholder": "نوشتن ایمیل",
+    "bodyLabel": "متن پیام",
+    "showQuoted": "نمایش متن نقل‌قول‌شده",
+    "hideQuoted": "پنهان کردن متن نقل‌قول‌شده",
+    "formattingOptions": "گزینه‌های قالب‌بندی",
+    "messageActions": "کارهای پیام",
+    "send": "ارسال",
+    "sending": "در حال ارسال…",
+    "insertLink": "درج پیوند",
+    "insertPhoto": "درج عکس",
+    "insertTable": "درج جدول",
+    "tableOption": "‎{{cols}} × {{rows}}‎ با ردیف عنوان",
+    "insertSignature": "درج امضا",
+    "noSignature": "بدون امضا",
+    "textDirection": "جهت متن",
+    "dirAuto": "خودکار",
+    "dirLtr": "چپ به راست",
+    "dirRtl": "راست به چپ",
+    "discardDraft": "صرف‌نظر از پیش‌نویس"
+  },
+  "toolbar": {
+    "undo": "واگرد",
+    "redo": "ازنو",
+    "bold": "پررنگ",
+    "italic": "مورب",
+    "underline": "زیرخط‌دار",
+    "strike": "خط‌خورده",
+    "orderedList": "فهرست شماره‌دار",
+    "bulletList": "فهرست گلوله‌دار",
+    "outdent": "کاهش تورفتگی",
+    "indent": "افزایش تورفتگی",
+    "quote": "نقل‌قول",
+    "clear": "حذف قالب‌بندی",
+    "link": "درج پیوند",
+    "font": "قلم",
+    "fontSize": "اندازه",
+    "color": "رنگ متن",
+    "align": "تراز",
+    "alignLeft": "تراز چپ",
+    "alignCenter": "تراز وسط",
+    "alignRight": "تراز راست",
+    "justify": "تراز دوطرفه",
+    "shortcutHint": "{{label}} ({{shortcut}})",
+    "backgroundColour": "رنگ پس‌زمینه",
+    "textColour": "رنگ متن",
+    "swatch": "{{name}} {{color}}",
+    "reset": "بازنشانی",
+    "fontSans": "Sans Serif",
+    "fontSerif": "Serif",
+    "fontFixed": "پهنای ثابت",
+    "sizeSmall": "کوچک",
+    "sizeNormal": "معمولی",
+    "sizeLarge": "بزرگ",
+    "sizeHuge": "خیلی بزرگ"
+  },
+  "bubble": {
+    "selectedText": "متن انتخاب‌شده",
+    "link": "پیوند",
+    "change": "تغییر",
+    "linkMismatch": "متن نمایش‌داده‌شده نشانی‌ای متفاوت از مقصد واقعی این پیوند را نشان می‌دهد.",
+    "table": "جدول",
+    "rowAbove": "ردیف در بالا",
+    "rowBelow": "ردیف در پایین",
+    "columnLeft": "ستون در چپ",
+    "columnRight": "ستون در راست",
+    "headerRow": "ردیف عنوان",
+    "deleteRow": "حذف ردیف",
+    "deleteColumn": "حذف ستون",
+    "deleteTable": "حذف جدول",
+    "image": "تصویر",
+    "imageSmall": "کوچک",
+    "imageBestFit": "بهترین اندازه",
+    "imageOriginal": "اندازه اصلی",
+    "removeImage": "حذف تصویر"
+  },
+  "insert": {
+    "label": "درج",
+    "table": "جدول",
+    "image": "تصویر",
+    "divider": "جداکننده"
+  },
+  "linkDialog": {
+    "editTitle": "ویرایش پیوند",
+    "insertTitle": "درج پیوند",
+    "textLabel": "متن نمایشی",
+    "addressLabel": "نشانی وب یا نشانی ایمیل",
+    "addressPlaceholder": "‎https://example.com‎ یا ‎name@example.com‎",
+    "invalid": "یک نشانی وب (‎https://…‎) یا یک نشانی ایمیل وارد کنید.",
+    "test": "آزمایش این پیوند",
+    "removeLink": "حذف پیوند",
+    "ok": "تأیید"
+  }
+}

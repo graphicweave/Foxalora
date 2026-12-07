@@ -1,0 +1,125 @@
+{
+  "nav": {
+    "title": "Impostazioni",
+    "sections": "Sezioni delle impostazioni",
+    "back": "Torna alle impostazioni",
+    "about": "Informazioni su $t(common:appName)"
+  },
+  "sections": {
+    "general": { "label": "Generali", "hint": "Il tuo nome e il fuso orario" },
+    "appearance": { "label": "Aspetto", "hint": "Tema e densità dell'elenco" },
+    "signatures": { "label": "Firme", "hint": "Aggiunte ai messaggi che scrivi" }
+  },
+  "general": {
+    "name": {
+      "title": "Nome visualizzato",
+      "hint": "Mostrato accanto al tuo indirizzo alle persone a cui scrivi.",
+      "placeholder": "Il tuo nome",
+      "invalid": "Evita < > e \" in modo che il nome non possa sembrare un altro indirizzo.",
+      "saved": "Nome visualizzato salvato.",
+      "recipientsSee": "I destinatari vedono:"
+    },
+    "language": {
+      "title": "Lingua",
+      "hint": "La lingua di pulsanti, menu e messaggi. Le tue email non vengono mai tradotte.",
+      "saved": "Lingua salvata."
+    },
+    "timeZone": {
+      "title": "Fuso orario",
+      "hint": "Usato per le date e gli orari mostrati nella tua posta.",
+      "saved": "Fuso orario salvato.",
+      "automatic": "Automatico (questo dispositivo: {{zone}})"
+    },
+    "suggestions": {
+      "title": "Suggerimenti di indirizzi",
+      "hint": "Mentre digiti un destinatario, Mintmail suggerisce i tuoi contatti e gli indirizzi a cui hai già scritto. Viene conservato solo l'indirizzo, mai il messaggio.",
+      "remember": "Ricorda gli indirizzi a cui scrivo",
+      "enabled": "Gli indirizzi a cui scrivi verranno suggeriti.",
+      "disabled": "I nuovi indirizzi non verranno ricordati.",
+      "clear": "Cancella la cronologia degli indirizzi",
+      "clearTitle": "Cancellare la cronologia degli indirizzi?",
+      "clearMessage": "Gli indirizzi a cui hai scritto non verranno più suggeriti. I tuoi contatti vengono conservati.",
+      "clearConfirm": "Cancella cronologia",
+      "cleared": "Cronologia degli indirizzi cancellata."
+    },
+    "guide": {
+      "title": "Per iniziare",
+      "hint": "Un breve tour delle parti principali di $t(common:appName).",
+      "show": "Mostra di nuovo la guida di benvenuto"
+    },
+    "reset": {
+      "title": "Ripristina impostazioni",
+      "hint": "Riporta nome, fuso orario, tema e densità ai valori predefiniti. Firme e contatti vengono conservati.",
+      "confirmTitle": "Ripristinare le impostazioni?",
+      "confirmMessage": "Nome, fuso orario, tema, densità e impostazioni dei suggerimenti tornano ai valori predefiniti. Contatti e firme vengono conservati.",
+      "confirmLabel": "Ripristina impostazioni",
+      "done": "Impostazioni ripristinate.",
+      "button": "Ripristina valori predefiniti"
+    }
+  },
+  "appearance": {
+    "theme": {
+      "title": "Tema",
+      "saved": "Tema salvato.",
+      "system": "Sistema",
+      "systemHint": "Segue il dispositivo",
+      "light": "Chiaro",
+      "lightHint": "Sfondo chiaro",
+      "dark": "Scuro",
+      "darkHint": "Sfondo scuro"
+    },
+    "density": {
+      "title": "Densità dell'elenco messaggi",
+      "label": "Densità",
+      "saved": "Densità salvata.",
+      "comfortable": "Comoda",
+      "comfortableHint": "Immagini dei mittenti e più spazio",
+      "compact": "Compatta",
+      "compactHint": "Più messaggi sullo schermo"
+    }
+  },
+  "signatures": {
+    "title": "Le tue firme",
+    "hint": "La firma predefinita viene aggiunta ai nuovi messaggi, alle risposte e agli inoltri. Puoi cambiarla o rimuoverla mentre scrivi.",
+    "new": "Nuova firma",
+    "empty": "Ancora nessuna firma",
+    "default": "Predefinita",
+    "defaultName": "Predefinita",
+    "emptyPreview": "(vuota)",
+    "images_one": "{{count}} immagine",
+    "images_other": "{{count}} immagini",
+    "makeDefault": "Imposta come predefinita",
+    "madeDefault": "“{{name}}” è ora la firma predefinita.",
+    "deleteTitle": "Eliminare la firma “{{name}}”?",
+    "deleteMessage": "I messaggi già inviati non vengono modificati.",
+    "deleteConfirm": "Elimina firma",
+    "deleted": "Firma eliminata.",
+    "form": {
+      "newTitle": "Nuova firma",
+      "editTitle": "Modifica firma",
+      "name": "Nome",
+      "namePlaceholder": "Ad esempio: Lavoro",
+      "signature": "Firma",
+      "contentHint": "Testo, formattazione, link e fino a 3 immagini come il tuo logo (PNG, JPEG o GIF, 64 KB ciascuna). Le immagini vengono inviate con ogni messaggio, quindi vengono mostrate senza caricare nulla da internet.",
+      "makeDefault": "Aggiungi questa firma ai nuovi messaggi",
+      "nameRequired": "Assegna un nome alla firma.",
+      "saved": "Firma salvata.",
+      "save": "Salva firma"
+    }
+  },
+  "editor": {
+    "placeholder": "Il tuo nome, ruolo, numero di telefono…",
+    "label": "Firma",
+    "toolbarLabel": "Formattazione della firma",
+    "addImage": "Aggiungi un'immagine, ad esempio il tuo logo (PNG, JPEG o GIF, fino a {{max}} KB)",
+    "imageType": "Usa un'immagine PNG, JPEG o GIF. Gli altri formati non vengono mostrati in tutte le app di posta.",
+    "imageTooBig": "Questa immagine è di {{size}} KB. Le immagini della firma possono essere al massimo di {{max}} KB. Prova una versione più piccola del logo.",
+    "imageCount_one": "Una firma può avere al massimo {{count}} immagine.",
+    "imageCount_other": "Una firma può avere al massimo {{count}} immagini."
+  },
+  "about": {
+    "version": "Versione 0.1 (prototipo)",
+    "privacy": "La tua posta rimane sul server del tuo provider di hosting. Mintmail la legge quando la apri e non ne conserva una copia.",
+    "licence": "Software libero con licenza GNU General Public License v3 o successiva, con un'eccezione per skin e plugin."
+  }
+}

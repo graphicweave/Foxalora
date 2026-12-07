@@ -1,0 +1,151 @@
+{
+  "title": "Nuovo messaggio",
+  "status": {
+    "saved": "Salvato in Bozze",
+    "failed": "Non salvato"
+  },
+  "closeButton": {
+    "label": "Chiudi (il messaggio è salvato in Bozze)",
+    "tip": "Chiudi. Il messaggio rimane in Bozze."
+  },
+  "fields": {
+    "to": "A",
+    "cc": "Cc",
+    "bcc": "Ccn",
+    "subject": "Oggetto",
+    "ccTip": "Aggiungi persone che devono ricevere una copia",
+    "bccTip": "Aggiungi persone che ricevono una copia nascosta"
+  },
+  "size": {
+    "mb": "{{n}} MB",
+    "kb": "{{n}} KB"
+  },
+  "attach": {
+    "button": "Allega file (fino a {{max}} ciascuno)",
+    "listLabel": "File allegati",
+    "remove": "Rimuovi {{name}}",
+    "limitCount": "Un messaggio può avere al massimo {{max}} file allegati.",
+    "fileTooBig": "“{{name}}” è di {{size}}. I file possono essere al massimo di {{max}} ciascuno.",
+    "totalTooBig": "Gli allegati possono essere al massimo di {{max}} in totale."
+  },
+  "insertDate": {
+    "label": "Inserisci la data di oggi",
+    "icon": "Data"
+  },
+  "draft": {
+    "keepWriting": "Continua a scrivere",
+    "filesNotSaved": {
+      "title": "I file allegati non vengono salvati con le bozze",
+      "message": "Il testo è salvato in Bozze, ma i file allegati non sono ancora inclusi. Allegali di nuovo quando riprendi."
+    },
+    "savedToast": "Salvato in Bozze. Apri la cartella Bozze per completarlo più tardi.",
+    "saveFailed": {
+      "title": "Impossibile salvare la bozza",
+      "message": "{{error}} Se chiudi ora, questo messaggio andrà perso.",
+      "closeAnyway": "Chiudi senza salvare"
+    },
+    "discard": {
+      "title": "Eliminare questo messaggio?",
+      "messageSaved": "Verrà eliminata anche la bozza salvata. Questa operazione non può essere annullata.",
+      "messageNew": "Quello che hai scritto andrà perso. Questa operazione non può essere annullata.",
+      "confirm": "Elimina"
+    },
+    "discardedToast": "Messaggio eliminato."
+  },
+  "errors": {
+    "noRecipient": "Aggiungi almeno un destinatario nel campo A."
+  },
+  "editor": {
+    "placeholder": "Scrivi email",
+    "bodyLabel": "Corpo del messaggio",
+    "showQuoted": "Mostra testo citato",
+    "hideQuoted": "Nascondi testo citato",
+    "formattingOptions": "Opzioni di formattazione",
+    "messageActions": "Azioni sul messaggio",
+    "send": "Invia",
+    "sending": "Invio…",
+    "insertLink": "Inserisci link",
+    "insertPhoto": "Inserisci foto",
+    "insertTable": "Inserisci tabella",
+    "tableOption": "{{cols}} × {{rows}} con riga di intestazione",
+    "insertSignature": "Inserisci firma",
+    "noSignature": "Nessuna firma",
+    "textDirection": "Direzione del testo",
+    "dirAuto": "Automatica",
+    "dirLtr": "Da sinistra a destra",
+    "dirRtl": "Da destra a sinistra",
+    "discardDraft": "Elimina bozza"
+  },
+  "toolbar": {
+    "undo": "Annulla",
+    "redo": "Ripeti",
+    "bold": "Grassetto",
+    "italic": "Corsivo",
+    "underline": "Sottolineato",
+    "strike": "Barrato",
+    "orderedList": "Elenco numerato",
+    "bulletList": "Elenco puntato",
+    "outdent": "Riduci rientro",
+    "indent": "Aumenta rientro",
+    "quote": "Citazione",
+    "clear": "Rimuovi formattazione",
+    "link": "Inserisci link",
+    "font": "Carattere",
+    "fontSize": "Dimensione",
+    "color": "Colore del testo",
+    "align": "Allinea",
+    "alignLeft": "Allinea a sinistra",
+    "alignCenter": "Allinea al centro",
+    "alignRight": "Allinea a destra",
+    "justify": "Giustifica",
+    "shortcutHint": "{{label}} ({{shortcut}})",
+    "backgroundColour": "Colore di sfondo",
+    "textColour": "Colore del testo",
+    "swatch": "{{name}} {{color}}",
+    "reset": "Reimposta",
+    "fontSans": "Sans Serif",
+    "fontSerif": "Serif",
+    "fontFixed": "Larghezza fissa",
+    "sizeSmall": "Piccolo",
+    "sizeNormal": "Normale",
+    "sizeLarge": "Grande",
+    "sizeHuge": "Molto grande"
+  },
+  "bubble": {
+    "selectedText": "Testo selezionato",
+    "link": "Link",
+    "change": "Modifica",
+    "linkMismatch": "Il testo mostra un indirizzo diverso da quello a cui porta questo link.",
+    "table": "Tabella",
+    "rowAbove": "Riga sopra",
+    "rowBelow": "Riga sotto",
+    "columnLeft": "Colonna a sinistra",
+    "columnRight": "Colonna a destra",
+    "headerRow": "Riga di intestazione",
+    "deleteRow": "Elimina riga",
+    "deleteColumn": "Elimina colonna",
+    "deleteTable": "Elimina tabella",
+    "image": "Immagine",
+    "imageSmall": "Piccola",
+    "imageBestFit": "Adatta",
+    "imageOriginal": "Dimensioni originali",
+    "removeImage": "Rimuovi immagine"
+  },
+  "insert": {
+    "label": "Inserisci",
+    "table": "Tabella",
+    "image": "Immagine",
+    "divider": "Separatore"
+  },
+  "linkDialog": {
+    "editTitle": "Modifica link",
+    "insertTitle": "Inserisci link",
+    "textLabel": "Testo da visualizzare",
+    "addressLabel": "Indirizzo web o indirizzo email",
+    "addressPlaceholder": "https://example.com o name@example.com",
+    "invalid": "Inserisci un indirizzo web (https://…) o un indirizzo email.",
+    "test": "Prova questo link",
+    "removeLink": "Rimuovi link",
+    "ok": "OK"
+  }
+}

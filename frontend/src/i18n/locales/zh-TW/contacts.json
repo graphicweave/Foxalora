@@ -1,0 +1,131 @@
+{
+  "noName": "（未命名）",
+  "labels": {
+    "email": "電子郵件",
+    "work": "公司",
+    "home": "住家",
+    "other": "其他"
+  },
+  "list": {
+    "title": "聯絡人",
+    "search": "搜尋聯絡人",
+    "newContact": "新增聯絡人",
+    "foundFor_other": "找到 {{count}} 筆「{{query}}」的結果",
+    "inGroup_other": "「{{name}}」中有 {{count}} 位",
+    "count_other": "{{count}} 位聯絡人",
+    "import": "匯入聯絡人",
+    "importTip": "匯入聯絡人（vCard 或 CSV）",
+    "exportAll": "匯出所有聯絡人",
+    "exportAllTip": "匯出所有聯絡人（vCard）",
+    "pageOf": "第 {{page}} 頁，共 {{pages}} 頁"
+  },
+  "groups": {
+    "toolbar": "群組",
+    "all": "全部",
+    "new": "新增群組",
+    "writeTo": "寫信給「{{name}}」中的所有人",
+    "writeTip": "寫信給這個群組",
+    "rename": "重新命名「{{name}}」",
+    "renameTip": "重新命名群組",
+    "delete": "刪除「{{name}}」",
+    "deleteTip": "刪除群組",
+    "noEmails": "這個群組中沒有任何聯絡人有電子郵件地址。",
+    "deleteTitle": "要刪除群組「{{name}}」嗎？",
+    "deleteMessage": "群組中的聯絡人會保留，只會移除群組本身。",
+    "deleteConfirm": "刪除群組",
+    "deleted": "已刪除群組。",
+    "renamed": "已重新命名群組。",
+    "created": "已建立群組。"
+  },
+  "empty": {
+    "noMatch": "沒有符合搜尋條件的聯絡人",
+    "noneInGroup": "這個群組中沒有聯絡人",
+    "none": "尚無聯絡人",
+    "groupHint": "開啟聯絡人並使用「群組」按鈕，即可將聯絡人加入這裡。",
+    "add": "新增聯絡人",
+    "import": "匯入檔案"
+  },
+  "detail": {
+    "region": "聯絡人詳細資料",
+    "toolbar": "聯絡人動作",
+    "back": "返回聯絡人",
+    "write": "寫信",
+    "groups": "群組",
+    "groupsTip": "將這位聯絡人加入群組或從群組中移除",
+    "newGroup": "新增群組…",
+    "export": "匯出",
+    "exportTip": "匯出為 vCard",
+    "placeholder": "選取聯絡人，或新增聯絡人",
+    "deleteTitle": "要刪除 {{name}} 嗎？",
+    "deleteMessage": "這位聯絡人會從您的通訊錄中移除，您的電子郵件不受影響。",
+    "deleteConfirm": "刪除聯絡人",
+    "deleted": "已刪除聯絡人。",
+    "saved": "已儲存聯絡人。",
+    "added": "已新增聯絡人。"
+  },
+  "card": {
+    "groups": "群組",
+    "write": "寫信",
+    "phone": "電話",
+    "company": "公司"
+  },
+  "form": {
+    "editTitle": "編輯聯絡人",
+    "newTitle": "新增聯絡人",
+    "name": "姓名",
+    "emails": "電子郵件地址",
+    "typeOfAddress": "地址 {{n}} 的類型",
+    "emailAddress": "電子郵件地址 {{n}}",
+    "removeAddress": "移除地址 {{n}}",
+    "addAddress": "新增另一個地址",
+    "phone": "電話",
+    "company": "公司",
+    "validation": "請輸入姓名或電子郵件地址。"
+  },
+  "groupDialog": {
+    "renameTitle": "重新命名群組",
+    "newTitle": "新增群組",
+    "name": "群組名稱",
+    "placeholder": "家人、團隊、讀書會…",
+    "create": "建立"
+  },
+  "import": {
+    "title": "匯入聯絡人",
+    "resultImported": "已匯入 <strong>{{imported}}</strong> 筆。",
+    "resultImportedSkipped": "已匯入 <strong>{{imported}}</strong> 筆，略過 <strong>{{skipped}}</strong> 筆（地址已在您的聯絡人中）。",
+    "errorsCount_other": "{{count}} 筆無法匯入：",
+    "done": "完成",
+    "mapIntro": "請選擇每個欄位要匯入成什麼。至少需要一個姓名或電子郵件欄位。",
+    "firstRowHeader": "第一列是欄位名稱",
+    "columnMapping": "欄位對應",
+    "columnN": "第 {{n}} 欄",
+    "example": "例如：{{value}}",
+    "importAs": "將「{{column}}」匯入為",
+    "importing": "匯入中…",
+    "import": "匯入",
+    "continue": "繼續",
+    "fileIntro": "請選擇從 Outlook、Gmail、Apple Contacts 或其他網頁郵件匯出的 vCard 檔案（.vcf），或每列一位聯絡人的 CSV 檔案（.csv）。",
+    "fileLabel": "vCard 或 CSV 檔案",
+    "duplicatesLegend": "如果地址已在您的聯絡人中",
+    "duplicatesSkip": "略過該聯絡人",
+    "duplicatesAdd": "仍然新增",
+    "tooLarge": "檔案超過 2 MB。",
+    "unreadable": "無法讀取檔案。請重新選擇。",
+    "emptyFile": "檔案是空的。",
+    "toastImported_other": "已匯入 {{count}} 位聯絡人。",
+    "fields": {
+      "ignore": "不匯入",
+      "name": "全名",
+      "firstName": "名字",
+      "lastName": "姓氏",
+      "email": "電子郵件地址",
+      "phone": "電話",
+      "company": "公司"
+    }
+  },
+  "suggestions": {
+    "listLabel": "{{field}}建議",
+    "recent": "最近",
+    "recentTip": "您之前曾寫信給這個地址"
+  }
+}

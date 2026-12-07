@@ -1,0 +1,44 @@
+{
+  "rail": {
+    "skipToMain": "Chuyển đến nội dung chính",
+    "mainNav": "Chính",
+    "goToInbox": "Đi tới hộp thư đến của bạn",
+    "compose": "Soạn thư",
+    "composeTip": "Viết email mới",
+    "mail": "Thư",
+    "mailTip": "Hộp thư đến và các thư mục của bạn",
+    "contacts": "Danh bạ",
+    "contactsTip": "Những người bạn gửi thư",
+    "settings": "Cài đặt",
+    "settingsTip": "Tên, chữ ký, chủ đề và nhiều mục khác",
+    "help": "Trợ giúp",
+    "helpTip": "Xem hướng dẫn nhanh về Mintmail",
+    "lightMode": "Chế độ sáng",
+    "lightModeTip": "Chuyển sang nền sáng",
+    "darkMode": "Chế độ tối",
+    "darkModeTip": "Chuyển sang nền tối, dễ chịu cho mắt vào ban đêm",
+    "about": "Giới thiệu",
+    "aboutTip": "Phiên bản, giấy phép và quyền riêng tư",
+    "signOut": "Đăng xuất",
+    "signOutTip": "Đăng xuất khỏi hộp thư của bạn trên thiết bị này"
+  },
+  "send": {
+    "sent": "Đã gửi thư.",
+    "sentCopyFailed": "Đã gửi thư, nhưng không thể lưu bản sao vào Đã gửi.",
+    "sentNoSentFolder": "Đã gửi thư. Máy chủ thư của bạn không có thư mục Đã gửi nên không có bản sao nào được giữ lại."
+  },
+  "login": {
+    "intro": "Đăng nhập bằng địa chỉ email và mật khẩu của bạn.",
+    "emailLabel": "Địa chỉ email",
+    "passwordLabel": "Mật khẩu",
+    "showPassword": "Hiện mật khẩu",
+    "hidePassword": "Ẩn mật khẩu",
+    "signIn": "Đăng nhập",
+    "signingIn": "Đang đăng nhập…",
+    "forgotPassword": "Quên mật khẩu? Hãy liên hệ nhà cung cấp hosting của bạn.",
+    "failed": "Đăng nhập không thành công"
+  },
+  "toasts": {
+    "dismiss": "Đóng thông báo"
+  }
+}

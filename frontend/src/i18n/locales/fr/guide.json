@@ -1,0 +1,37 @@
+{
+  "stepCount": "Étape {{n}} sur {{total}}",
+  "skipTour": "Ignorer la visite",
+  "showMeAround": "Me faire visiter",
+  "next": "Suivant",
+  "start": "Commencer à utiliser Mintmail",
+  "steps": {
+    "welcome": {
+      "title": "Bienvenue dans Mintmail",
+      "body": "Cette courte visite vous présente l'essentiel. Elle prend environ une minute. Vous pouvez l'ignorer et la rouvrir plus tard depuis l'Aide."
+    },
+    "compose": {
+      "title": "Écrire un e-mail",
+      "body": "Appuyez sur Nouveau message pour commencer un message. Si vous le fermez avant de l'envoyer, il est conservé en lieu sûr dans les brouillons."
+    },
+    "folders": {
+      "title": "Vos dossiers",
+      "body": "Les nouveaux messages arrivent dans la boîte de réception. Messages envoyés, Brouillons, Spam et Corbeille se trouvent en dessous. Un nombre indique combien de messages sont non lus."
+    },
+    "search": {
+      "title": "Retrouver un message",
+      "body": "Saisissez un nom, une adresse ou des mots de l'objet, puis appuyez sur Entrée."
+    },
+    "toolbar": {
+      "title": "Répondre, transférer ou supprimer",
+      "body": "Ouvrez un message, puis utilisez ces boutons. Pointez un bouton, ou atteignez-le avec la touche Tab, pour voir ce qu'il fait."
+    },
+    "contacts": {
+      "title": "Les personnes à qui vous écrivez",
+      "body": "Conservez vos contacts ici. Quand vous saisissez un nom dans le champ À, Mintmail vous suggère l'adresse."
+    },
+    "settings": {
+      "title": "Personnalisez votre messagerie",
+      "body": "Ajoutez votre nom et une signature, passez en mode sombre, et plus encore."
+    }
+  }
+}

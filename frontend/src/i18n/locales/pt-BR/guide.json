@@ -1,0 +1,37 @@
+{
+  "stepCount": "Etapa {{n}} de {{total}}",
+  "skipTour": "Pular tour",
+  "showMeAround": "Fazer o tour",
+  "next": "Avançar",
+  "start": "Começar a usar o Mintmail",
+  "steps": {
+    "welcome": {
+      "title": "Boas-vindas ao Mintmail",
+      "body": "Este tour rápido apresenta o app. Leva cerca de um minuto. Você pode pulá-lo e abri-lo de novo em Ajuda."
+    },
+    "compose": {
+      "title": "Escreva um e-mail",
+      "body": "Clique em Escrever para começar uma nova mensagem. Se você fechar antes de enviar, ela fica guardada em segurança em Rascunhos."
+    },
+    "folders": {
+      "title": "Suas pastas",
+      "body": "E-mails novos chegam na Caixa de entrada. Enviados, Rascunhos, Spam e Lixeira ficam logo abaixo. Um número mostra quantas mensagens estão não lidas."
+    },
+    "search": {
+      "title": "Encontre uma mensagem",
+      "body": "Digite um nome, um endereço ou palavras do assunto e pressione Enter."
+    },
+    "toolbar": {
+      "title": "Responda, encaminhe ou exclua",
+      "body": "Abra uma mensagem e use estes botões. Aponte para qualquer botão, ou vá até ele com a tecla Tab, para ver o que ele faz."
+    },
+    "contacts": {
+      "title": "Pessoas para quem você escreve",
+      "body": "Guarde seus contatos aqui. Quando você digita um nome no campo Para, o Mintmail sugere o endereço para você."
+    },
+    "settings": {
+      "title": "Deixe com a sua cara",
+      "body": "Adicione seu nome e uma assinatura, mude para o modo escuro e muito mais."
+    }
+  }
+}

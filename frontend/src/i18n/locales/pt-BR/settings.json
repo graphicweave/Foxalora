@@ -1,0 +1,125 @@
+{
+  "nav": {
+    "title": "Configurações",
+    "sections": "Seções das configurações",
+    "back": "Voltar às configurações",
+    "about": "Sobre o $t(common:appName)"
+  },
+  "sections": {
+    "general": { "label": "Geral", "hint": "Seu nome e fuso horário" },
+    "appearance": { "label": "Aparência", "hint": "Tema e densidade da lista" },
+    "signatures": { "label": "Assinaturas", "hint": "Adicionadas às mensagens que você escreve" }
+  },
+  "general": {
+    "name": {
+      "title": "Nome de exibição",
+      "hint": "Mostrado às pessoas para quem você escreve, ao lado do seu endereço.",
+      "placeholder": "Seu nome",
+      "invalid": "Não use < > nem \" para que o nome não pareça outro endereço.",
+      "saved": "Nome de exibição salvo.",
+      "recipientsSee": "Os destinatários veem:"
+    },
+    "language": {
+      "title": "Idioma",
+      "hint": "O idioma de botões, menus e mensagens. Seus e-mails nunca são traduzidos.",
+      "saved": "Idioma salvo."
+    },
+    "timeZone": {
+      "title": "Fuso horário",
+      "hint": "Usado nas datas e horas mostradas nos seus e-mails.",
+      "saved": "Fuso horário salvo.",
+      "automatic": "Automático (este dispositivo: {{zone}})"
+    },
+    "suggestions": {
+      "title": "Sugestões de endereços",
+      "hint": "Enquanto você digita um destinatário, o Mintmail sugere seus contatos e os endereços para os quais você já escreveu. Apenas o endereço é guardado, nunca a mensagem.",
+      "remember": "Lembrar os endereços para os quais escrevo",
+      "enabled": "Os endereços para os quais você escreve serão sugeridos.",
+      "disabled": "Endereços novos não serão lembrados.",
+      "clear": "Limpar histórico de endereços",
+      "clearTitle": "Limpar o histórico de endereços?",
+      "clearMessage": "Os endereços para os quais você escreveu não serão mais sugeridos. Seus contatos são mantidos.",
+      "clearConfirm": "Limpar histórico",
+      "cleared": "Histórico de endereços limpo."
+    },
+    "guide": {
+      "title": "Primeiros passos",
+      "hint": "Um tour rápido pelas principais partes do $t(common:appName).",
+      "show": "Mostrar o guia de boas-vindas novamente"
+    },
+    "reset": {
+      "title": "Redefinir configurações",
+      "hint": "Restaura nome, fuso horário, tema e densidade para os padrões. Assinaturas e contatos são mantidos.",
+      "confirmTitle": "Redefinir suas configurações?",
+      "confirmMessage": "Nome, fuso horário, tema, densidade e configurações de sugestões voltam aos padrões. Contatos e assinaturas são mantidos.",
+      "confirmLabel": "Redefinir configurações",
+      "done": "Configurações redefinidas.",
+      "button": "Restaurar padrões"
+    }
+  },
+  "appearance": {
+    "theme": {
+      "title": "Tema",
+      "saved": "Tema salvo.",
+      "system": "Sistema",
+      "systemHint": "Segue o seu dispositivo",
+      "light": "Claro",
+      "lightHint": "Fundo claro",
+      "dark": "Escuro",
+      "darkHint": "Fundo escuro"
+    },
+    "density": {
+      "title": "Densidade da lista de mensagens",
+      "label": "Densidade",
+      "saved": "Densidade salva.",
+      "comfortable": "Confortável",
+      "comfortableHint": "Fotos dos remetentes e mais espaço",
+      "compact": "Compacta",
+      "compactHint": "Mais mensagens na tela"
+    }
+  },
+  "signatures": {
+    "title": "Suas assinaturas",
+    "hint": "A assinatura padrão é adicionada a mensagens novas, respostas e encaminhamentos. Você pode trocá-la ou removê-la enquanto escreve.",
+    "new": "Nova assinatura",
+    "empty": "Nenhuma assinatura ainda",
+    "default": "Padrão",
+    "defaultName": "Padrão",
+    "emptyPreview": "(vazia)",
+    "images_one": "{{count}} imagem",
+    "images_other": "{{count}} imagens",
+    "makeDefault": "Tornar padrão",
+    "madeDefault": "“{{name}}” agora é a padrão.",
+    "deleteTitle": "Excluir a assinatura “{{name}}”?",
+    "deleteMessage": "As mensagens que você já enviou não são alteradas.",
+    "deleteConfirm": "Excluir assinatura",
+    "deleted": "Assinatura excluída.",
+    "form": {
+      "newTitle": "Nova assinatura",
+      "editTitle": "Editar assinatura",
+      "name": "Nome",
+      "namePlaceholder": "Por exemplo: Trabalho",
+      "signature": "Assinatura",
+      "contentHint": "Texto, formatação, links e até 3 imagens, como seu logotipo (PNG, JPEG ou GIF, 64 KB cada). As imagens são enviadas com cada mensagem, então aparecem sem carregar nada da internet.",
+      "makeDefault": "Adicionar esta assinatura a mensagens novas",
+      "nameRequired": "Dê um nome à assinatura.",
+      "saved": "Assinatura salva.",
+      "save": "Salvar assinatura"
+    }
+  },
+  "editor": {
+    "placeholder": "Seu nome, cargo, telefone…",
+    "label": "Assinatura",
+    "toolbarLabel": "Formatação da assinatura",
+    "addImage": "Adicionar uma imagem, como seu logotipo (PNG, JPEG ou GIF, até {{max}} KB)",
+    "imageType": "Use uma imagem PNG, JPEG ou GIF. Outros formatos não aparecem em todos os aplicativos de e-mail.",
+    "imageTooBig": "Esta imagem tem {{size}} KB. Imagens de assinatura podem ter até {{max}} KB. Tente uma versão menor do seu logotipo.",
+    "imageCount_one": "Uma assinatura pode ter até {{count}} imagem.",
+    "imageCount_other": "Uma assinatura pode ter até {{count}} imagens."
+  },
+  "about": {
+    "version": "Versão 0.1 (protótipo)",
+    "privacy": "Seus e-mails ficam no servidor do seu provedor de hospedagem. O Mintmail os lê quando você os abre e não guarda uma cópia.",
+    "licence": "Software livre sob a GNU General Public License v3 ou posterior, com uma exceção para skins e plugins."
+  }
+}

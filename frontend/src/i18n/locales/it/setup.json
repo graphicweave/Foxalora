@@ -1,0 +1,160 @@
+{
+  "tagline": "Configurazione",
+  "continue": "Continua",
+  "steps": {
+    "ariaLabel": "Passaggi della configurazione",
+    "check": "Verifica",
+    "administrator": "Amministratore",
+    "mailServer": "Server di posta",
+    "domains": "Domini",
+    "finish": "Fine"
+  },
+  "closed": {
+    "title": "La configurazione non è disponibile",
+    "body": "La configurazione è già stata completata, oppure questo link non è quello di questo server.",
+    "hint": "Per rivedere il link, esegui <cmd>grep SETUP_TOKEN deploy/.env</cmd> sul server e apri <url>https://{{host}}/setup#token=</url> seguito dal valore.",
+    "goToWebmail": "Vai alla webmail"
+  },
+  "link": {
+    "title": "Apri il tuo link di configurazione",
+    "intro": "L'installer ha stampato un link di configurazione che termina con <c>#token=…</c>. Incollalo qui.",
+    "label": "Link di configurazione",
+    "invalid": "Questo non è un link di configurazione."
+  },
+  "done": {
+    "title": "Mintmail è pronto",
+    "locked": "La configurazione è completa e questa pagina di configurazione è ora bloccata.",
+    "signInIntro": "I tuoi clienti possono accedere con il loro normale indirizzo email e la password su:",
+    "domains": "Domini: {{domains}}",
+    "mailServer": "Server di posta: {{host}}",
+    "administrator": "Amministratore: {{email}}",
+    "adminCliNote": "La console di amministrazione non è ancora pronta. Nel frattempo, aggiungi server e domini sul server con <cmd>./deploy/cli.sh</cmd> (vedi docs/runbooks/install.md).",
+    "openWebmail": "Apri la webmail"
+  },
+  "check": {
+    "title": "Verifica dell'installazione",
+    "intro": "Mintmail verifica che tutto ciò che l'installer ha avviato funzioni correttamente.",
+    "checking": "Verifica in corso…",
+    "statusOk": "OK",
+    "statusWarn": "Avviso",
+    "statusFail": "Problema",
+    "checkAgain": "Verifica di nuovo",
+    "fixAndRetry": "Correggi i problemi segnalati sopra, poi verifica di nuovo."
+  },
+  "admin": {
+    "title": "La tua azienda e l'amministratore",
+    "companyName": "Nome dell'azienda",
+    "companyPlaceholder": "HostCo Ltd",
+    "email": "Email dell'amministratore",
+    "password": "Password",
+    "repeatPassword": "Ripeti la password",
+    "passwordHint": "Almeno 12 caratteri. Una frase breve è facile da ricordare e difficile da indovinare. Questo account serve per la console di amministrazione, non per leggere la posta.",
+    "errors": {
+      "tooShort": "La password deve avere almeno 12 caratteri.",
+      "mismatch": "Le due password non coincidono.",
+      "equalsEmail": "La password non può essere l'indirizzo email."
+    }
+  },
+  "server": {
+    "title": "Il tuo server di posta",
+    "intro": "Il server IMAP e SMTP su cui si trovano le caselle dei tuoi clienti. Mintmail vi si collega; non memorizza la posta.",
+    "imapLabel": "Server IMAP (in entrata)",
+    "securityLabel": "Sicurezza",
+    "imapModes": {
+      "993-tls": "SSL/TLS, porta 993 (consigliata)",
+      "143-starttls": "STARTTLS, porta 143"
+    },
+    "smtpSame": "La posta in uscita (SMTP) usa lo stesso server",
+    "smtpLabel": "Server SMTP (in uscita)",
+    "smtpSecurityLabel": "Sicurezza SMTP",
+    "smtpModes": {
+      "465-tls": "SSL/TLS, porta 465",
+      "587-starttls": "STARTTLS, porta 587 (consigliata)",
+      "25-starttls": "STARTTLS, porta 25"
+    },
+    "advanced": "Avanzate",
+    "allowPrivate": "Il server di posta è su una rete privata (10.x, 192.168.x, stessa macchina)",
+    "savesSent": "Il server salva da sé la posta inviata (Gmail, Microsoft 365)",
+    "test": {
+      "legend": "Prova la connessione",
+      "hint": "Facoltativo: accedi con una casella reale di questo server per provare anche il login. La password viene usata una volta sola e non viene salvata.",
+      "mailbox": "Casella di prova",
+      "password": "La sua password",
+      "run": "Prova la connessione",
+      "running": "Prova in corso…",
+      "targetImap": "IMAP {{host}}:{{port}}",
+      "targetSmtp": "SMTP {{host}}:{{port}}",
+      "okSignedIn": "Connessione sicura e accesso riusciti.",
+      "okCertValid": "Connessione sicura; certificato valido.",
+      "stale": "Le impostazioni sono cambiate dall'ultima prova. Prova di nuovo."
+    },
+    "smtpHint": {
+      "withGuess": "IMAP funziona ma SMTP no su <hl>{{host}}</hl>. Molti provider usano un server diverso per la posta in uscita, ad esempio <hl>{{guess}}</hl>.",
+      "noGuess": "IMAP funziona ma SMTP no su <hl>{{host}}</hl>. Molti provider usano un server diverso per la posta in uscita.",
+      "useGuess": "Usa {{guess}}",
+      "enterDifferent": "Inserisci un altro server SMTP"
+    },
+    "savesSentHint": {
+      "body": "{{name}} salva da sé la posta inviata. Senza questa impostazione, ogni messaggio inviato compare due volte in Posta inviata.",
+      "turnOn": "Attiva \"Il server salva da sé la posta inviata\""
+    },
+    "skip": {
+      "imap": "Continua comunque. I clienti non potranno accedere finché il problema non sarà risolto.",
+      "smtp": "Continua comunque. I clienti non potranno inviare posta finché il problema non sarà risolto.",
+      "both": "Continua comunque. I clienti non potranno accedere né inviare posta finché il problema non sarà risolto."
+    },
+    "errors": {
+      "testFirst": "Prova prima la connessione.",
+      "stale": "Le impostazioni sono cambiate dall'ultima prova. Prova di nuovo la connessione.",
+      "failed": "La prova di connessione non è riuscita. Correggi le impostazioni e riprova, oppure seleziona \"Continua comunque\"."
+    }
+  },
+  "domains": {
+    "title": "Domini email",
+    "intro": "I clienti il cui indirizzo termina con uno di questi domini accedono tramite <hl>{{host}}</hl>. Uno per riga. Puoi aggiungerne altri in seguito.",
+    "label": "Domini",
+    "count_one": "{{count}} dominio",
+    "count_other": "{{count}} domini",
+    "notValidSuffix": "; non validi: {{list}}",
+    "errors": {
+      "empty": "Aggiungi almeno un dominio email.",
+      "invalid": "Dominio non valido: {{list}}"
+    }
+  },
+  "review": {
+    "title": "Controlla e termina",
+    "company": "Azienda",
+    "administrator": "Amministratore",
+    "imap": "IMAP",
+    "smtp": "SMTP",
+    "connectionTest": "Prova di connessione",
+    "sentMail": "Posta inviata",
+    "domains": "Domini",
+    "tls": "SSL/TLS",
+    "starttls": "STARTTLS",
+    "testPassed": "Superata",
+    "testFailed": {
+      "imap": "Non superata: IMAP",
+      "smtp": "Non superata: SMTP (l'invio non funzionerà)",
+      "both": "Non superata: IMAP e SMTP (l'invio non funzionerà)"
+    },
+    "sentByServer": "Salvata dal server di posta",
+    "sentByApp": "Salvata da Mintmail",
+    "lockNote": "Al termine, queste impostazioni vengono salvate e questa pagina di configurazione viene bloccata definitivamente.",
+    "finish": "Termina la configurazione"
+  },
+  "explain": {
+    "ssrfBlocked": "Questo nome host punta a un indirizzo privato o riservato. Se il tuo server di posta è davvero sulla tua rete privata, attiva \"Il server di posta è su una rete privata\" in Avanzate.",
+    "dns": "Nome host non trovato. Controlla la grafia e il record DNS.",
+    "refused": "Connessione rifiutata su questa porta. Verifica che il servizio sia in esecuzione e che la porta sia aperta.",
+    "timeout": "Nessuna risposta dal server. Un firewall potrebbe bloccare questa porta, oppure l'impostazione di sicurezza non corrisponde alla porta.",
+    "certExpired": "Il certificato TLS del server è scaduto.",
+    "certUntrusted": "Il certificato TLS del server non è attendibile (autofirmato o privo del certificato intermedio). Usa un certificato di un'autorità pubblica come Let's Encrypt.",
+    "certAltname": "Il certificato TLS è per un nome host diverso. Inserisci il nome presente sul certificato.",
+    "noStarttls": "Il server non offre STARTTLS su questa porta. Prova con SSL/TLS.",
+    "handshake": "L'handshake TLS non è riuscito. Verifica che l'impostazione di sicurezza corrisponda alla porta.",
+    "auth": "Il server è stato raggiunto, ma la casella di prova non è riuscita ad accedere. Controlla il suo indirizzo e la password.",
+    "couldNotConnect": "Impossibile connettersi ({{reason}}).",
+    "unknownError": "errore sconosciuto"
+  }
+}

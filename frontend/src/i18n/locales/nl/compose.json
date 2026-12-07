@@ -1,0 +1,151 @@
+{
+  "title": "Nieuw bericht",
+  "status": {
+    "saved": "Opgeslagen in Concepten",
+    "failed": "Niet opgeslagen"
+  },
+  "closeButton": {
+    "label": "Sluiten (je bericht wordt opgeslagen in Concepten)",
+    "tip": "Sluiten. Je bericht blijft bewaard in Concepten."
+  },
+  "fields": {
+    "to": "Aan",
+    "cc": "Cc",
+    "bcc": "Bcc",
+    "subject": "Onderwerp",
+    "ccTip": "Voeg mensen toe die een kopie moeten krijgen",
+    "bccTip": "Voeg mensen toe die een verborgen kopie krijgen"
+  },
+  "size": {
+    "mb": "{{n}} MB",
+    "kb": "{{n}} KB"
+  },
+  "attach": {
+    "button": "Bestanden bijvoegen (maximaal {{max}} per stuk)",
+    "listLabel": "Bijgevoegde bestanden",
+    "remove": "{{name}} verwijderen",
+    "limitCount": "Een bericht kan maximaal {{max}} bijgevoegde bestanden bevatten.",
+    "fileTooBig": "“{{name}}” is {{size}}. Bestanden mogen maximaal {{max}} per stuk zijn.",
+    "totalTooBig": "Bijlagen mogen in totaal maximaal {{max}} zijn."
+  },
+  "insertDate": {
+    "label": "Datum van vandaag invoegen",
+    "icon": "Datum"
+  },
+  "draft": {
+    "keepWriting": "Verder schrijven",
+    "filesNotSaved": {
+      "title": "Bijgevoegde bestanden worden niet met concepten opgeslagen",
+      "message": "Je tekst is opgeslagen in Concepten, maar de bijgevoegde bestanden zitten er nog niet bij. Voeg ze opnieuw toe wanneer je verdergaat."
+    },
+    "savedToast": "Opgeslagen in Concepten. Open de map Concepten om het later af te maken.",
+    "saveFailed": {
+      "title": "Het concept kon niet worden opgeslagen",
+      "message": "{{error}} Als je nu sluit, gaat dit bericht verloren.",
+      "closeAnyway": "Sluiten zonder opslaan"
+    },
+    "discard": {
+      "title": "Dit bericht verwijderen?",
+      "messageSaved": "Het opgeslagen concept wordt ook verwijderd. Dit kan niet ongedaan worden gemaakt.",
+      "messageNew": "Wat je hebt geschreven gaat verloren. Dit kan niet ongedaan worden gemaakt.",
+      "confirm": "Verwijderen"
+    },
+    "discardedToast": "Bericht verwijderd."
+  },
+  "errors": {
+    "noRecipient": "Voeg minstens één ontvanger toe in het veld Aan."
+  },
+  "editor": {
+    "placeholder": "E-mail opstellen",
+    "bodyLabel": "Berichttekst",
+    "showQuoted": "Geciteerde tekst tonen",
+    "hideQuoted": "Geciteerde tekst verbergen",
+    "formattingOptions": "Opmaakopties",
+    "messageActions": "Berichtacties",
+    "send": "Verzenden",
+    "sending": "Verzenden…",
+    "insertLink": "Link invoegen",
+    "insertPhoto": "Foto invoegen",
+    "insertTable": "Tabel invoegen",
+    "tableOption": "{{cols}} × {{rows}} met koprij",
+    "insertSignature": "Handtekening invoegen",
+    "noSignature": "Geen handtekening",
+    "textDirection": "Tekstrichting",
+    "dirAuto": "Automatisch",
+    "dirLtr": "Van links naar rechts",
+    "dirRtl": "Van rechts naar links",
+    "discardDraft": "Concept verwijderen"
+  },
+  "toolbar": {
+    "undo": "Ongedaan maken",
+    "redo": "Opnieuw",
+    "bold": "Vet",
+    "italic": "Cursief",
+    "underline": "Onderstrepen",
+    "strike": "Doorhalen",
+    "orderedList": "Genummerde lijst",
+    "bulletList": "Lijst met opsommingstekens",
+    "outdent": "Minder inspringen",
+    "indent": "Meer inspringen",
+    "quote": "Citeren",
+    "clear": "Opmaak verwijderen",
+    "link": "Link invoegen",
+    "font": "Lettertype",
+    "fontSize": "Grootte",
+    "color": "Tekstkleur",
+    "align": "Uitlijnen",
+    "alignLeft": "Links uitlijnen",
+    "alignCenter": "Centreren",
+    "alignRight": "Rechts uitlijnen",
+    "justify": "Uitvullen",
+    "shortcutHint": "{{label}} ({{shortcut}})",
+    "backgroundColour": "Achtergrondkleur",
+    "textColour": "Tekstkleur",
+    "swatch": "{{name}} {{color}}",
+    "reset": "Resetten",
+    "fontSans": "Sans Serif",
+    "fontSerif": "Serif",
+    "fontFixed": "Vaste breedte",
+    "sizeSmall": "Klein",
+    "sizeNormal": "Normaal",
+    "sizeLarge": "Groot",
+    "sizeHuge": "Reusachtig"
+  },
+  "bubble": {
+    "selectedText": "Geselecteerde tekst",
+    "link": "Link",
+    "change": "Wijzigen",
+    "linkMismatch": "De tekst toont een ander adres dan waar deze link naartoe gaat.",
+    "table": "Tabel",
+    "rowAbove": "Rij erboven",
+    "rowBelow": "Rij eronder",
+    "columnLeft": "Kolom links",
+    "columnRight": "Kolom rechts",
+    "headerRow": "Koprij",
+    "deleteRow": "Rij verwijderen",
+    "deleteColumn": "Kolom verwijderen",
+    "deleteTable": "Tabel verwijderen",
+    "image": "Afbeelding",
+    "imageSmall": "Klein",
+    "imageBestFit": "Passend",
+    "imageOriginal": "Oorspronkelijke grootte",
+    "removeImage": "Afbeelding verwijderen"
+  },
+  "insert": {
+    "label": "Invoegen",
+    "table": "Tabel",
+    "image": "Afbeelding",
+    "divider": "Scheidingslijn"
+  },
+  "linkDialog": {
+    "editTitle": "Link bewerken",
+    "insertTitle": "Link invoegen",
+    "textLabel": "Weer te geven tekst",
+    "addressLabel": "Webadres of e-mailadres",
+    "addressPlaceholder": "https://example.com of name@example.com",
+    "invalid": "Voer een webadres (https://…) of een e-mailadres in.",
+    "test": "Deze link testen",
+    "removeLink": "Link verwijderen",
+    "ok": "OK"
+  }
+}

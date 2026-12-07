@@ -1,0 +1,21 @@
+{
+  "internal_error": "Ein Fehler ist aufgetreten. Versuchen Sie es erneut.",
+  "unauthorized": "Anmeldung fehlgeschlagen. Prüfen Sie Ihre E-Mail-Adresse und Ihr Passwort.",
+  "forbidden": "Die Anfrage wurde abgelehnt. Laden Sie die Seite neu und versuchen Sie es erneut.",
+  "not_found": "Nicht gefunden.",
+  "payload_too_large": "Dies ist zu groß zum Senden.",
+  "rate_limited": "Zu viele Versuche. Versuchen Sie es später erneut.",
+  "bad_host": "Unbekannter Host.",
+  "cross_site": "Websiteübergreifende Anfrage abgelehnt.",
+  "folder_not_found": "Ordner auf dem Mailserver nicht gefunden.",
+  "folder_reset": "Dieser Ordner wurde auf dem Mailserver zurückgesetzt. Laden Sie die Nachrichtenliste neu.",
+  "message_too_large": "Diese Nachricht ist zu groß zum Herunterladen.",
+  "mail_auth_failed": "Der Mailserver akzeptiert diese Anmeldung nicht mehr. Melden Sie sich erneut an.",
+  "mail_server_tls_error": "Sichere Verbindung zum Mailserver fehlgeschlagen.",
+  "mail_server_timeout": "Der Mailserver hat nicht rechtzeitig geantwortet.",
+  "mail_server_unavailable": "Der Mailserver ist nicht erreichbar.",
+  "recipient_rejected": "Der Mailserver hat einen oder mehrere Empfänger abgelehnt.",
+  "message_rejected": "Der Mailserver hat die Nachricht abgelehnt.",
+  "mail_protocol_error": "Der Mailserver hat die Anfrage abgelehnt.",
+  "mail_error": "Bei der Kommunikation mit dem Mailserver ist ein Fehler aufgetreten."
+}

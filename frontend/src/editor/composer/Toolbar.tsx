@@ -1,5 +1,6 @@
 import type { Editor } from '@tiptap/core';
 import { useLayoutEffect, useRef, type KeyboardEvent, type ReactNode } from 'react';
+import i18next from '../../i18n';
 import { COLORS, FONT_MENU, SIZE_MENU } from '../allowlist';
 import { Icon } from './icons';
 import { MenuButton, MenuItem } from './Popover';
@@ -13,6 +14,8 @@ export interface ToolbarContext {
 export interface ToolbarItem {
   id: string;
   label: string;
+  /** Translation key resolved at render time; `label` is the fallback. */
+  labelKey?: string;
   shortcut?: string;
   icon?: ReactNode;
   isActive?: (editor: Editor) => boolean;
@@ -43,7 +46,7 @@ export function ColorPanel({ editor, close }: { editor: Editor; close: () => voi
           type="button"
           className="fx-swatch-btn"
           style={{ background: col }}
-          aria-label={`${name} ${col}`}
+          aria-label={i18next.t('compose:toolbar.swatch', { name, color: col })}
           aria-pressed={value?.toLowerCase() === col}
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => (pick(col), close())}
@@ -54,22 +57,25 @@ export function ColorPanel({ editor, close }: { editor: Editor; close: () => voi
   return (
     <div className="fx-colors">
       <div>
-        <div className="fx-pop-title">Background colour</div>
-        {grid(cur.backgroundColor, (col) => c(editor).setBackgroundColor(col).run(), 'Background colour')}
-        <button type="button" className="fx-link-btn" onClick={() => (c(editor).unsetBackgroundColor().run(), close())}>Remove</button>
+        <div className="fx-pop-title">{i18next.t('compose:toolbar.backgroundColour')}</div>
+        {grid(cur.backgroundColor, (col) => c(editor).setBackgroundColor(col).run(), i18next.t('compose:toolbar.backgroundColour'))}
+        <button type="button" className="fx-link-btn" onClick={() => (c(editor).unsetBackgroundColor().run(), close())}>{i18next.t('common:remove')}</button>
       </div>
       <div>
-        <div className="fx-pop-title">Text colour</div>
-        {grid(cur.color, (col) => c(editor).setColor(col).run(), 'Text colour')}
-        <button type="button" className="fx-link-btn" onClick={() => (c(editor).unsetColor().run(), close())}>Reset</button>
+        <div className="fx-pop-title">{i18next.t('compose:toolbar.textColour')}</div>
+        {grid(cur.color, (col) => c(editor).setColor(col).run(), i18next.t('compose:toolbar.textColour'))}
+        <button type="button" className="fx-link-btn" onClick={() => (c(editor).unsetColor().run(), close())}>{i18next.t('compose:toolbar.reset')}</button>
       </div>
     </div>
   );
 }
 
 const simple = (id: string, label: string, icon: ReactNode, run: (e: Editor) => void, active?: (e: Editor) => boolean, shortcut?: string): ToolbarItem => ({
-  id, label, icon, shortcut, isActive: active, run: ({ editor }) => run(editor),
+  id, label, labelKey: `compose:toolbar.${id}`, icon, shortcut, isActive: active, run: ({ editor }) => run(editor),
 });
+
+/** The translated label of an item or menu entry; the English label is the fallback. */
+const trLabel = (x: { label: string; labelKey?: string }) => (x.labelKey ? i18next.t(x.labelKey, { defaultValue: x.label }) : x.label);
 
 export const BUILTIN_ITEMS: Record<string, ToolbarItem> = {
   undo: { ...simple('undo', 'Undo', Icon.undo, (e) => c(e).undo().run(), undefined, `${mod}Z`), isDisabled: (e) => !e.can().undo() },
@@ -84,20 +90,22 @@ export const BUILTIN_ITEMS: Record<string, ToolbarItem> = {
   indent: simple('indent', 'Indent more', Icon.indent, (e) => c(e).indent().run(), undefined, `${mod}]`),
   quote: simple('quote', 'Quote', Icon.quote, (e) => c(e).toggleBlockquote().run(), (e) => e.isActive('blockquote'), `${mod}Shift+B`),
   clear: simple('clear', 'Remove formatting', Icon.clear, (e) => c(e).unsetAllMarks().run(), undefined, `${mod}\\`),
-  link: { id: 'link', label: 'Insert link', icon: Icon.link, shortcut: `${mod}K`, isActive: (e) => e.isActive('link'), run: ({ openLink }) => openLink() },
+  link: { id: 'link', label: 'Insert link', labelKey: 'compose:toolbar.link', icon: Icon.link, shortcut: `${mod}K`, isActive: (e) => e.isActive('link'), run: ({ openLink }) => openLink() },
   font: {
     id: 'font',
     label: 'Font',
+    labelKey: 'compose:toolbar.font',
     render: ({ editor }) => {
       const cur = editor.getAttributes('textStyle').fontFamily ?? '';
-      const label = FONT_MENU.find((f) => f.value === cur)?.label ?? 'Sans Serif';
+      const current = FONT_MENU.find((f) => f.value === cur);
+      const label = current ? trLabel(current) : i18next.t('compose:toolbar.fontSans');
       return (
-        <MenuButton label="Font" icon={null} text={label} chevron>
+        <MenuButton label={i18next.t('compose:toolbar.font')} icon={null} text={label} chevron>
           {(close) =>
             FONT_MENU.map((f) => (
               <MenuItem
                 key={f.label}
-                label={f.label}
+                label={trLabel(f)}
                 checked={f.value === cur}
                 style={{ fontFamily: f.value || 'Arial' }}
                 onSelect={() => (f.value ? c(editor).setFontFamily(f.value).run() : c(editor).unsetFontFamily().run(), close())}
@@ -111,15 +119,16 @@ export const BUILTIN_ITEMS: Record<string, ToolbarItem> = {
   size: {
     id: 'size',
     label: 'Size',
+    labelKey: 'compose:toolbar.fontSize',
     render: ({ editor }) => {
       const cur = editor.getAttributes('textStyle').fontSize ?? '';
       return (
-        <MenuButton label="Size" icon={Icon.size} chevron>
+        <MenuButton label={i18next.t('compose:toolbar.fontSize')} icon={Icon.size} chevron>
           {(close) =>
             SIZE_MENU.map((s) => (
               <MenuItem
                 key={s.label}
-                label={s.label}
+                label={trLabel(s)}
                 checked={s.value === cur}
                 style={{ fontSize: s.value || '14px' }}
                 onSelect={() => (s.value ? c(editor).setFontSize(s.value).run() : c(editor).unsetFontSize().run(), close())}
@@ -133,9 +142,10 @@ export const BUILTIN_ITEMS: Record<string, ToolbarItem> = {
   color: {
     id: 'color',
     label: 'Text colour',
+    labelKey: 'compose:toolbar.color',
     render: ({ editor }) => (
       <span className="fx-color-trigger" style={{ ['--fx-swatch' as string]: editor.getAttributes('textStyle').color ?? '#000000' }}>
-        <MenuButton label="Text colour" icon={Icon.textColor} chevron role="dialog">
+        <MenuButton label={i18next.t('compose:toolbar.color')} icon={Icon.textColor} chevron role="dialog">
           {(close) => <ColorPanel editor={editor} close={close} />}
         </MenuButton>
       </span>
@@ -144,32 +154,36 @@ export const BUILTIN_ITEMS: Record<string, ToolbarItem> = {
   align: {
     id: 'align',
     label: 'Align',
+    labelKey: 'compose:toolbar.align',
     render: ({ editor }) => {
       const opts = [
-        ['left', 'Align left', Icon.alignLeft, 'Shift+L'],
-        ['center', 'Align centre', Icon.alignCenter, 'Shift+E'],
-        ['right', 'Align right', Icon.alignRight, 'Shift+R'],
-        ['justify', 'Justify', Icon.alignJustify, 'Shift+J'],
+        ['left', 'compose:toolbar.alignLeft', Icon.alignLeft, 'Shift+L'],
+        ['center', 'compose:toolbar.alignCenter', Icon.alignCenter, 'Shift+E'],
+        ['right', 'compose:toolbar.alignRight', Icon.alignRight, 'Shift+R'],
+        ['justify', 'compose:toolbar.justify', Icon.alignJustify, 'Shift+J'],
       ] as const;
       const cur = opts.find(([v]) => editor.isActive({ textAlign: v }))?.[2] ?? Icon.alignLeft;
       return (
-        <MenuButton label="Align" icon={cur} chevron>
+        <MenuButton label={i18next.t('compose:toolbar.align')} icon={cur} chevron>
           {(close) => (
             <div className="fx-row">
-              {opts.map(([v, label, icon, key]) => (
+              {opts.map(([v, labelKey, icon, key]) => {
+                const label = i18next.t(labelKey);
+                return (
                 <button
                   key={v}
                   type="button"
                   className="fx-btn"
                   aria-label={label}
-                  title={`${label} (${mod}${key})`}
+                  title={i18next.t('compose:toolbar.shortcutHint', { label, shortcut: `${mod}${key}` })}
                   aria-pressed={editor.isActive({ textAlign: v })}
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => (c(editor).setTextAlign(v).run(), close())}
                 >
                   {icon}
                 </button>
-              ))}
+                );
+              })}
             </div>
           )}
         </MenuButton>
@@ -181,21 +195,22 @@ export const BUILTIN_ITEMS: Record<string, ToolbarItem> = {
 /** Renders a single item (built-in id or custom object). */
 export function renderItem(entry: ToolbarItem, ctx: ToolbarContext, key: string) {
   if (entry.render) return <span key={key}>{entry.render(ctx)}</span>;
-  const title = entry.shortcut ? `${entry.label} (${entry.shortcut})` : entry.label;
+  const label = trLabel(entry);
+  const title = entry.shortcut ? i18next.t('compose:toolbar.shortcutHint', { label, shortcut: entry.shortcut }) : label;
   return (
     <button
       key={key}
       type="button"
       data-tb
       className="fx-btn"
-      aria-label={entry.label}
+      aria-label={label}
       title={title}
       aria-pressed={entry.isActive ? entry.isActive(ctx.editor) : undefined}
       disabled={entry.isDisabled?.(ctx.editor)}
       onMouseDown={(e) => e.preventDefault()}
       onClick={() => entry.run?.(ctx)}
     >
-      {entry.icon ?? entry.label}
+      {entry.icon ?? label}
     </button>
   );
 }

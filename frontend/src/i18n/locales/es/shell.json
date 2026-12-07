@@ -1,0 +1,44 @@
+{
+  "rail": {
+    "skipToMain": "Ir al contenido principal",
+    "mainNav": "Principal",
+    "goToInbox": "Ir a tu bandeja de entrada",
+    "compose": "Redactar",
+    "composeTip": "Escribe un correo nuevo",
+    "mail": "Correo",
+    "mailTip": "Tu bandeja de entrada y tus carpetas",
+    "contacts": "Contactos",
+    "contactsTip": "Las personas a las que escribes",
+    "settings": "Configuración",
+    "settingsTip": "Tu nombre, firma, tema y más",
+    "help": "Ayuda",
+    "helpTip": "Muestra un breve recorrido por Mintmail",
+    "lightMode": "Modo claro",
+    "lightModeTip": "Cambiar a un fondo claro",
+    "darkMode": "Modo oscuro",
+    "darkModeTip": "Cambiar a un fondo oscuro, más cómodo para la vista de noche",
+    "about": "Acerca de",
+    "aboutTip": "Versión, licencia y privacidad",
+    "signOut": "Cerrar sesión",
+    "signOutTip": "Cierra la sesión de tu buzón en este dispositivo"
+  },
+  "send": {
+    "sent": "Mensaje enviado.",
+    "sentCopyFailed": "El mensaje se envió, pero no se pudo guardar una copia en Enviados.",
+    "sentNoSentFolder": "Mensaje enviado. Tu servidor de correo no tiene carpeta Enviados, así que no se guardó ninguna copia."
+  },
+  "login": {
+    "intro": "Inicia sesión con tu dirección de correo y tu contraseña.",
+    "emailLabel": "Dirección de correo",
+    "passwordLabel": "Contraseña",
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña",
+    "signIn": "Iniciar sesión",
+    "signingIn": "Iniciando sesión…",
+    "forgotPassword": "¿Olvidaste tu contraseña? Contacta a tu proveedor de hosting.",
+    "failed": "No se pudo iniciar sesión"
+  },
+  "toasts": {
+    "dismiss": "Cerrar mensaje"
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "title": "Nouveau message",
+  "status": {
+    "saved": "Enregistré dans les brouillons",
+    "failed": "Non enregistré"
+  },
+  "closeButton": {
+    "label": "Fermer (votre message est enregistré dans les brouillons)",
+    "tip": "Fermer. Votre message est conservé dans les brouillons."
+  },
+  "fields": {
+    "to": "À",
+    "cc": "Cc",
+    "bcc": "Cci",
+    "subject": "Objet",
+    "ccTip": "Ajouter des personnes qui recevront une copie",
+    "bccTip": "Ajouter des personnes qui recevront une copie cachée"
+  },
+  "size": {
+    "mb": "{{n}} Mo",
+    "kb": "{{n}} Ko"
+  },
+  "attach": {
+    "button": "Joindre des fichiers (jusqu'à {{max}} chacun)",
+    "listLabel": "Fichiers joints",
+    "remove": "Supprimer {{name}}",
+    "limitCount": "Un message peut contenir au maximum {{max}} fichiers joints.",
+    "fileTooBig": "« {{name}} » fait {{size}}. Chaque fichier peut faire jusqu'à {{max}}.",
+    "totalTooBig": "Les pièces jointes peuvent faire jusqu'à {{max}} au total."
+  },
+  "insertDate": {
+    "label": "Insérer la date du jour",
+    "icon": "Date"
+  },
+  "draft": {
+    "keepWriting": "Continuer la rédaction",
+    "filesNotSaved": {
+      "title": "Les fichiers joints ne sont pas enregistrés avec les brouillons",
+      "message": "Votre texte est enregistré dans les brouillons, mais pas encore les fichiers joints. Joignez-les de nouveau quand vous reprendrez."
+    },
+    "savedToast": "Enregistré dans les brouillons. Ouvrez le dossier Brouillons pour le terminer plus tard.",
+    "saveFailed": {
+      "title": "Le brouillon n'a pas pu être enregistré",
+      "message": "{{error}} Si vous fermez maintenant, ce message sera perdu.",
+      "closeAnyway": "Fermer sans enregistrer"
+    },
+    "discard": {
+      "title": "Abandonner ce message ?",
+      "messageSaved": "Le brouillon enregistré sera également supprimé. Cette action est irréversible.",
+      "messageNew": "Ce que vous avez écrit sera perdu. Cette action est irréversible.",
+      "confirm": "Abandonner"
+    },
+    "discardedToast": "Message abandonné."
+  },
+  "errors": {
+    "noRecipient": "Ajoutez au moins un destinataire dans le champ À."
+  },
+  "editor": {
+    "placeholder": "Rédigez votre e-mail",
+    "bodyLabel": "Corps du message",
+    "showQuoted": "Afficher le texte cité",
+    "hideQuoted": "Masquer le texte cité",
+    "formattingOptions": "Options de mise en forme",
+    "messageActions": "Actions sur le message",
+    "send": "Envoyer",
+    "sending": "Envoi…",
+    "insertLink": "Insérer un lien",
+    "insertPhoto": "Insérer une photo",
+    "insertTable": "Insérer un tableau",
+    "tableOption": "{{cols}} × {{rows}} avec ligne d'en-tête",
+    "insertSignature": "Insérer une signature",
+    "noSignature": "Aucune signature",
+    "textDirection": "Sens du texte",
+    "dirAuto": "Automatique",
+    "dirLtr": "De gauche à droite",
+    "dirRtl": "De droite à gauche",
+    "discardDraft": "Supprimer le brouillon"
+  },
+  "toolbar": {
+    "undo": "Annuler",
+    "redo": "Rétablir",
+    "bold": "Gras",
+    "italic": "Italique",
+    "underline": "Souligné",
+    "strike": "Barré",
+    "orderedList": "Liste numérotée",
+    "bulletList": "Liste à puces",
+    "outdent": "Diminuer le retrait",
+    "indent": "Augmenter le retrait",
+    "quote": "Citation",
+    "clear": "Supprimer la mise en forme",
+    "link": "Insérer un lien",
+    "font": "Police",
+    "fontSize": "Taille",
+    "color": "Couleur du texte",
+    "align": "Aligner",
+    "alignLeft": "Aligner à gauche",
+    "alignCenter": "Centrer",
+    "alignRight": "Aligner à droite",
+    "justify": "Justifier",
+    "shortcutHint": "{{label}} ({{shortcut}})",
+    "backgroundColour": "Couleur d'arrière-plan",
+    "textColour": "Couleur du texte",
+    "swatch": "{{name}} {{color}}",
+    "reset": "Réinitialiser",
+    "fontSans": "Sans Serif",
+    "fontSerif": "Serif",
+    "fontFixed": "Chasse fixe",
+    "sizeSmall": "Petit",
+    "sizeNormal": "Normal",
+    "sizeLarge": "Grand",
+    "sizeHuge": "Énorme"
+  },
+  "bubble": {
+    "selectedText": "Texte sélectionné",
+    "link": "Lien",
+    "change": "Modifier",
+    "linkMismatch": "Le texte affiche une adresse différente de la destination réelle de ce lien.",
+    "table": "Tableau",
+    "rowAbove": "Ligne au-dessus",
+    "rowBelow": "Ligne en dessous",
+    "columnLeft": "Colonne à gauche",
+    "columnRight": "Colonne à droite",
+    "headerRow": "Ligne d'en-tête",
+    "deleteRow": "Supprimer la ligne",
+    "deleteColumn": "Supprimer la colonne",
+    "deleteTable": "Supprimer le tableau",
+    "image": "Image",
+    "imageSmall": "Petite",
+    "imageBestFit": "Taille adaptée",
+    "imageOriginal": "Taille d'origine",
+    "removeImage": "Supprimer l'image"
+  },
+  "insert": {
+    "label": "Insérer",
+    "table": "Tableau",
+    "image": "Image",
+    "divider": "Séparateur"
+  },
+  "linkDialog": {
+    "editTitle": "Modifier le lien",
+    "insertTitle": "Insérer un lien",
+    "textLabel": "Texte à afficher",
+    "addressLabel": "Adresse Web ou adresse e-mail",
+    "addressPlaceholder": "https://example.com ou name@example.com",
+    "invalid": "Saisissez une adresse Web (https://…) ou une adresse e-mail.",
+    "test": "Tester ce lien",
+    "removeLink": "Supprimer le lien",
+    "ok": "OK"
+  }
+}

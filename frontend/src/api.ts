@@ -1,4 +1,5 @@
 import type { JSONContent } from '@tiptap/core';
+import i18next from './i18n';
 
 export interface Folder {
   path: string; name: string; specialUse: string | null; total: number; unseen: number;
@@ -36,7 +37,7 @@ export interface ContactGroup { id: string; name: string; members: number }
 export interface Suggestion { name: string; email: string; source: 'contact' | 'recent' }
 export interface Preferences {
   displayName: string; theme: 'system' | 'light' | 'dark'; density: 'comfortable' | 'compact'; timeZone: string;
-  rememberRecipients: boolean; spellCheck: boolean; onboarded: boolean;
+  rememberRecipients: boolean; spellCheck: boolean; onboarded: boolean; language: 'en' | 'ar' | 'ur' | 'hi' | 'fr' | 'es';
 }
 export interface SignatureRecord { id: string; name: string; content: JSONContent; isDefault: boolean }
 export type SignatureDraft = Omit<SignatureRecord, 'id'>;
@@ -48,7 +49,7 @@ export interface OutgoingMessage {
 }
 
 export class ApiError extends Error {
-  constructor(public status: number, message: string) { super(message); }
+  constructor(public status: number, message: string, public code?: string) { super(message); }
 }
 
 // The custom header is our CSRF token-less check (cookie is also SameSite=Strict).
@@ -61,9 +62,13 @@ async function call<T>(method: string, path: string, body?: unknown): Promise<T>
   });
   if (!res.ok) {
     let msg: unknown = res.statusText;
+    let code: string | undefined;
     // API error shape: { error: { code, message, requestId } }
-    try { const body = await res.json(); msg = body?.error?.message ?? msg; } catch { /* ignore */ }
-    throw new ApiError(res.status, String(msg));
+    try { const body = await res.json(); msg = body?.error?.message ?? msg; code = body?.error?.code; } catch { /* ignore */ }
+    // Server messages are English. In another interface language, show the translated
+    // meaning of the error code instead; codes without a translation keep the server text.
+    if (code && i18next.language !== 'en' && i18next.exists(`errors:${code}`)) msg = i18next.t(`errors:${code}`);
+    throw new ApiError(res.status, String(msg), code);
   }
   if (res.status === 204) return undefined as T;
   return res.json();

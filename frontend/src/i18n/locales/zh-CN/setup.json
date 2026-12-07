@@ -1,0 +1,159 @@
+{
+  "tagline": "初始设置",
+  "continue": "继续",
+  "steps": {
+    "ariaLabel": "设置步骤",
+    "check": "检查",
+    "administrator": "管理员",
+    "mailServer": "邮件服务器",
+    "domains": "域名",
+    "finish": "完成"
+  },
+  "closed": {
+    "title": "设置不可用",
+    "body": "设置已经完成，或者此链接不是本服务器的设置链接。",
+    "hint": "要再次查看该链接，请在服务器上运行 <cmd>grep SETUP_TOKEN deploy/.env</cmd>，然后打开 <url>https://{{host}}/setup#token=</url> 并在其后加上该值。",
+    "goToWebmail": "前往网页邮箱"
+  },
+  "link": {
+    "title": "打开您的设置链接",
+    "intro": "安装程序输出了一个以 <c>#token=…</c> 结尾的设置链接。请将其粘贴到此处。",
+    "label": "设置链接",
+    "invalid": "这不是设置链接。"
+  },
+  "done": {
+    "title": "Mintmail 已就绪",
+    "locked": "设置已完成，此设置页面现已锁定。",
+    "signInIntro": "您的客户可以使用平时的电子邮件地址和密码在以下地址登录：",
+    "domains": "域名：{{domains}}",
+    "mailServer": "邮件服务器：{{host}}",
+    "administrator": "管理员：{{email}}",
+    "adminCliNote": "管理控制台尚未构建。在此之前，请在服务器上使用 <cmd>./deploy/cli.sh</cmd> 添加服务器和域名（参见 docs/runbooks/install.md）。",
+    "openWebmail": "打开网页邮箱"
+  },
+  "check": {
+    "title": "检查安装",
+    "intro": "Mintmail 会检查安装程序启动的各项组件是否正常运行。",
+    "checking": "正在检查…",
+    "statusOk": "正常",
+    "statusWarn": "警告",
+    "statusFail": "有问题",
+    "checkAgain": "再次检查",
+    "fixAndRetry": "请修复上面标出的问题，然后再次检查。"
+  },
+  "admin": {
+    "title": "您的公司和管理员",
+    "companyName": "公司名称",
+    "companyPlaceholder": "HostCo Ltd",
+    "email": "管理员电子邮件",
+    "password": "密码",
+    "repeatPassword": "再次输入密码",
+    "passwordHint": "至少 12 个字符。一句简短的话既好记又难猜。此帐号用于管理控制台，不用于阅读邮件。",
+    "errors": {
+      "tooShort": "密码必须至少包含 12 个字符。",
+      "mismatch": "两次输入的密码不一致。",
+      "equalsEmail": "密码不能与电子邮件地址相同。"
+    }
+  },
+  "server": {
+    "title": "您的邮件服务器",
+    "intro": "即您客户的邮箱所在的 IMAP 和 SMTP 服务器。Mintmail 只连接它，不存储邮件。",
+    "imapLabel": "IMAP 服务器（收信）",
+    "securityLabel": "安全方式",
+    "imapModes": {
+      "993-tls": "SSL/TLS，端口 993（推荐）",
+      "143-starttls": "STARTTLS，端口 143"
+    },
+    "smtpSame": "外发邮件（SMTP）使用同一服务器",
+    "smtpLabel": "SMTP 服务器（发信）",
+    "smtpSecurityLabel": "SMTP 安全方式",
+    "smtpModes": {
+      "465-tls": "SSL/TLS，端口 465",
+      "587-starttls": "STARTTLS，端口 587（推荐）",
+      "25-starttls": "STARTTLS，端口 25"
+    },
+    "advanced": "高级",
+    "allowPrivate": "邮件服务器位于私有网络（10.x、192.168.x 或同一台机器）",
+    "savesSent": "服务器会自行保存已发送邮件（Gmail、Microsoft 365）",
+    "test": {
+      "legend": "测试连接",
+      "hint": "可选：使用此服务器上任意真实邮箱登录，以同时测试登录。密码只使用一次，不会保存。",
+      "mailbox": "测试邮箱",
+      "password": "该邮箱的密码",
+      "run": "测试连接",
+      "running": "正在测试…",
+      "targetImap": "IMAP {{host}}:{{port}}",
+      "targetSmtp": "SMTP {{host}}:{{port}}",
+      "okSignedIn": "已安全连接并成功登录。",
+      "okCertValid": "已安全连接；证书有效。",
+      "stale": "设置在上次测试后已更改。请重新测试。"
+    },
+    "smtpHint": {
+      "withGuess": "<hl>{{host}}</hl> 上 IMAP 正常，但 SMTP 不可用。许多服务商的外发邮件使用不同的服务器，例如 <hl>{{guess}}</hl>。",
+      "noGuess": "<hl>{{host}}</hl> 上 IMAP 正常，但 SMTP 不可用。许多服务商的外发邮件使用不同的服务器。",
+      "useGuess": "使用 {{guess}}",
+      "enterDifferent": "输入其他 SMTP 服务器"
+    },
+    "savesSentHint": {
+      "body": "{{name}} 会自行保存已发送邮件。不启用此设置时，每封已发送的邮件都会在“已发送”中出现两次。",
+      "turnOn": "开启“服务器自行保存已发送邮件”"
+    },
+    "skip": {
+      "imap": "仍然继续。在此问题修复之前，客户将无法登录。",
+      "smtp": "仍然继续。在此问题修复之前，客户将无法发送邮件。",
+      "both": "仍然继续。在此问题修复之前，客户将无法登录，也无法发送邮件。"
+    },
+    "errors": {
+      "testFirst": "请先测试连接。",
+      "stale": "设置在上次测试后已更改。请重新测试连接。",
+      "failed": "连接测试失败。请修正设置后重新测试，或勾选“仍然继续”。"
+    }
+  },
+  "domains": {
+    "title": "电子邮件域名",
+    "intro": "地址以这些域名结尾的客户将通过 <hl>{{host}}</hl> 登录。每行一个。之后还可以添加更多。",
+    "label": "域名",
+    "count_other": "{{count}} 个域名",
+    "notValidSuffix": "；无效：{{list}}",
+    "errors": {
+      "empty": "请至少添加一个电子邮件域名。",
+      "invalid": "域名无效：{{list}}"
+    }
+  },
+  "review": {
+    "title": "检查并完成",
+    "company": "公司",
+    "administrator": "管理员",
+    "imap": "IMAP",
+    "smtp": "SMTP",
+    "connectionTest": "连接测试",
+    "sentMail": "已发送邮件",
+    "domains": "域名",
+    "tls": "SSL/TLS",
+    "starttls": "STARTTLS",
+    "testPassed": "通过",
+    "testFailed": {
+      "imap": "失败：IMAP",
+      "smtp": "失败：SMTP（将无法发送邮件）",
+      "both": "失败：IMAP 和 SMTP（将无法发送邮件）"
+    },
+    "sentByServer": "由邮件服务器保存",
+    "sentByApp": "由 Mintmail 保存",
+    "lockNote": "完成后将保存这些设置，并永久锁定此设置页面。",
+    "finish": "完成设置"
+  },
+  "explain": {
+    "ssrfBlocked": "此主机名指向私有或保留地址。如果您的邮件服务器确实位于您的私有网络中，请在“高级”下开启“邮件服务器位于私有网络”。",
+    "dns": "找不到主机名。请检查拼写和 DNS 记录。",
+    "refused": "此端口上的连接被拒绝。请检查服务是否在运行、端口是否开放。",
+    "timeout": "服务器无响应。可能是防火墙拦截了此端口，或者安全方式与端口不匹配。",
+    "certExpired": "服务器的 TLS 证书已过期。",
+    "certUntrusted": "服务器的 TLS 证书不受信任（自签名或缺少中间证书）。请使用公共证书颁发机构（例如 Let's Encrypt）签发的证书。",
+    "certAltname": "此 TLS 证书对应的是另一个主机名。请输入证书上的主机名。",
+    "noStarttls": "服务器在此端口上不提供 STARTTLS。请改用 SSL/TLS。",
+    "handshake": "TLS 握手失败。请检查安全方式是否与端口匹配。",
+    "auth": "已连接到服务器，但测试邮箱无法登录。请检查其地址和密码。",
+    "couldNotConnect": "无法连接（{{reason}}）。",
+    "unknownError": "未知错误"
+  }
+}

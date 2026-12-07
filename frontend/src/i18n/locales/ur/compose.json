@@ -1,0 +1,151 @@
+{
+  "title": "نیا پیغام",
+  "status": {
+    "saved": "ڈرافٹس میں محفوظ ہو گیا",
+    "failed": "محفوظ نہیں ہوا"
+  },
+  "closeButton": {
+    "label": "بند کریں (آپ کا پیغام ڈرافٹس میں محفوظ ہے)",
+    "tip": "بند کریں۔ آپ کا پیغام ڈرافٹس میں محفوظ رہے گا۔"
+  },
+  "fields": {
+    "to": "بنام",
+    "cc": "Cc",
+    "bcc": "Bcc",
+    "subject": "موضوع",
+    "ccTip": "ایسے لوگ شامل کریں جنہیں کاپی ملنی چاہیے",
+    "bccTip": "ایسے لوگ شامل کریں جنہیں پوشیدہ کاپی ملے"
+  },
+  "size": {
+    "mb": "{{n}} MB",
+    "kb": "{{n}} KB"
+  },
+  "attach": {
+    "button": "فائلیں منسلک کریں (ہر ایک زیادہ سے زیادہ {{max}})",
+    "listLabel": "منسلک فائلیں",
+    "remove": "{{name}} ہٹائیں",
+    "limitCount": "ایک پیغام میں زیادہ سے زیادہ {{max}} منسلک فائلیں ہو سکتی ہیں۔",
+    "fileTooBig": "“{{name}}” کا سائز {{size}} ہے۔ ہر فائل زیادہ سے زیادہ {{max}} ہو سکتی ہے۔",
+    "totalTooBig": "منسلکات کل ملا کر زیادہ سے زیادہ {{max}} ہو سکتے ہیں۔"
+  },
+  "insertDate": {
+    "label": "آج کی تاریخ درج کریں",
+    "icon": "تاریخ"
+  },
+  "draft": {
+    "keepWriting": "لکھتے رہیں",
+    "filesNotSaved": {
+      "title": "منسلک فائلیں ڈرافٹس کے ساتھ محفوظ نہیں ہوتیں",
+      "message": "آپ کا متن ڈرافٹس میں محفوظ ہے، لیکن منسلک فائلیں ابھی شامل نہیں ہوتیں۔ جاری رکھتے وقت انہیں دوبارہ منسلک کریں۔"
+    },
+    "savedToast": "ڈرافٹس میں محفوظ ہو گیا۔ بعد میں مکمل کرنے کے لیے ڈرافٹس فولڈر کھولیں۔",
+    "saveFailed": {
+      "title": "ڈرافٹ محفوظ نہیں ہو سکا",
+      "message": "{{error}} اگر آپ ابھی بند کریں گے تو یہ پیغام ضائع ہو جائے گا۔",
+      "closeAnyway": "محفوظ کیے بغیر بند کریں"
+    },
+    "discard": {
+      "title": "یہ پیغام ضائع کریں؟",
+      "messageSaved": "محفوظ شدہ ڈرافٹ بھی حذف ہو جائے گا۔ اسے کالعدم نہیں کیا جا سکتا۔",
+      "messageNew": "آپ نے جو کچھ لکھا ہے وہ ضائع ہو جائے گا۔ اسے کالعدم نہیں کیا جا سکتا۔",
+      "confirm": "ضائع کریں"
+    },
+    "discardedToast": "پیغام ضائع کر دیا گیا۔"
+  },
+  "errors": {
+    "noRecipient": "بنام کے خانے میں کم از کم ایک وصول کنندہ شامل کریں۔"
+  },
+  "editor": {
+    "placeholder": "ای میل لکھیں",
+    "bodyLabel": "پیغام کا متن",
+    "showQuoted": "اقتباس شدہ متن دکھائیں",
+    "hideQuoted": "اقتباس شدہ متن چھپائیں",
+    "formattingOptions": "فارمیٹنگ کے اختیارات",
+    "messageActions": "پیغام کی کارروائیاں",
+    "send": "بھیجیں",
+    "sending": "بھیجا جا رہا ہے…",
+    "insertLink": "لنک داخل کریں",
+    "insertPhoto": "تصویر داخل کریں",
+    "insertTable": "ٹیبل داخل کریں",
+    "tableOption": "{{cols}} × {{rows}} ہیڈر قطار کے ساتھ",
+    "insertSignature": "دستخط داخل کریں",
+    "noSignature": "کوئی دستخط نہیں",
+    "textDirection": "متن کی سمت",
+    "dirAuto": "خودکار",
+    "dirLtr": "بائیں سے دائیں",
+    "dirRtl": "دائیں سے بائیں",
+    "discardDraft": "ڈرافٹ ضائع کریں"
+  },
+  "toolbar": {
+    "undo": "کالعدم کریں",
+    "redo": "دوبارہ کریں",
+    "bold": "بولڈ",
+    "italic": "اٹالک",
+    "underline": "انڈر لائن",
+    "strike": "اسٹرائیک تھرو",
+    "orderedList": "نمبر والی فہرست",
+    "bulletList": "بلٹ والی فہرست",
+    "outdent": "حاشیہ کم کریں",
+    "indent": "حاشیہ بڑھائیں",
+    "quote": "اقتباس",
+    "clear": "فارمیٹنگ ہٹائیں",
+    "link": "لنک داخل کریں",
+    "font": "فونٹ",
+    "fontSize": "سائز",
+    "color": "متن کا رنگ",
+    "align": "سیدھ",
+    "alignLeft": "بائیں سیدھ کریں",
+    "alignCenter": "درمیان میں سیدھ کریں",
+    "alignRight": "دائیں سیدھ کریں",
+    "justify": "جسٹیفائی",
+    "shortcutHint": "{{label}} ({{shortcut}})",
+    "backgroundColour": "پس منظر کا رنگ",
+    "textColour": "متن کا رنگ",
+    "swatch": "{{name}} {{color}}",
+    "reset": "ری سیٹ",
+    "fontSans": "Sans Serif",
+    "fontSerif": "Serif",
+    "fontFixed": "مقررہ چوڑائی",
+    "sizeSmall": "چھوٹا",
+    "sizeNormal": "عام",
+    "sizeLarge": "بڑا",
+    "sizeHuge": "بہت بڑا"
+  },
+  "bubble": {
+    "selectedText": "منتخب متن",
+    "link": "لنک",
+    "change": "تبدیل کریں",
+    "linkMismatch": "متن میں دکھایا گیا ایڈریس اس لنک کی اصل منزل سے مختلف ہے۔",
+    "table": "ٹیبل",
+    "rowAbove": "اوپر قطار",
+    "rowBelow": "نیچے قطار",
+    "columnLeft": "بائیں کالم",
+    "columnRight": "دائیں کالم",
+    "headerRow": "ہیڈر قطار",
+    "deleteRow": "قطار حذف کریں",
+    "deleteColumn": "کالم حذف کریں",
+    "deleteTable": "ٹیبل حذف کریں",
+    "image": "تصویر",
+    "imageSmall": "چھوٹی",
+    "imageBestFit": "بہترین فٹ",
+    "imageOriginal": "اصل سائز",
+    "removeImage": "تصویر ہٹائیں"
+  },
+  "insert": {
+    "label": "داخل کریں",
+    "table": "ٹیبل",
+    "image": "تصویر",
+    "divider": "جداکار لکیر"
+  },
+  "linkDialog": {
+    "editTitle": "لنک میں ترمیم کریں",
+    "insertTitle": "لنک داخل کریں",
+    "textLabel": "دکھانے کے لیے متن",
+    "addressLabel": "ویب ایڈریس یا ای میل ایڈریس",
+    "addressPlaceholder": "https://example.com یا name@example.com",
+    "invalid": "کوئی ویب ایڈریس (https://…) یا ای میل ایڈریس درج کریں۔",
+    "test": "یہ لنک آزمائیں",
+    "removeLink": "لنک ہٹائیں",
+    "ok": "ٹھیک ہے"
+  }
+}
