@@ -1,0 +1,151 @@
+{
+  "title": "Nowa wiadomość",
+  "status": {
+    "saved": "Zapisano w Wersjach roboczych",
+    "failed": "Nie zapisano"
+  },
+  "closeButton": {
+    "label": "Zamknij (wiadomość jest zapisana w Wersjach roboczych)",
+    "tip": "Zamknij. Wiadomość pozostanie w Wersjach roboczych."
+  },
+  "fields": {
+    "to": "Do",
+    "cc": "DW",
+    "bcc": "UDW",
+    "subject": "Temat",
+    "ccTip": "Dodaj osoby, które mają otrzymać kopię",
+    "bccTip": "Dodaj osoby, które otrzymają ukrytą kopię"
+  },
+  "size": {
+    "mb": "{{n}} MB",
+    "kb": "{{n}} KB"
+  },
+  "attach": {
+    "button": "Załącz pliki (do {{max}} każdy)",
+    "listLabel": "Załączone pliki",
+    "remove": "Usuń {{name}}",
+    "limitCount": "Wiadomość może mieć maksymalnie {{max}} załączonych plików.",
+    "fileTooBig": "„{{name}}” ma {{size}}. Pliki mogą mieć maksymalnie {{max}} każdy.",
+    "totalTooBig": "Załączniki mogą mieć łącznie maksymalnie {{max}}."
+  },
+  "insertDate": {
+    "label": "Wstaw dzisiejszą datę",
+    "icon": "Data"
+  },
+  "draft": {
+    "keepWriting": "Pisz dalej",
+    "filesNotSaved": {
+      "title": "Załączone pliki nie są zapisywane z wersjami roboczymi",
+      "message": "Tekst został zapisany w Wersjach roboczych, ale załączone pliki nie zostały jeszcze uwzględnione. Załącz je ponownie, gdy wrócisz do pisania."
+    },
+    "savedToast": "Zapisano w Wersjach roboczych. Otwórz folder Wersje robocze, aby dokończyć później.",
+    "saveFailed": {
+      "title": "Nie udało się zapisać wersji roboczej",
+      "message": "{{error}} Jeśli teraz zamkniesz, ta wiadomość zostanie utracona.",
+      "closeAnyway": "Zamknij bez zapisywania"
+    },
+    "discard": {
+      "title": "Odrzucić tę wiadomość?",
+      "messageSaved": "Zapisana wersja robocza również zostanie usunięta. Tej operacji nie można cofnąć.",
+      "messageNew": "To, co zostało napisane, zostanie utracone. Tej operacji nie można cofnąć.",
+      "confirm": "Odrzuć"
+    },
+    "discardedToast": "Wiadomość odrzucona."
+  },
+  "errors": {
+    "noRecipient": "Dodaj co najmniej jednego odbiorcę w polu Do."
+  },
+  "editor": {
+    "placeholder": "Napisz wiadomość",
+    "bodyLabel": "Treść wiadomości",
+    "showQuoted": "Pokaż cytowany tekst",
+    "hideQuoted": "Ukryj cytowany tekst",
+    "formattingOptions": "Opcje formatowania",
+    "messageActions": "Działania na wiadomości",
+    "send": "Wyślij",
+    "sending": "Wysyłanie…",
+    "insertLink": "Wstaw link",
+    "insertPhoto": "Wstaw zdjęcie",
+    "insertTable": "Wstaw tabelę",
+    "tableOption": "{{cols}} × {{rows}} z wierszem nagłówka",
+    "insertSignature": "Wstaw podpis",
+    "noSignature": "Bez podpisu",
+    "textDirection": "Kierunek tekstu",
+    "dirAuto": "Automatyczny",
+    "dirLtr": "Od lewej do prawej",
+    "dirRtl": "Od prawej do lewej",
+    "discardDraft": "Odrzuć wersję roboczą"
+  },
+  "toolbar": {
+    "undo": "Cofnij",
+    "redo": "Ponów",
+    "bold": "Pogrubienie",
+    "italic": "Kursywa",
+    "underline": "Podkreślenie",
+    "strike": "Przekreślenie",
+    "orderedList": "Lista numerowana",
+    "bulletList": "Lista punktowana",
+    "outdent": "Zmniejsz wcięcie",
+    "indent": "Zwiększ wcięcie",
+    "quote": "Cytat",
+    "clear": "Usuń formatowanie",
+    "link": "Wstaw link",
+    "font": "Czcionka",
+    "fontSize": "Rozmiar",
+    "color": "Kolor tekstu",
+    "align": "Wyrównanie",
+    "alignLeft": "Wyrównaj do lewej",
+    "alignCenter": "Wyrównaj do środka",
+    "alignRight": "Wyrównaj do prawej",
+    "justify": "Wyjustuj",
+    "shortcutHint": "{{label}} ({{shortcut}})",
+    "backgroundColour": "Kolor tła",
+    "textColour": "Kolor tekstu",
+    "swatch": "{{name}} {{color}}",
+    "reset": "Resetuj",
+    "fontSans": "Bezszeryfowa",
+    "fontSerif": "Szeryfowa",
+    "fontFixed": "Stała szerokość",
+    "sizeSmall": "Mały",
+    "sizeNormal": "Normalny",
+    "sizeLarge": "Duży",
+    "sizeHuge": "Bardzo duży"
+  },
+  "bubble": {
+    "selectedText": "Zaznaczony tekst",
+    "link": "Link",
+    "change": "Zmień",
+    "linkMismatch": "Wyświetlany tekst wskazuje inny adres niż ten, do którego prowadzi link.",
+    "table": "Tabela",
+    "rowAbove": "Wiersz powyżej",
+    "rowBelow": "Wiersz poniżej",
+    "columnLeft": "Kolumna z lewej",
+    "columnRight": "Kolumna z prawej",
+    "headerRow": "Wiersz nagłówka",
+    "deleteRow": "Usuń wiersz",
+    "deleteColumn": "Usuń kolumnę",
+    "deleteTable": "Usuń tabelę",
+    "image": "Obraz",
+    "imageSmall": "Mały",
+    "imageBestFit": "Najlepsze dopasowanie",
+    "imageOriginal": "Rozmiar oryginalny",
+    "removeImage": "Usuń obraz"
+  },
+  "insert": {
+    "label": "Wstaw",
+    "table": "Tabela",
+    "image": "Obraz",
+    "divider": "Linia pozioma"
+  },
+  "linkDialog": {
+    "editTitle": "Edytuj link",
+    "insertTitle": "Wstaw link",
+    "textLabel": "Tekst do wyświetlenia",
+    "addressLabel": "Adres internetowy lub adres e-mail",
+    "addressPlaceholder": "https://example.com lub name@example.com",
+    "invalid": "Wpisz adres internetowy (https://…) lub adres e-mail.",
+    "test": "Przetestuj ten link",
+    "removeLink": "Usuń link",
+    "ok": "OK"
+  }
+}

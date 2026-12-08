@@ -1,0 +1,151 @@
+{
+  "title": "नया मैसेज",
+  "status": {
+    "saved": "ड्राफ़्ट में सेव हो गया",
+    "failed": "सेव नहीं हुआ"
+  },
+  "closeButton": {
+    "label": "बंद करें (आपका मैसेज ड्राफ़्ट में सेव है)",
+    "tip": "बंद करें. आपका मैसेज ड्राफ़्ट में सुरक्षित रहेगा."
+  },
+  "fields": {
+    "to": "प्रति",
+    "cc": "सीसी",
+    "bcc": "बीसीसी",
+    "subject": "विषय",
+    "ccTip": "उन लोगों को जोड़ें जिन्हें कॉपी मिलनी चाहिए",
+    "bccTip": "उन लोगों को जोड़ें जिन्हें छिपी हुई कॉपी मिलेगी"
+  },
+  "size": {
+    "mb": "{{n}} MB",
+    "kb": "{{n}} KB"
+  },
+  "attach": {
+    "button": "फ़ाइलें अटैच करें (हर एक {{max}} तक)",
+    "listLabel": "अटैच की गई फ़ाइलें",
+    "remove": "{{name}} हटाएं",
+    "limitCount": "एक मैसेज में ज़्यादा से ज़्यादा {{max}} फ़ाइलें अटैच की जा सकती हैं.",
+    "fileTooBig": "“{{name}}” {{size}} की है. फ़ाइलें हर एक {{max}} तक की हो सकती हैं.",
+    "totalTooBig": "अटैचमेंट कुल मिलाकर {{max}} तक हो सकते हैं."
+  },
+  "insertDate": {
+    "label": "आज की तारीख डालें",
+    "icon": "तारीख"
+  },
+  "draft": {
+    "keepWriting": "लिखते रहें",
+    "filesNotSaved": {
+      "title": "अटैच की गई फ़ाइलें ड्राफ़्ट के साथ सेव नहीं होतीं",
+      "message": "आपका टेक्स्ट ड्राफ़्ट में सेव हो गया है, लेकिन अटैच की गई फ़ाइलें अभी शामिल नहीं हैं. जारी रखते समय उन्हें फिर से अटैच करें."
+    },
+    "savedToast": "ड्राफ़्ट में सेव हो गया. बाद में पूरा करने के लिए ड्राफ़्ट फ़ोल्डर खोलें.",
+    "saveFailed": {
+      "title": "ड्राफ़्ट सेव नहीं हो सका",
+      "message": "{{error}} अगर आप अभी बंद करते हैं, तो यह मैसेज खो जाएगा.",
+      "closeAnyway": "बिना सेव किए बंद करें"
+    },
+    "discard": {
+      "title": "यह मैसेज खारिज करें?",
+      "messageSaved": "सेव किया गया ड्राफ़्ट भी मिट जाएगा. इसे पहले जैसा नहीं किया जा सकता.",
+      "messageNew": "आपने जो लिखा है वह खो जाएगा. इसे पहले जैसा नहीं किया जा सकता.",
+      "confirm": "खारिज करें"
+    },
+    "discardedToast": "मैसेज खारिज कर दिया गया."
+  },
+  "errors": {
+    "noRecipient": "'प्रति' फ़ील्ड में कम से कम एक प्राप्तकर्ता जोड़ें."
+  },
+  "editor": {
+    "placeholder": "ईमेल लिखें",
+    "bodyLabel": "मैसेज का मुख्य भाग",
+    "showQuoted": "कोट किया गया टेक्स्ट दिखाएं",
+    "hideQuoted": "कोट किया गया टेक्स्ट छिपाएं",
+    "formattingOptions": "फ़ॉर्मैटिंग के विकल्प",
+    "messageActions": "मैसेज कार्रवाइयां",
+    "send": "भेजें",
+    "sending": "भेजा जा रहा है…",
+    "insertLink": "लिंक डालें",
+    "insertPhoto": "फ़ोटो डालें",
+    "insertTable": "टेबल डालें",
+    "tableOption": "{{cols}} × {{rows}}, हेडर पंक्ति के साथ",
+    "insertSignature": "हस्ताक्षर डालें",
+    "noSignature": "कोई हस्ताक्षर नहीं",
+    "textDirection": "टेक्स्ट की दिशा",
+    "dirAuto": "अपने-आप",
+    "dirLtr": "बाएं से दाएं",
+    "dirRtl": "दाएं से बाएं",
+    "discardDraft": "ड्राफ़्ट खारिज करें"
+  },
+  "toolbar": {
+    "undo": "पहले जैसा करें",
+    "redo": "फिर से करें",
+    "bold": "बोल्ड",
+    "italic": "इटैलिक",
+    "underline": "अंडरलाइन",
+    "strike": "स्ट्राइकथ्रू",
+    "orderedList": "क्रमांकित सूची",
+    "bulletList": "बुलेट वाली सूची",
+    "outdent": "इंडेंट घटाएं",
+    "indent": "इंडेंट बढ़ाएं",
+    "quote": "कोट",
+    "clear": "फ़ॉर्मैटिंग हटाएं",
+    "link": "लिंक डालें",
+    "font": "फ़ॉन्ट",
+    "fontSize": "आकार",
+    "color": "टेक्स्ट का रंग",
+    "align": "अलाइन करें",
+    "alignLeft": "बाएं अलाइन करें",
+    "alignCenter": "बीच में अलाइन करें",
+    "alignRight": "दाएं अलाइन करें",
+    "justify": "जस्टिफ़ाई करें",
+    "shortcutHint": "{{label}} ({{shortcut}})",
+    "backgroundColour": "बैकग्राउंड का रंग",
+    "textColour": "टेक्स्ट का रंग",
+    "swatch": "{{name}} {{color}}",
+    "reset": "रीसेट करें",
+    "fontSans": "Sans Serif",
+    "fontSerif": "Serif",
+    "fontFixed": "Fixed width",
+    "sizeSmall": "छोटा",
+    "sizeNormal": "सामान्य",
+    "sizeLarge": "बड़ा",
+    "sizeHuge": "बहुत बड़ा"
+  },
+  "bubble": {
+    "selectedText": "चुना गया टेक्स्ट",
+    "link": "लिंक",
+    "change": "बदलें",
+    "linkMismatch": "टेक्स्ट में दिखने वाला पता उस पते से अलग है जहां यह लिंक जाता है.",
+    "table": "टेबल",
+    "rowAbove": "ऊपर पंक्ति",
+    "rowBelow": "नीचे पंक्ति",
+    "columnLeft": "बाईं ओर कॉलम",
+    "columnRight": "दाईं ओर कॉलम",
+    "headerRow": "हेडर पंक्ति",
+    "deleteRow": "पंक्ति मिटाएं",
+    "deleteColumn": "कॉलम मिटाएं",
+    "deleteTable": "टेबल मिटाएं",
+    "image": "इमेज",
+    "imageSmall": "छोटी",
+    "imageBestFit": "सबसे सही फ़िट",
+    "imageOriginal": "मूल आकार",
+    "removeImage": "इमेज हटाएं"
+  },
+  "insert": {
+    "label": "डालें",
+    "table": "टेबल",
+    "image": "इमेज",
+    "divider": "विभाजक"
+  },
+  "linkDialog": {
+    "editTitle": "लिंक में बदलाव करें",
+    "insertTitle": "लिंक डालें",
+    "textLabel": "दिखाने के लिए टेक्स्ट",
+    "addressLabel": "वेब पता या ईमेल पता",
+    "addressPlaceholder": "https://example.com या name@example.com",
+    "invalid": "कोई वेब पता (https://…) या ईमेल पता डालें.",
+    "test": "इस लिंक को आज़माएं",
+    "removeLink": "लिंक हटाएं",
+    "ok": "ठीक है"
+  }
+}

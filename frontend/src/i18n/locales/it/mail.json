@@ -1,0 +1,209 @@
+{
+  "folders": {
+    "pane": "Cartelle",
+    "inbox": "Posta in arrivo",
+    "drafts": "Bozze",
+    "sent": "Posta inviata",
+    "archive": "Archivio",
+    "junk": "Spam",
+    "trash": "Cestino",
+    "starred": "Speciali",
+    "allMail": "Tutti i messaggi",
+    "unread_one": "{{count}} non letto",
+    "unread_other": "{{count}} non letti"
+  },
+  "folderActions": {
+    "new": "Nuova cartella",
+    "newTip": "Crea una cartella per organizzare la posta",
+    "close": "Chiudi le cartelle",
+    "show": "Mostra le cartelle",
+    "hideInside": "Nascondi le cartelle all'interno di {{name}}",
+    "showInside": "Mostra le cartelle all'interno di {{name}}"
+  },
+  "folderMenu": {
+    "optionsFor": "Opzioni della cartella {{name}}",
+    "options": "Opzioni cartella",
+    "newInside": "Nuova cartella all'interno",
+    "deleteFolder": "Elimina cartella"
+  },
+  "folderDialog": {
+    "newInside": "Nuova cartella in {{name}}",
+    "hint": "Le cartelle ti aiutano a organizzare la posta. Trascina i messaggi su una cartella per spostarli.",
+    "create": "Crea cartella",
+    "renameTitle": "Rinomina “{{name}}”",
+    "nameLabel": "Nome della cartella",
+    "namePlaceholder": "Ad esempio: Lavoro",
+    "nameRequired": "Assegna un nome alla cartella.",
+    "invalidChars": "I nomi delle cartelle non possono contenere {{chars}}/, *, %, \" o \\."
+  },
+  "deleteFolder": {
+    "title": "Eliminare la cartella “{{name}}”?",
+    "message_one": "Contiene {{count}} messaggio, che verrà eliminato anch'esso. Questa operazione non può essere annullata.",
+    "message_other": "Contiene {{count}} messaggi, che verranno eliminati anch'essi. Questa operazione non può essere annullata.",
+    "messageEmpty": "Questa operazione non può essere annullata.",
+    "confirm": "Elimina cartella"
+  },
+  "quota": {
+    "storage": "Spazio",
+    "storageUsed": "Spazio utilizzato",
+    "ofUsed": "{{used}} di {{limit}} utilizzati",
+    "ofUsedAlmostFull": "{{used}} di {{limit}} utilizzati - quasi pieno",
+    "usedOnly": "{{used}} utilizzati"
+  },
+  "search": {
+    "inFolder": "Cerca in {{folder}}",
+    "allFolders": "Cerca in tutte le cartelle",
+    "syntax": "Affina la ricerca con from: to: subject: is:unread is:read is:starred before:2026-01-31 after:2026-01-01",
+    "scope": "Cerca in",
+    "all": "Tutte le cartelle",
+    "truncated": "Vengono mostrate le corrispondenze più pertinenti. Affina la ricerca per vedere le altre."
+  },
+  "list": {
+    "region": "Messaggi in {{folder}}",
+    "refresh": "Aggiorna",
+    "refreshTip": "Controlla se c'è nuova posta",
+    "selectAll": "Seleziona tutti i messaggi in questa pagina",
+    "selectAllTip": "Seleziona tutti in questa pagina",
+    "results_one": "{{count}} risultato per “{{query}}”",
+    "results_other": "{{count}} risultati per “{{query}}”",
+    "messages_one": "{{count}} messaggio",
+    "messages_other": "{{count}} messaggi",
+    "tryAgain": "Riprova",
+    "toPrefix": "A: {{name}}",
+    "toPrefixMore": "A: {{name}} +{{count}}",
+    "noRecipient": "(nessun destinatario)",
+    "selectMessageTo": "Seleziona il messaggio per {{name}}: {{subject}}",
+    "selectMessageFrom": "Seleziona il messaggio da {{name}}: {{subject}}",
+    "hasAttachments": "Contiene allegati",
+    "starred": "Speciale",
+    "unread": "Non letto",
+    "emptySearch": "Nessun messaggio corrisponde alla ricerca",
+    "empty": "L'elenco è vuoto"
+  },
+  "pager": {
+    "range": "{{first}}–{{last}} di {{total}}",
+    "found_one": "{{count}} messaggio trovato",
+    "found_other": "{{count}} messaggi trovati",
+    "noMessages": "Nessun messaggio"
+  },
+  "bulk": {
+    "toolbar": "Azioni per i messaggi selezionati",
+    "selected_one": "{{count}} selezionato",
+    "selected_other": "{{count}} selezionati",
+    "clearSelection": "Annulla selezione"
+  },
+  "actions": {
+    "restore": "Ripristina",
+    "notJunk": "Non è spam",
+    "notJunkLong": "Non è spam: sposta in Posta in arrivo",
+    "markRead": "Segna come letto",
+    "markUnread": "Segna come non letto",
+    "addStar": "Aggiungi a Speciali",
+    "removeStar": "Rimuovi da Speciali",
+    "archive": "Archivia",
+    "junk": "Spam",
+    "moveToJunk": "Sposta in Spam",
+    "moveToFolder": "Sposta nella cartella",
+    "move": "Sposta",
+    "mark": "Segna",
+    "deleteForGood": "Elimina definitivamente",
+    "reply": "Rispondi",
+    "replyAll": "Rispondi a tutti",
+    "forward": "Inoltra",
+    "draft": "Bozza",
+    "continueWriting": "Continua a scrivere",
+    "download": "Scarica"
+  },
+  "tips": {
+    "restore": "Riporta questo messaggio nella cartella da cui è stato eliminato, oppure in Posta in arrivo",
+    "continueWriting": "Apri questa bozza per completarla e inviarla",
+    "reply": "Rispondi al mittente",
+    "replyAll": "Rispondi al mittente e a tutti gli altri destinatari del messaggio",
+    "forward": "Invia questo messaggio a qualcun altro",
+    "archive": "Toglilo di mezzo spostandolo in Archivio. Lo ritrovi lì in qualsiasi momento.",
+    "notJunk": "Questo non è spam: spostalo in Posta in arrivo",
+    "junk": "Sposta in Spam (posta indesiderata)",
+    "deleteForGood": "Elimina definitivamente. Questa operazione non può essere annullata.",
+    "delete": "Sposta nel Cestino. Potrai ripristinarlo in seguito.",
+    "move": "Sposta in un'altra cartella",
+    "mark": "Segna come letto o non letto, oppure aggiungi a Speciali",
+    "download": "Scarica il messaggio completo come file .eml"
+  },
+  "reader": {
+    "region": "Messaggio",
+    "toolbar": "Azioni sul messaggio",
+    "backToList": "Torna all'elenco",
+    "loading": "Caricamento del messaggio…",
+    "selectPrompt": "Seleziona un messaggio per leggerlo",
+    "tip": "Suggerimento: seleziona più messaggi per agire su tutti insieme, oppure trascinali su una cartella."
+  },
+  "confirmDelete": {
+    "title_one": "Eliminare definitivamente questo messaggio?",
+    "title_other": "Eliminare definitivamente {{count}} messaggi?",
+    "message_one": "È già nel Cestino, quindi non potrà più essere ripristinato.",
+    "message_other": "Sono già nel Cestino, quindi non potranno più essere ripristinati.",
+    "confirm": "Elimina definitivamente"
+  },
+  "confirmTrash": {
+    "title_one": "Spostare questo messaggio nel Cestino?",
+    "title_other": "Spostare {{count}} messaggi nel Cestino?",
+    "message": "Puoi ripristinare dal Cestino in un secondo momento.",
+    "confirm": "Sposta nel Cestino"
+  },
+  "toast": {
+    "folderChanged": "Questa cartella è cambiata sul server. L'elenco è stato ricaricato.",
+    "restored_one": "Messaggio ripristinato.",
+    "restored_other": "{{count}} messaggi ripristinati.",
+    "updated_one": "{{count}} messaggio aggiornato.",
+    "updated_other": "{{count}} messaggi aggiornati.",
+    "deletedForGood_one": "Messaggio eliminato definitivamente.",
+    "deletedForGood_other": "{{count}} messaggi eliminati definitivamente.",
+    "movedToTrash_one": "Messaggio spostato nel Cestino.",
+    "movedToTrash_other": "{{count}} messaggi spostati nel Cestino.",
+    "archived_one": "Messaggio archiviato.",
+    "archived_other": "{{count}} messaggi archiviati.",
+    "movedToJunk_one": "Messaggio spostato in Spam.",
+    "movedToJunk_other": "{{count}} messaggi spostati in Spam.",
+    "movedToInbox_one": "Messaggio spostato in Posta in arrivo.",
+    "movedToInbox_other": "{{count}} messaggi spostati in Posta in arrivo.",
+    "movedTo_one": "Messaggio spostato in {{folder}}.",
+    "movedTo_other": "{{count}} messaggi spostati in {{folder}}.",
+    "archiveCreated": "È stata creata per te una cartella Archivio.",
+    "undo": "Annulla",
+    "restoredTo_one": "Messaggio ripristinato in {{folder}}.",
+    "restoredTo_other": "{{count}} messaggi ripristinati in {{folder}}.",
+    "openFolder": "Apri {{folder}}",
+    "open": "Apri",
+    "noInbox": "Non c'è una Posta in arrivo in cui ripristinare.",
+    "folderCreated": "Cartella “{{name}}” creata.",
+    "folderRenamed": "Cartella rinominata in “{{name}}”.",
+    "folderDeleted": "Cartella “{{name}}” eliminata."
+  },
+  "quote": {
+    "replyHeader": "Il {{date}}, {{name}} ha scritto:",
+    "someone": "qualcuno",
+    "forwardedMessage": "---------- Messaggio inoltrato ---------",
+    "from": "Da: {{value}}",
+    "date": "Data: {{value}}",
+    "subject": "Oggetto: {{value}}",
+    "to": "A: {{value}}",
+    "cc": "Cc: {{value}}",
+    "attachmentsNote_one": "L'allegato originale non viene ancora inoltrato. Scaricalo e allegalo di nuovo quando gli allegati saranno supportati.",
+    "attachmentsNote_other": "I {{count}} allegati originali non vengono ancora inoltrati. Scaricali e allegali di nuovo quando gli allegati saranno supportati."
+  },
+  "message": {
+    "star": "Aggiungi a Speciali",
+    "removeStar": "Rimuovi da Speciali",
+    "to": "A: {{list}}",
+    "cc": "Cc: {{list}}",
+    "content": "Contenuto del messaggio",
+    "tooComplex": "La formattazione di questo messaggio è troppo grande o troppo complessa per essere mostrata in sicurezza, quindi il messaggio viene mostrato come testo semplice.",
+    "attachments": "Allegati",
+    "downloadFile": "Scarica {{name}}",
+    "sizeB": "{{n}} B",
+    "sizeKB": "{{n}} KB"
+  },
+  "format": {
+    "unknownSender": "(mittente sconosciuto)"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "stepCount": "Stap {{n}} van {{total}}",
+  "skipTour": "Rondleiding overslaan",
+  "showMeAround": "Rondleiding starten",
+  "next": "Volgende",
+  "start": "Aan de slag met Mintmail",
+  "steps": {
+    "welcome": {
+      "title": "Welkom bij Mintmail",
+      "body": "Deze korte rondleiding wijst je de weg. Het duurt ongeveer een minuut. Je kunt de rondleiding overslaan en later weer openen via Help."
+    },
+    "compose": {
+      "title": "Een e-mail schrijven",
+      "body": "Druk op Opstellen om een nieuw bericht te beginnen. Sluit je het voordat je het verzendt, dan blijft het veilig bewaard in Concepten."
+    },
+    "folders": {
+      "title": "Je mappen",
+      "body": "Nieuwe e-mail komt binnen in Postvak IN. Verzonden, Concepten, Spam en Prullenbak staan eronder. Een getal laat zien hoeveel berichten ongelezen zijn."
+    },
+    "search": {
+      "title": "Een bericht vinden",
+      "body": "Typ een naam, een adres of woorden uit het onderwerp en druk op Enter."
+    },
+    "toolbar": {
+      "title": "Beantwoorden, doorsturen of verwijderen",
+      "body": "Open een bericht en gebruik deze knoppen. Wijs een knop aan, of ga ernaartoe met de Tab-toets, om te zien wat die doet."
+    },
+    "contacts": {
+      "title": "Mensen aan wie je schrijft",
+      "body": "Bewaar hier je contacten. Typ je een naam in het veld Aan, dan stelt Mintmail het adres voor."
+    },
+    "settings": {
+      "title": "Maak het je eigen",
+      "body": "Voeg je naam en een handtekening toe, schakel over naar donkere modus, en meer."
+    }
+  }
+}

@@ -1,6 +1,7 @@
 import type { AnyExtension, Editor, JSONContent } from '@tiptap/core';
 import { EditorContent, useEditor } from '@tiptap/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { emailExtensions } from '../extensions';
 import { ImageStore } from '../images';
 import { cleanPastedHtml } from '../paste';
@@ -52,6 +53,7 @@ function insertImages(editor: Editor, store: ImageStore, files: File[], pos?: nu
 }
 
 export function EmailComposer(props: EmailComposerProps) {
+  const { t } = useTranslation('compose');
   const store = useMemo(() => props.images ?? new ImageStore(), [props.images]);
   const [linkOpen, setLinkOpen] = useState(false);
   const [showFormat, setShowFormat] = useState(true);
@@ -62,7 +64,7 @@ export function EmailComposer(props: EmailComposerProps) {
 
   const editor = useEditor({
     extensions: emailExtensions({
-      placeholder: props.placeholder ?? 'Compose email',
+      placeholder: props.placeholder ?? t('editor.placeholder'),
       signaturePreview: (id) => serializeEmail(signatures[id]?.content ?? { type: 'doc' }).text.trim(),
       onLinkShortcut: () => setLinkOpen(true),
       extra: props.extensions,
@@ -70,7 +72,7 @@ export function EmailComposer(props: EmailComposerProps) {
     content: props.initialContent ?? '',
     shouldRerenderOnTransaction: true,
     editorProps: {
-      attributes: { 'aria-label': 'Message body', 'aria-multiline': 'true', class: 'fx-body' },
+      attributes: { 'aria-label': t('editor.bodyLabel'), 'aria-multiline': 'true', class: 'fx-body' },
       transformPastedHTML: (html) => cleanPastedHtml(html, { registerImage: (d) => store.addDataUrl(d) }),
       handlePaste: (_view, event) => {
         const files = [...(event.clipboardData?.files ?? [])].filter((f) => f.type.startsWith('image/'));
@@ -90,6 +92,15 @@ export function EmailComposer(props: EmailComposerProps) {
   useEffect(() => {
     editorRef.current = editor;
   }, [editor]);
+
+  // The editor is created once; placeholder and label follow language changes in place.
+  useEffect(() => {
+    if (!editor || editor.isDestroyed) return;
+    const placeholder = editor.extensionManager.extensions.find((ext) => ext.name === 'placeholder');
+    if (placeholder) placeholder.options.placeholder = props.placeholder ?? t('editor.placeholder');
+    editor.view.dom.setAttribute('aria-label', t('editor.bodyLabel'));
+    editor.view.dispatch(editor.state.tr); // repaints the placeholder decoration
+  }, [editor, t, props.placeholder]);
 
   useEffect(() => {
     if (!editor) return;
@@ -142,8 +153,8 @@ export function EmailComposer(props: EmailComposerProps) {
           <button
             type="button"
             className="fx-btn fx-dots"
-            aria-label={showQuoted ? 'Hide quoted text' : 'Show quoted text'}
-            title={showQuoted ? 'Hide quoted text' : 'Show quoted text'}
+            aria-label={showQuoted ? t('editor.hideQuoted') : t('editor.showQuoted')}
+            title={showQuoted ? t('editor.hideQuoted') : t('editor.showQuoted')}
             aria-expanded={showQuoted}
             onClick={() => setShowQuoted((s) => !s)}
           >
@@ -158,24 +169,24 @@ export function EmailComposer(props: EmailComposerProps) {
         </div>
       )}
 
-      {showFormat && <Toolbar entries={entries} items={items} ctx={ctx} label="Formatting options" />}
+      {showFormat && <Toolbar entries={entries} items={items} ctx={ctx} label={t('editor.formattingOptions')} />}
 
-      <div className="fx-actions" role="toolbar" aria-label="Message actions">
-        <button type="button" className="fx-send" disabled={props.sending} onClick={() => props.onSend?.(out)}>{props.sending ? 'Sending…' : 'Send'}</button>
+      <div className="fx-actions" role="toolbar" aria-label={t('editor.messageActions')}>
+        <button type="button" className="fx-send" disabled={props.sending} onClick={() => props.onSend?.(out)}>{props.sending ? t('editor.sending') : t('editor.send')}</button>
         <button
           type="button"
           className="fx-btn"
-          aria-label="Formatting options"
-          title="Formatting options"
+          aria-label={t('editor.formattingOptions')}
+          title={t('editor.formattingOptions')}
           aria-pressed={showFormat}
           onClick={() => setShowFormat((s) => !s)}
         >
           {Icon.format}
         </button>
-        <button type="button" className="fx-btn" aria-label="Insert link" title="Insert link" onMouseDown={(e) => e.preventDefault()} onClick={ctx.openLink}>
+        <button type="button" className="fx-btn" aria-label={t('editor.insertLink')} title={t('editor.insertLink')} onMouseDown={(e) => e.preventDefault()} onClick={ctx.openLink}>
           {Icon.link}
         </button>
-        <button type="button" className="fx-btn" aria-label="Insert photo" title="Insert photo" onClick={() => fileInput.current?.click()}>
+        <button type="button" className="fx-btn" aria-label={t('editor.insertPhoto')} title={t('editor.insertPhoto')} onClick={() => fileInput.current?.click()}>
           {Icon.image}
         </button>
         <input
@@ -189,7 +200,7 @@ export function EmailComposer(props: EmailComposerProps) {
             e.target.value = '';
           }}
         />
-        <MenuButton label="Insert table" icon={Icon.table}>
+        <MenuButton label={t('editor.insertTable')} icon={Icon.table}>
           {(close) =>
             [
               [2, 2],
@@ -199,17 +210,17 @@ export function EmailComposer(props: EmailComposerProps) {
             ].map(([rows, cols]) => (
               <MenuItem
                 key={`${rows}x${cols}`}
-                label={`${cols} × ${rows} with header row`}
+                label={t('editor.tableOption', { cols, rows })}
                 onSelect={() => (editor.chain().focus().insertTable({ rows, cols, withHeaderRow: true }).run(), close())}
               />
             ))
           }
         </MenuButton>
         {Object.keys(signatures).length > 0 && (
-          <MenuButton label="Insert signature" icon={Icon.signature} active={!!sigId}>
+          <MenuButton label={t('editor.insertSignature')} icon={Icon.signature} active={!!sigId}>
             {(close) => (
               <>
-                <MenuItem label="No signature" checked={!sigId} onSelect={() => (editor.chain().focus().setSignature(null).run(), close())} />
+                <MenuItem label={t('editor.noSignature')} checked={!sigId} onSelect={() => (editor.chain().focus().setSignature(null).run(), close())} />
                 {Object.entries(signatures).map(([id, s]) => (
                   <MenuItem key={id} label={s.label} checked={sigId === id} onSelect={() => (editor.chain().focus().setSignature(id).run(), close())} />
                 ))}
@@ -217,18 +228,18 @@ export function EmailComposer(props: EmailComposerProps) {
             )}
           </MenuButton>
         )}
-        <MenuButton label="Text direction" icon={Icon.direction} active={!!dir}>
+        <MenuButton label={t('editor.textDirection')} icon={Icon.direction} active={!!dir}>
           {(close) => (
             <>
-              <MenuItem label="Automatic" checked={!dir} onSelect={() => (editor.chain().focus().setDirection(null).run(), close())} />
-              <MenuItem label="Left to right" checked={dir === 'ltr'} onSelect={() => (editor.chain().focus().setDirection('ltr').run(), close())} />
-              <MenuItem label="Right to left" checked={dir === 'rtl'} onSelect={() => (editor.chain().focus().setDirection('rtl').run(), close())} />
+              <MenuItem label={t('editor.dirAuto')} checked={!dir} onSelect={() => (editor.chain().focus().setDirection(null).run(), close())} />
+              <MenuItem label={t('editor.dirLtr')} checked={dir === 'ltr'} onSelect={() => (editor.chain().focus().setDirection('ltr').run(), close())} />
+              <MenuItem label={t('editor.dirRtl')} checked={dir === 'rtl'} onSelect={() => (editor.chain().focus().setDirection('rtl').run(), close())} />
             </>
           )}
         </MenuButton>
         <span className="fx-grow" />
         {props.onDiscard && (
-          <button type="button" className="fx-btn" aria-label="Discard draft" title="Discard draft" onClick={props.onDiscard}>
+          <button type="button" className="fx-btn" aria-label={t('editor.discardDraft')} title={t('editor.discardDraft')} onClick={props.onDiscard}>
             {Icon.trash}
           </button>
         )}

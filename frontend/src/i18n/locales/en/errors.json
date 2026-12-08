@@ -1,0 +1,21 @@
+{
+  "internal_error": "Something went wrong. Try again.",
+  "unauthorized": "Login failed. Check your email address and password.",
+  "forbidden": "The request was refused. Reload the page and try again.",
+  "not_found": "Not found.",
+  "payload_too_large": "This is too large to send.",
+  "rate_limited": "Too many attempts. Try again later.",
+  "bad_host": "Unknown host.",
+  "cross_site": "Cross-site request refused.",
+  "folder_not_found": "Folder not found on the mail server.",
+  "folder_reset": "This folder was reset on the mail server. Reload the message list.",
+  "message_too_large": "This message is too large to download.",
+  "mail_auth_failed": "The mail server no longer accepts this login. Sign in again.",
+  "mail_server_tls_error": "Secure connection to the mail server failed.",
+  "mail_server_timeout": "The mail server did not respond in time.",
+  "mail_server_unavailable": "The mail server could not be reached.",
+  "recipient_rejected": "The mail server rejected one or more recipients.",
+  "message_rejected": "The mail server rejected the message.",
+  "mail_protocol_error": "The mail server refused the request.",
+  "mail_error": "Something went wrong talking to the mail server."
+}

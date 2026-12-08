@@ -1,0 +1,209 @@
+{
+  "folders": {
+    "pane": "Ordner",
+    "inbox": "Posteingang",
+    "drafts": "Entwürfe",
+    "sent": "Gesendet",
+    "archive": "Archiv",
+    "junk": "Spam",
+    "trash": "Papierkorb",
+    "starred": "Markiert",
+    "allMail": "Alle Nachrichten",
+    "unread_one": "{{count}} ungelesen",
+    "unread_other": "{{count}} ungelesen"
+  },
+  "folderActions": {
+    "new": "Neuer Ordner",
+    "newTip": "Ordner erstellen, um Ihre E-Mails zu sortieren",
+    "close": "Ordner schließen",
+    "show": "Ordner anzeigen",
+    "hideInside": "Ordner in {{name}} ausblenden",
+    "showInside": "Ordner in {{name}} anzeigen"
+  },
+  "folderMenu": {
+    "optionsFor": "Ordneroptionen für {{name}}",
+    "options": "Ordneroptionen",
+    "newInside": "Neuer Unterordner",
+    "deleteFolder": "Ordner löschen"
+  },
+  "folderDialog": {
+    "newInside": "Neuer Ordner in {{name}}",
+    "hint": "Mit Ordnern sortieren Sie Ihre E-Mails. Ziehen Sie Nachrichten auf einen Ordner, um sie zu verschieben.",
+    "create": "Ordner erstellen",
+    "renameTitle": "„{{name}}“ umbenennen",
+    "nameLabel": "Ordnername",
+    "namePlaceholder": "Zum Beispiel: Arbeit",
+    "nameRequired": "Geben Sie dem Ordner einen Namen.",
+    "invalidChars": "Ordnernamen dürfen {{chars}}/, *, %, \" oder \\ nicht enthalten."
+  },
+  "deleteFolder": {
+    "title": "Ordner „{{name}}“ löschen?",
+    "message_one": "Auch die {{count}} darin enthaltene Nachricht wird gelöscht. Dies kann nicht rückgängig gemacht werden.",
+    "message_other": "Auch die {{count}} darin enthaltenen Nachrichten werden gelöscht. Dies kann nicht rückgängig gemacht werden.",
+    "messageEmpty": "Dies kann nicht rückgängig gemacht werden.",
+    "confirm": "Ordner löschen"
+  },
+  "quota": {
+    "storage": "Speicherplatz",
+    "storageUsed": "Belegter Speicherplatz",
+    "ofUsed": "{{used}} von {{limit}} belegt",
+    "ofUsedAlmostFull": "{{used}} von {{limit}} belegt – fast voll",
+    "usedOnly": "{{used}} belegt"
+  },
+  "search": {
+    "inFolder": "{{folder}} durchsuchen",
+    "allFolders": "Alle Ordner durchsuchen",
+    "syntax": "Grenzen Sie eine Suche ein mit from: to: subject: is:unread is:read is:starred before:2026-01-31 after:2026-01-01",
+    "scope": "Suchen in",
+    "all": "Alle Ordner",
+    "truncated": "Die besten Treffer werden angezeigt. Grenzen Sie die Suche ein, um die übrigen zu sehen."
+  },
+  "list": {
+    "region": "Nachrichten in {{folder}}",
+    "refresh": "Aktualisieren",
+    "refreshTip": "Auf neue E-Mails prüfen",
+    "selectAll": "Alle Nachrichten auf dieser Seite auswählen",
+    "selectAllTip": "Alle auf dieser Seite auswählen",
+    "results_one": "{{count}} Ergebnis für „{{query}}“",
+    "results_other": "{{count}} Ergebnisse für „{{query}}“",
+    "messages_one": "{{count}} Nachricht",
+    "messages_other": "{{count}} Nachrichten",
+    "tryAgain": "Erneut versuchen",
+    "toPrefix": "An: {{name}}",
+    "toPrefixMore": "An: {{name}} +{{count}}",
+    "noRecipient": "(kein Empfänger)",
+    "selectMessageTo": "Nachricht an {{name}} auswählen: {{subject}}",
+    "selectMessageFrom": "Nachricht von {{name}} auswählen: {{subject}}",
+    "hasAttachments": "Enthält Anhänge",
+    "starred": "Markiert",
+    "unread": "Ungelesen",
+    "emptySearch": "Keine Nachrichten entsprechen Ihrer Suche",
+    "empty": "Die Liste ist leer"
+  },
+  "pager": {
+    "range": "{{first}}–{{last}} von {{total}}",
+    "found_one": "{{count}} Nachricht gefunden",
+    "found_other": "{{count}} Nachrichten gefunden",
+    "noMessages": "Keine Nachrichten"
+  },
+  "bulk": {
+    "toolbar": "Aktionen für die ausgewählten Nachrichten",
+    "selected_one": "{{count}} ausgewählt",
+    "selected_other": "{{count}} ausgewählt",
+    "clearSelection": "Auswahl aufheben"
+  },
+  "actions": {
+    "restore": "Wiederherstellen",
+    "notJunk": "Kein Spam",
+    "notJunkLong": "Kein Spam: in den Posteingang verschieben",
+    "markRead": "Als gelesen markieren",
+    "markUnread": "Als ungelesen markieren",
+    "addStar": "Stern hinzufügen",
+    "removeStar": "Stern entfernen",
+    "archive": "Archivieren",
+    "junk": "Spam",
+    "moveToJunk": "In Spam verschieben",
+    "moveToFolder": "In Ordner verschieben",
+    "move": "Verschieben",
+    "mark": "Markieren",
+    "deleteForGood": "Endgültig löschen",
+    "reply": "Antworten",
+    "replyAll": "Allen antworten",
+    "forward": "Weiterleiten",
+    "draft": "Entwurf",
+    "continueWriting": "Weiterschreiben",
+    "download": "Herunterladen"
+  },
+  "tips": {
+    "restore": "Diese Nachricht zurück in den Ordner verschieben, aus dem sie gelöscht wurde, oder in den Posteingang",
+    "continueWriting": "Diesen Entwurf öffnen, um ihn fertigzustellen und zu senden",
+    "reply": "Dem Absender antworten",
+    "replyAll": "Dem Absender und allen anderen Empfängern der Nachricht antworten",
+    "forward": "Diese Nachricht an jemand anderen weiterleiten",
+    "archive": "Ins Archiv verschieben. Dort finden Sie sie jederzeit wieder.",
+    "notJunk": "Das ist kein Spam: in den Posteingang verschieben",
+    "junk": "In Spam verschieben (unerwünschte E-Mails)",
+    "deleteForGood": "Endgültig löschen. Dies kann nicht rückgängig gemacht werden.",
+    "delete": "In den Papierkorb verschieben. Sie können sie später wiederherstellen.",
+    "move": "In einen anderen Ordner verschieben",
+    "mark": "Als gelesen oder ungelesen markieren oder einen Stern hinzufügen",
+    "download": "Die vollständige Nachricht als .eml-Datei herunterladen"
+  },
+  "reader": {
+    "region": "Nachricht",
+    "toolbar": "Nachrichtenaktionen",
+    "backToList": "Zurück zur Liste",
+    "loading": "Nachricht wird geladen…",
+    "selectPrompt": "Wählen Sie eine Nachricht aus, um sie zu lesen",
+    "tip": "Tipp: Wählen Sie mehrere Nachrichten aus, um sie gemeinsam zu bearbeiten, oder ziehen Sie sie auf einen Ordner."
+  },
+  "confirmDelete": {
+    "title_one": "Diese Nachricht endgültig löschen?",
+    "title_other": "{{count}} Nachrichten endgültig löschen?",
+    "message_one": "Sie befindet sich bereits im Papierkorb und kann danach nicht wiederhergestellt werden.",
+    "message_other": "Sie befinden sich bereits im Papierkorb und können danach nicht wiederhergestellt werden.",
+    "confirm": "Endgültig löschen"
+  },
+  "confirmTrash": {
+    "title_one": "Diese Nachricht in den Papierkorb verschieben?",
+    "title_other": "{{count}} Nachrichten in den Papierkorb verschieben?",
+    "message": "Sie können sie später aus dem Papierkorb wiederherstellen.",
+    "confirm": "In den Papierkorb verschieben"
+  },
+  "toast": {
+    "folderChanged": "Dieser Ordner wurde auf dem Server geändert. Die Liste wurde neu geladen.",
+    "restored_one": "Nachricht wiederhergestellt.",
+    "restored_other": "{{count}} Nachrichten wiederhergestellt.",
+    "updated_one": "{{count}} Nachricht aktualisiert.",
+    "updated_other": "{{count}} Nachrichten aktualisiert.",
+    "deletedForGood_one": "Nachricht endgültig gelöscht.",
+    "deletedForGood_other": "{{count}} Nachrichten endgültig gelöscht.",
+    "movedToTrash_one": "Nachricht in den Papierkorb verschoben.",
+    "movedToTrash_other": "{{count}} Nachrichten in den Papierkorb verschoben.",
+    "archived_one": "Nachricht archiviert.",
+    "archived_other": "{{count}} Nachrichten archiviert.",
+    "movedToJunk_one": "Nachricht in Spam verschoben.",
+    "movedToJunk_other": "{{count}} Nachrichten in Spam verschoben.",
+    "movedToInbox_one": "Nachricht in den Posteingang verschoben.",
+    "movedToInbox_other": "{{count}} Nachrichten in den Posteingang verschoben.",
+    "movedTo_one": "Nachricht in „{{folder}}“ verschoben.",
+    "movedTo_other": "{{count}} Nachrichten in „{{folder}}“ verschoben.",
+    "archiveCreated": "Ein Archiv-Ordner wurde für Sie erstellt.",
+    "undo": "Rückgängig machen",
+    "restoredTo_one": "Nachricht in „{{folder}}“ wiederhergestellt.",
+    "restoredTo_other": "{{count}} Nachrichten in „{{folder}}“ wiederhergestellt.",
+    "openFolder": "{{folder}} öffnen",
+    "open": "Öffnen",
+    "noInbox": "Es gibt keinen Posteingang zum Wiederherstellen.",
+    "folderCreated": "Ordner „{{name}}“ erstellt.",
+    "folderRenamed": "Ordner in „{{name}}“ umbenannt.",
+    "folderDeleted": "Ordner „{{name}}“ gelöscht."
+  },
+  "quote": {
+    "replyHeader": "Am {{date}} schrieb {{name}}:",
+    "someone": "jemand",
+    "forwardedMessage": "---------- Weitergeleitete Nachricht ---------",
+    "from": "Von: {{value}}",
+    "date": "Datum: {{value}}",
+    "subject": "Betreff: {{value}}",
+    "to": "An: {{value}}",
+    "cc": "Cc: {{value}}",
+    "attachmentsNote_one": "Der ursprüngliche Anhang wird noch nicht weitergeleitet. Laden Sie ihn herunter und hängen Sie ihn an, sobald Anhänge unterstützt werden.",
+    "attachmentsNote_other": "Die ursprünglichen {{count}} Anhänge werden noch nicht weitergeleitet. Laden Sie sie herunter und hängen Sie sie an, sobald Anhänge unterstützt werden."
+  },
+  "message": {
+    "star": "Dieser Nachricht einen Stern hinzufügen",
+    "removeStar": "Stern entfernen",
+    "to": "An: {{list}}",
+    "cc": "Cc: {{list}}",
+    "content": "Nachrichteninhalt",
+    "tooComplex": "Die Formatierung dieser Nachricht ist zu groß oder zu komplex, um sie sicher anzuzeigen. Sie wird deshalb als unformatierter Text angezeigt.",
+    "attachments": "Anhänge",
+    "downloadFile": "{{name}} herunterladen",
+    "sizeB": "{{n}} B",
+    "sizeKB": "{{n}} KB"
+  },
+  "format": {
+    "unknownSender": "(unbekannter Absender)"
+  }
+}

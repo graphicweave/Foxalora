@@ -1,0 +1,123 @@
+{
+  "nav": {
+    "title": "설정",
+    "sections": "설정 섹션",
+    "back": "설정으로 돌아가기",
+    "about": "$t(common:appName) 정보"
+  },
+  "sections": {
+    "general": { "label": "일반", "hint": "이름 및 시간대" },
+    "appearance": { "label": "모양", "hint": "테마 및 목록 밀도" },
+    "signatures": { "label": "서명", "hint": "작성하는 메일에 추가됩니다" }
+  },
+  "general": {
+    "name": {
+      "title": "표시 이름",
+      "hint": "메일을 받는 사람에게 내 주소 옆에 표시됩니다.",
+      "placeholder": "이름",
+      "invalid": "이름이 다른 주소처럼 보이지 않도록 < > 및 \" 문자는 사용하지 마세요.",
+      "saved": "표시 이름을 저장했습니다.",
+      "recipientsSee": "받는사람에게 표시되는 모습:"
+    },
+    "language": {
+      "title": "언어",
+      "hint": "버튼, 메뉴, 메시지에 사용되는 언어입니다. 이메일은 절대 번역되지 않습니다.",
+      "saved": "언어를 저장했습니다."
+    },
+    "timeZone": {
+      "title": "시간대",
+      "hint": "메일에 표시되는 날짜와 시간에 사용됩니다.",
+      "saved": "시간대를 저장했습니다.",
+      "automatic": "자동 (이 기기: {{zone}})"
+    },
+    "suggestions": {
+      "title": "주소 추천",
+      "hint": "받는사람을 입력하는 동안 Mintmail가 주소록과 이전에 메일을 보낸 주소를 추천합니다. 주소만 저장되며 메일 내용은 절대 저장되지 않습니다.",
+      "remember": "메일을 보낸 주소 기억",
+      "enabled": "메일을 보낸 주소가 추천됩니다.",
+      "disabled": "새 주소를 기억하지 않습니다.",
+      "clear": "주소 기록 지우기",
+      "clearTitle": "주소 기록을 지우시겠습니까?",
+      "clearMessage": "이전에 메일을 보낸 주소가 더 이상 추천되지 않습니다. 주소록은 유지됩니다.",
+      "clearConfirm": "기록 지우기",
+      "cleared": "주소 기록을 지웠습니다."
+    },
+    "guide": {
+      "title": "시작하기",
+      "hint": "$t(common:appName)의 주요 기능을 간단히 둘러봅니다.",
+      "show": "환영 가이드 다시 보기"
+    },
+    "reset": {
+      "title": "설정 초기화",
+      "hint": "이름, 시간대, 테마, 밀도를 기본값으로 되돌립니다. 서명과 주소록은 유지됩니다.",
+      "confirmTitle": "설정을 초기화하시겠습니까?",
+      "confirmMessage": "이름, 시간대, 테마, 밀도, 추천 설정이 기본값으로 돌아갑니다. 주소록과 서명은 유지됩니다.",
+      "confirmLabel": "설정 초기화",
+      "done": "설정을 초기화했습니다.",
+      "button": "기본값으로 초기화"
+    }
+  },
+  "appearance": {
+    "theme": {
+      "title": "테마",
+      "saved": "테마를 저장했습니다.",
+      "system": "시스템",
+      "systemHint": "기기 설정을 따릅니다",
+      "light": "라이트",
+      "lightHint": "밝은 배경",
+      "dark": "다크",
+      "darkHint": "어두운 배경"
+    },
+    "density": {
+      "title": "메일 목록 밀도",
+      "label": "밀도",
+      "saved": "밀도를 저장했습니다.",
+      "comfortable": "넓게",
+      "comfortableHint": "보낸사람 사진과 더 넓은 간격",
+      "compact": "좁게",
+      "compactHint": "한 화면에 더 많은 메일 표시"
+    }
+  },
+  "signatures": {
+    "title": "내 서명",
+    "hint": "기본 서명은 새 메일, 답장, 전달 메일에 추가됩니다. 작성 중에 서명을 바꾸거나 삭제할 수 있습니다.",
+    "new": "새 서명",
+    "empty": "아직 서명이 없습니다",
+    "default": "기본",
+    "defaultName": "기본",
+    "emptyPreview": "(비어 있음)",
+    "images_other": "이미지 {{count}}개",
+    "makeDefault": "기본으로 설정",
+    "madeDefault": "“{{name}}”이(가) 이제 기본 서명입니다.",
+    "deleteTitle": "“{{name}}” 서명을 삭제하시겠습니까?",
+    "deleteMessage": "이미 보낸 메일은 변경되지 않습니다.",
+    "deleteConfirm": "서명 삭제",
+    "deleted": "서명을 삭제했습니다.",
+    "form": {
+      "newTitle": "새 서명",
+      "editTitle": "서명 수정",
+      "name": "이름",
+      "namePlaceholder": "예: 업무",
+      "signature": "서명",
+      "contentHint": "텍스트, 서식, 링크와 로고 같은 이미지를 최대 3개(PNG, JPEG 또는 GIF, 각 64 KB)까지 넣을 수 있습니다. 이미지는 메일마다 함께 전송되므로 인터넷에서 아무것도 불러오지 않고 표시됩니다.",
+      "makeDefault": "새 메일에 이 서명 추가",
+      "nameRequired": "서명 이름을 입력하세요.",
+      "saved": "서명을 저장했습니다.",
+      "save": "서명 저장"
+    }
+  },
+  "editor": {
+    "placeholder": "이름, 직함, 전화번호…",
+    "label": "서명",
+    "toolbarLabel": "서명 서식",
+    "addImage": "로고 같은 이미지 추가 (PNG, JPEG 또는 GIF, 최대 {{max}} KB)",
+    "imageType": "PNG, JPEG 또는 GIF 이미지를 사용하세요. 다른 형식은 일부 메일 앱에서 표시되지 않습니다.",
+    "imageTooBig": "이 이미지는 {{size}} KB입니다. 서명 이미지는 최대 {{max}} KB까지 가능합니다. 더 작은 버전의 로고를 사용해 보세요.",
+    "imageCount_other": "서명에는 이미지를 최대 {{count}}개까지 넣을 수 있습니다."
+  },
+  "about": {
+    "version": "버전 0.1 (프로토타입)",
+    "privacy": "메일은 호스팅 제공업체의 서버에 그대로 보관됩니다. Mintmail는 메일을 열 때만 읽으며 사본을 보관하지 않습니다.",
+    "licence": "GNU General Public License v3 이상에 따른 자유 소프트웨어이며, 스킨과 플러그인에는 예외가 적용됩니다."
+  }
+}

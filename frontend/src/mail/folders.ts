@@ -1,16 +1,18 @@
+import i18next from 'i18next';
 import type { Folder } from '../api';
 import type { IconName } from '../ui/icons';
 
 // Folder roles come from IMAP SPECIAL-USE (the server marks INBOX itself), not from names.
-const ROLES: Record<string, { label: string; order: number; icon: IconName }> = {
-  '\\Inbox': { label: 'Inbox', order: 0, icon: 'inbox' },
-  '\\Drafts': { label: 'Drafts', order: 1, icon: 'drafts' },
-  '\\Sent': { label: 'Sent', order: 2, icon: 'send' },
-  '\\Archive': { label: 'Archive', order: 3, icon: 'archive' },
-  '\\Junk': { label: 'Junk', order: 4, icon: 'junk' },
-  '\\Trash': { label: 'Trash', order: 5, icon: 'trash' },
-  '\\Flagged': { label: 'Starred', order: 6, icon: 'star' },
-  '\\All': { label: 'All mail', order: 7, icon: 'mail' },
+// Labels are translation keys in the mail namespace, resolved when the label is shown.
+const ROLES: Record<string, { key: string; order: number; icon: IconName }> = {
+  '\\Inbox': { key: 'inbox', order: 0, icon: 'inbox' },
+  '\\Drafts': { key: 'drafts', order: 1, icon: 'drafts' },
+  '\\Sent': { key: 'sent', order: 2, icon: 'send' },
+  '\\Archive': { key: 'archive', order: 3, icon: 'archive' },
+  '\\Junk': { key: 'junk', order: 4, icon: 'junk' },
+  '\\Trash': { key: 'trash', order: 5, icon: 'trash' },
+  '\\Flagged': { key: 'starred', order: 6, icon: 'star' },
+  '\\All': { key: 'allMail', order: 7, icon: 'mail' },
 };
 
 type FolderLike = Pick<Folder, 'name' | 'specialUse'>;
@@ -18,7 +20,10 @@ type FolderLike = Pick<Folder, 'name' | 'specialUse'>;
 const role = (f: FolderLike) => (f.specialUse ? ROLES[f.specialUse] : undefined);
 
 /** "INBOX" -> "Inbox"; folders with a role get its name, others keep their own. */
-export const folderLabel = (f: FolderLike) => role(f)?.label ?? f.name;
+export const folderLabel = (f: FolderLike) => {
+  const r = role(f);
+  return r ? i18next.t(`mail:folders.${r.key}`) : f.name;
+};
 export const folderIcon = (f: FolderLike): IconName => role(f)?.icon ?? 'folder';
 
 /** Role folders first in a fixed order, then the user's own folders alphabetically. */

@@ -1,0 +1,125 @@
+{
+  "nav": {
+    "title": "Inställningar",
+    "sections": "Inställningsavsnitt",
+    "back": "Tillbaka till inställningarna",
+    "about": "Om $t(common:appName)"
+  },
+  "sections": {
+    "general": { "label": "Allmänt", "hint": "Ditt namn och din tidszon" },
+    "appearance": { "label": "Utseende", "hint": "Tema och listtäthet" },
+    "signatures": { "label": "Signaturer", "hint": "Läggs till i meddelanden du skriver" }
+  },
+  "general": {
+    "name": {
+      "title": "Visningsnamn",
+      "hint": "Visas för personer du skriver till, bredvid din adress.",
+      "placeholder": "Ditt namn",
+      "invalid": "Utelämna < > och \" så att namnet inte kan se ut som en annan adress.",
+      "saved": "Visningsnamnet sparades.",
+      "recipientsSee": "Mottagarna ser:"
+    },
+    "language": {
+      "title": "Språk",
+      "hint": "Språket för knappar, menyer och meddelanden. Dina e-postmeddelanden översätts aldrig.",
+      "saved": "Språket sparades."
+    },
+    "timeZone": {
+      "title": "Tidszon",
+      "hint": "Används för datum och tider som visas i din e-post.",
+      "saved": "Tidszonen sparades.",
+      "automatic": "Automatisk (den här enheten: {{zone}})"
+    },
+    "suggestions": {
+      "title": "Adressförslag",
+      "hint": "Medan du skriver in en mottagare föreslår Mintmail dina kontakter och adresser du har skrivit till tidigare. Bara adressen sparas, aldrig meddelandet.",
+      "remember": "Kom ihåg adresser jag skriver till",
+      "enabled": "Adresser du skriver till kommer att föreslås.",
+      "disabled": "Nya adresser kommer inte att sparas.",
+      "clear": "Rensa adresshistoriken",
+      "clearTitle": "Vill du rensa adresshistoriken?",
+      "clearMessage": "Adresser du har skrivit till föreslås inte längre. Dina kontakter behålls.",
+      "clearConfirm": "Rensa historik",
+      "cleared": "Adresshistoriken rensades."
+    },
+    "guide": {
+      "title": "Kom igång",
+      "hint": "En kort rundtur i huvuddelarna av $t(common:appName).",
+      "show": "Visa välkomstguiden igen"
+    },
+    "reset": {
+      "title": "Återställ inställningar",
+      "hint": "Återställer namn, tidszon, tema och täthet till standardvärdena. Signaturer och kontakter behålls.",
+      "confirmTitle": "Vill du återställa dina inställningar?",
+      "confirmMessage": "Namn, tidszon, tema, täthet och förslagsinställningar återgår till standardvärdena. Kontakter och signaturer behålls.",
+      "confirmLabel": "Återställ inställningar",
+      "done": "Inställningarna återställdes.",
+      "button": "Återställ till standard"
+    }
+  },
+  "appearance": {
+    "theme": {
+      "title": "Tema",
+      "saved": "Temat sparades.",
+      "system": "System",
+      "systemHint": "Följer din enhet",
+      "light": "Ljust",
+      "lightHint": "Ljus bakgrund",
+      "dark": "Mörkt",
+      "darkHint": "Mörk bakgrund"
+    },
+    "density": {
+      "title": "Meddelandelistans täthet",
+      "label": "Täthet",
+      "saved": "Tätheten sparades.",
+      "comfortable": "Bekväm",
+      "comfortableHint": "Avsändarbilder och mer luft",
+      "compact": "Kompakt",
+      "compactHint": "Fler meddelanden på skärmen"
+    }
+  },
+  "signatures": {
+    "title": "Dina signaturer",
+    "hint": "Standardsignaturen läggs till i nya meddelanden, svar och vidarebefordringar. Du kan byta eller ta bort den medan du skriver.",
+    "new": "Ny signatur",
+    "empty": "Inga signaturer ännu",
+    "default": "Standard",
+    "defaultName": "Standard",
+    "emptyPreview": "(tom)",
+    "images_one": "{{count}} bild",
+    "images_other": "{{count}} bilder",
+    "makeDefault": "Ange som standard",
+    "madeDefault": "”{{name}}” är nu standard.",
+    "deleteTitle": "Vill du radera signaturen ”{{name}}”?",
+    "deleteMessage": "Meddelanden du redan har skickat ändras inte.",
+    "deleteConfirm": "Radera signatur",
+    "deleted": "Signaturen raderades.",
+    "form": {
+      "newTitle": "Ny signatur",
+      "editTitle": "Redigera signatur",
+      "name": "Namn",
+      "namePlaceholder": "Till exempel: Arbete",
+      "signature": "Signatur",
+      "contentHint": "Text, formatering, länkar och upp till 3 bilder, till exempel din logotyp (PNG, JPEG eller GIF, 64 KB vardera). Bilderna skickas med varje meddelande, så de visas utan att något hämtas från internet.",
+      "makeDefault": "Lägg till den här signaturen i nya meddelanden",
+      "nameRequired": "Ge signaturen ett namn.",
+      "saved": "Signaturen sparades.",
+      "save": "Spara signatur"
+    }
+  },
+  "editor": {
+    "placeholder": "Ditt namn, din roll, ditt telefonnummer…",
+    "label": "Signatur",
+    "toolbarLabel": "Signaturformatering",
+    "addImage": "Lägg till en bild, till exempel din logotyp (PNG, JPEG eller GIF, upp till {{max}} KB)",
+    "imageType": "Använd en PNG-, JPEG- eller GIF-bild. Andra format visas inte i alla e-postprogram.",
+    "imageTooBig": "Den här bilden är {{size}} KB. Signaturbilder kan vara upp till {{max}} KB. Prova en mindre version av logotypen.",
+    "imageCount_one": "En signatur kan ha upp till {{count}} bild.",
+    "imageCount_other": "En signatur kan ha upp till {{count}} bilder."
+  },
+  "about": {
+    "version": "Version 0.1 (prototyp)",
+    "privacy": "Din e-post stannar på ditt webbhotells server. Mintmail läser den när du öppnar den och behåller ingen kopia.",
+    "licence": "Fri programvara under GNU General Public License v3 eller senare, med ett undantag för skal och insticksprogram."
+  }
+}

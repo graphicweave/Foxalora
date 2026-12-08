@@ -1,0 +1,123 @@
+{
+  "nav": {
+    "title": "設定",
+    "sections": "設定區段",
+    "back": "返回設定",
+    "about": "關於 $t(common:appName)"
+  },
+  "sections": {
+    "general": { "label": "一般", "hint": "您的名稱和時區" },
+    "appearance": { "label": "外觀", "hint": "主題和清單密度" },
+    "signatures": { "label": "簽名檔", "hint": "加到您撰寫的郵件中" }
+  },
+  "general": {
+    "name": {
+      "title": "顯示名稱",
+      "hint": "會顯示在您的地址旁，讓收到您郵件的人看到。",
+      "placeholder": "您的名稱",
+      "invalid": "請勿使用 < > 和 \"，以免名稱看起來像另一個地址。",
+      "saved": "已儲存顯示名稱。",
+      "recipientsSee": "收件者會看到："
+    },
+    "language": {
+      "title": "語言",
+      "hint": "按鈕、選單和訊息使用的語言。您的電子郵件絕不會被翻譯。",
+      "saved": "已儲存語言設定。"
+    },
+    "timeZone": {
+      "title": "時區",
+      "hint": "用於郵件中顯示的日期和時間。",
+      "saved": "已儲存時區。",
+      "automatic": "自動（這部裝置：{{zone}}）"
+    },
+    "suggestions": {
+      "title": "地址建議",
+      "hint": "輸入收件者時，Mintmail 會建議您的聯絡人以及您曾寫信過的地址。系統只會保留地址，絕不會保留郵件內容。",
+      "remember": "記住我寫信的地址",
+      "enabled": "系統會建議您寫信過的地址。",
+      "disabled": "系統不會再記住新的地址。",
+      "clear": "清除地址記錄",
+      "clearTitle": "要清除地址記錄嗎？",
+      "clearMessage": "系統將不再建議您曾寫信過的地址。您的聯絡人會保留。",
+      "clearConfirm": "清除記錄",
+      "cleared": "已清除地址記錄。"
+    },
+    "guide": {
+      "title": "開始使用",
+      "hint": "快速導覽 $t(common:appName) 的主要功能。",
+      "show": "再次顯示歡迎導覽"
+    },
+    "reset": {
+      "title": "重設設定",
+      "hint": "將名稱、時區、主題和密度還原為預設值。簽名檔和聯絡人會保留。",
+      "confirmTitle": "要重設您的設定嗎？",
+      "confirmMessage": "名稱、時區、主題、密度和建議設定會還原為預設值。聯絡人和簽名檔會保留。",
+      "confirmLabel": "重設設定",
+      "done": "已重設設定。",
+      "button": "還原為預設值"
+    }
+  },
+  "appearance": {
+    "theme": {
+      "title": "主題",
+      "saved": "已儲存主題。",
+      "system": "系統",
+      "systemHint": "跟隨您的裝置設定",
+      "light": "淺色",
+      "lightHint": "淺色背景",
+      "dark": "深色",
+      "darkHint": "深色背景"
+    },
+    "density": {
+      "title": "郵件清單密度",
+      "label": "密度",
+      "saved": "已儲存密度設定。",
+      "comfortable": "舒適",
+      "comfortableHint": "顯示寄件者圖片，間距較大",
+      "compact": "密集",
+      "compactHint": "畫面上顯示更多郵件"
+    }
+  },
+  "signatures": {
+    "title": "您的簽名檔",
+    "hint": "預設簽名檔會加到新郵件、回覆和轉寄中。撰寫時可以切換或移除。",
+    "new": "新增簽名檔",
+    "empty": "尚無簽名檔",
+    "default": "預設",
+    "defaultName": "預設",
+    "emptyPreview": "（空白）",
+    "images_other": "{{count}} 張圖片",
+    "makeDefault": "設為預設",
+    "madeDefault": "「{{name}}」已設為預設簽名檔。",
+    "deleteTitle": "要刪除簽名檔「{{name}}」嗎？",
+    "deleteMessage": "已寄出的郵件不會變更。",
+    "deleteConfirm": "刪除簽名檔",
+    "deleted": "已刪除簽名檔。",
+    "form": {
+      "newTitle": "新增簽名檔",
+      "editTitle": "編輯簽名檔",
+      "name": "名稱",
+      "namePlaceholder": "例如：工作",
+      "signature": "簽名檔",
+      "contentHint": "文字、格式、連結，以及最多 3 張圖片（例如您的標誌；PNG、JPEG 或 GIF，每張最大 64 KB）。圖片會隨每封郵件一併傳送，因此不需從網際網路載入即可顯示。",
+      "makeDefault": "將這個簽名檔加到新郵件中",
+      "nameRequired": "請為簽名檔命名。",
+      "saved": "已儲存簽名檔。",
+      "save": "儲存簽名檔"
+    }
+  },
+  "editor": {
+    "placeholder": "您的姓名、職稱、電話號碼…",
+    "label": "簽名檔",
+    "toolbarLabel": "簽名檔格式",
+    "addImage": "新增圖片，例如您的標誌（PNG、JPEG 或 GIF，最大 {{max}} KB）",
+    "imageType": "請使用 PNG、JPEG 或 GIF 圖片。其他格式無法在所有郵件應用程式中顯示。",
+    "imageTooBig": "這張圖片為 {{size}} KB。簽名檔圖片最大為 {{max}} KB。請改用較小的標誌版本。",
+    "imageCount_other": "一個簽名檔最多可有 {{count}} 張圖片。"
+  },
+  "about": {
+    "version": "0.1 版（原型）",
+    "privacy": "您的郵件保留在您主機服務供應商的伺服器上。Mintmail 只在您開啟郵件時讀取，不會保留副本。",
+    "licence": "自由軟體，採用 GNU General Public License v3 或更新版本授權，另附適用於佈景主題和外掛程式的例外條款。"
+  }
+}

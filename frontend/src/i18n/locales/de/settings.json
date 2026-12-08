@@ -1,0 +1,125 @@
+{
+  "nav": {
+    "title": "Einstellungen",
+    "sections": "Einstellungsbereiche",
+    "back": "Zurück zu den Einstellungen",
+    "about": "Über $t(common:appName)"
+  },
+  "sections": {
+    "general": { "label": "Allgemein", "hint": "Ihr Name und Ihre Zeitzone" },
+    "appearance": { "label": "Darstellung", "hint": "Design und Listendichte" },
+    "signatures": { "label": "Signaturen", "hint": "Werden den Nachrichten hinzugefügt, die Sie schreiben" }
+  },
+  "general": {
+    "name": {
+      "title": "Anzeigename",
+      "hint": "Wird den Personen, denen Sie schreiben, neben Ihrer Adresse angezeigt.",
+      "placeholder": "Ihr Name",
+      "invalid": "Lassen Sie < > und \" weg, damit der Name nicht wie eine andere Adresse aussehen kann.",
+      "saved": "Anzeigename gespeichert.",
+      "recipientsSee": "Empfänger sehen:"
+    },
+    "language": {
+      "title": "Sprache",
+      "hint": "Die Sprache von Schaltflächen, Menüs und Meldungen. Ihre E-Mails werden niemals übersetzt.",
+      "saved": "Sprache gespeichert."
+    },
+    "timeZone": {
+      "title": "Zeitzone",
+      "hint": "Wird für die in Ihren E-Mails angezeigten Datums- und Uhrzeitangaben verwendet.",
+      "saved": "Zeitzone gespeichert.",
+      "automatic": "Automatisch (dieses Gerät: {{zone}})"
+    },
+    "suggestions": {
+      "title": "Adressvorschläge",
+      "hint": "Während Sie einen Empfänger eingeben, schlägt Mintmail Ihre Kontakte und die Adressen vor, an die Sie schon geschrieben haben. Nur die Adresse wird gespeichert, niemals die Nachricht.",
+      "remember": "Adressen merken, an die ich schreibe",
+      "enabled": "Adressen, an die Sie schreiben, werden vorgeschlagen.",
+      "disabled": "Neue Adressen werden nicht gespeichert.",
+      "clear": "Adressverlauf löschen",
+      "clearTitle": "Adressverlauf löschen?",
+      "clearMessage": "Adressen, an die Sie geschrieben haben, werden nicht mehr vorgeschlagen. Ihre Kontakte bleiben erhalten.",
+      "clearConfirm": "Verlauf löschen",
+      "cleared": "Adressverlauf gelöscht."
+    },
+    "guide": {
+      "title": "Erste Schritte",
+      "hint": "Eine kurze Tour durch die wichtigsten Bereiche von $t(common:appName).",
+      "show": "Willkommenstour erneut anzeigen"
+    },
+    "reset": {
+      "title": "Einstellungen zurücksetzen",
+      "hint": "Setzt Name, Zeitzone, Design und Dichte auf die Standardwerte zurück. Signaturen und Kontakte bleiben erhalten.",
+      "confirmTitle": "Ihre Einstellungen zurücksetzen?",
+      "confirmMessage": "Name, Zeitzone, Design, Dichte und Vorschlagseinstellungen werden auf die Standardwerte zurückgesetzt. Kontakte und Signaturen bleiben erhalten.",
+      "confirmLabel": "Einstellungen zurücksetzen",
+      "done": "Einstellungen zurückgesetzt.",
+      "button": "Auf Standardwerte zurücksetzen"
+    }
+  },
+  "appearance": {
+    "theme": {
+      "title": "Design",
+      "saved": "Design gespeichert.",
+      "system": "System",
+      "systemHint": "Folgt Ihrem Gerät",
+      "light": "Hell",
+      "lightHint": "Heller Hintergrund",
+      "dark": "Dunkel",
+      "darkHint": "Dunkler Hintergrund"
+    },
+    "density": {
+      "title": "Dichte der Nachrichtenliste",
+      "label": "Dichte",
+      "saved": "Dichte gespeichert.",
+      "comfortable": "Komfortabel",
+      "comfortableHint": "Absenderbilder und mehr Platz",
+      "compact": "Kompakt",
+      "compactHint": "Mehr Nachrichten auf dem Bildschirm"
+    }
+  },
+  "signatures": {
+    "title": "Ihre Signaturen",
+    "hint": "Die Standardsignatur wird neuen Nachrichten, Antworten und Weiterleitungen hinzugefügt. Beim Schreiben können Sie sie wechseln oder entfernen.",
+    "new": "Neue Signatur",
+    "empty": "Noch keine Signaturen",
+    "default": "Standard",
+    "defaultName": "Standard",
+    "emptyPreview": "(leer)",
+    "images_one": "{{count}} Bild",
+    "images_other": "{{count}} Bilder",
+    "makeDefault": "Als Standard festlegen",
+    "madeDefault": "„{{name}}“ ist jetzt die Standardsignatur.",
+    "deleteTitle": "Signatur „{{name}}“ löschen?",
+    "deleteMessage": "Bereits gesendete Nachrichten werden nicht geändert.",
+    "deleteConfirm": "Signatur löschen",
+    "deleted": "Signatur gelöscht.",
+    "form": {
+      "newTitle": "Neue Signatur",
+      "editTitle": "Signatur bearbeiten",
+      "name": "Name",
+      "namePlaceholder": "Zum Beispiel: Arbeit",
+      "signature": "Signatur",
+      "contentHint": "Text, Formatierung, Links und bis zu 3 Bilder wie Ihr Logo (PNG, JPEG oder GIF, je 64 KB). Bilder werden mit jeder Nachricht gesendet und werden deshalb angezeigt, ohne dass etwas aus dem Internet geladen wird.",
+      "makeDefault": "Diese Signatur neuen Nachrichten hinzufügen",
+      "nameRequired": "Geben Sie der Signatur einen Namen.",
+      "saved": "Signatur gespeichert.",
+      "save": "Signatur speichern"
+    }
+  },
+  "editor": {
+    "placeholder": "Ihr Name, Ihre Funktion, Ihre Telefonnummer…",
+    "label": "Signatur",
+    "toolbarLabel": "Signaturformatierung",
+    "addImage": "Bild hinzufügen, z. B. Ihr Logo (PNG, JPEG oder GIF, bis zu {{max}} KB)",
+    "imageType": "Verwenden Sie ein Bild im PNG-, JPEG- oder GIF-Format. Andere Formate werden nicht in jeder Mail-App angezeigt.",
+    "imageTooBig": "Dieses Bild ist {{size}} KB groß. Signaturbilder dürfen bis zu {{max}} KB groß sein. Versuchen Sie eine kleinere Version Ihres Logos.",
+    "imageCount_one": "Eine Signatur kann bis zu {{count}} Bild enthalten.",
+    "imageCount_other": "Eine Signatur kann bis zu {{count}} Bilder enthalten."
+  },
+  "about": {
+    "version": "Version 0.1 (Prototyp)",
+    "privacy": "Ihre E-Mails bleiben auf dem Server Ihres Hosting-Anbieters. Mintmail liest sie, wenn Sie sie öffnen, und behält keine Kopie.",
+    "licence": "Freie Software unter der GNU General Public License v3 oder höher, mit einer Ausnahme für Skins und Plugins."
+  }
+}

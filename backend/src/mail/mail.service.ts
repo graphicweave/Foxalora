@@ -26,7 +26,7 @@ function summarize(m: FetchMessageObject, folder: string, uidValidity: bigint) {
   const to = m.envelope?.to?.[0];
   return {
     id: encodeMessageId(folder, uidValidity, m.uid),
-    subject: m.envelope?.subject ?? '(no subject)',
+    subject: m.envelope?.subject ?? '',
     from: { name: from?.name ?? '', address: from?.address ?? '' },
     // First recipient: Sent and Drafts show who a message is for.
     to: { name: to?.name ?? '', address: to?.address ?? '' },
@@ -454,7 +454,7 @@ export class MailService {
       const bodyText = textBody?.text || (htmlTooComplex ? htmlToRoughText(htmlBody!.text) : '');
       return {
         id: encodeMessageId(ref.folder, ref.uidValidity, ref.uid),
-        subject: env?.subject ?? '(no subject)',
+        subject: env?.subject ?? '',
         from: addr(env?.from),
         to: addr(env?.to),
         cc: addr(env?.cc),

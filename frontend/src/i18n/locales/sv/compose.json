@@ -1,0 +1,151 @@
+{
+  "title": "Nytt meddelande",
+  "status": {
+    "saved": "Sparat i Utkast",
+    "failed": "Inte sparat"
+  },
+  "closeButton": {
+    "label": "Stäng (meddelandet sparas i Utkast)",
+    "tip": "Stäng. Meddelandet behålls i Utkast."
+  },
+  "fields": {
+    "to": "Till",
+    "cc": "Kopia",
+    "bcc": "Hemlig kopia",
+    "subject": "Ämne",
+    "ccTip": "Lägg till personer som ska få en kopia",
+    "bccTip": "Lägg till personer som får en dold kopia"
+  },
+  "size": {
+    "mb": "{{n}} MB",
+    "kb": "{{n}} KB"
+  },
+  "attach": {
+    "button": "Bifoga filer (upp till {{max}} vardera)",
+    "listLabel": "Bifogade filer",
+    "remove": "Ta bort {{name}}",
+    "limitCount": "Ett meddelande kan ha upp till {{max}} bifogade filer.",
+    "fileTooBig": "”{{name}}” är {{size}}. Filer kan vara upp till {{max}} vardera.",
+    "totalTooBig": "Bilagor kan vara upp till {{max}} totalt."
+  },
+  "insertDate": {
+    "label": "Infoga dagens datum",
+    "icon": "Datum"
+  },
+  "draft": {
+    "keepWriting": "Fortsätt skriva",
+    "filesNotSaved": {
+      "title": "Bifogade filer sparas inte med utkast",
+      "message": "Texten sparas i Utkast, men de bifogade filerna följer inte med ännu. Bifoga dem igen när du fortsätter."
+    },
+    "savedToast": "Sparat i Utkast. Öppna mappen Utkast för att skriva klart senare.",
+    "saveFailed": {
+      "title": "Utkastet kunde inte sparas",
+      "message": "{{error}} Om du stänger nu går meddelandet förlorat.",
+      "closeAnyway": "Stäng utan att spara"
+    },
+    "discard": {
+      "title": "Vill du kasta meddelandet?",
+      "messageSaved": "Det sparade utkastet raderas också. Det här går inte att ångra.",
+      "messageNew": "Det du har skrivit går förlorat. Det här går inte att ångra.",
+      "confirm": "Kasta"
+    },
+    "discardedToast": "Meddelandet kastades."
+  },
+  "errors": {
+    "noRecipient": "Lägg till minst en mottagare i fältet Till."
+  },
+  "editor": {
+    "placeholder": "Skriv e-post",
+    "bodyLabel": "Meddelandetext",
+    "showQuoted": "Visa citerad text",
+    "hideQuoted": "Dölj citerad text",
+    "formattingOptions": "Formateringsalternativ",
+    "messageActions": "Meddelandeåtgärder",
+    "send": "Skicka",
+    "sending": "Skickar…",
+    "insertLink": "Infoga länk",
+    "insertPhoto": "Infoga foto",
+    "insertTable": "Infoga tabell",
+    "tableOption": "{{cols}} × {{rows}} med rubrikrad",
+    "insertSignature": "Infoga signatur",
+    "noSignature": "Ingen signatur",
+    "textDirection": "Textriktning",
+    "dirAuto": "Automatisk",
+    "dirLtr": "Vänster till höger",
+    "dirRtl": "Höger till vänster",
+    "discardDraft": "Kasta utkast"
+  },
+  "toolbar": {
+    "undo": "Ångra",
+    "redo": "Gör om",
+    "bold": "Fet",
+    "italic": "Kursiv",
+    "underline": "Understruken",
+    "strike": "Genomstruken",
+    "orderedList": "Numrerad lista",
+    "bulletList": "Punktlista",
+    "outdent": "Minska indrag",
+    "indent": "Öka indrag",
+    "quote": "Citat",
+    "clear": "Ta bort formatering",
+    "link": "Infoga länk",
+    "font": "Teckensnitt",
+    "fontSize": "Storlek",
+    "color": "Textfärg",
+    "align": "Justera",
+    "alignLeft": "Vänsterjustera",
+    "alignCenter": "Centrera",
+    "alignRight": "Högerjustera",
+    "justify": "Marginaljustera",
+    "shortcutHint": "{{label}} ({{shortcut}})",
+    "backgroundColour": "Bakgrundsfärg",
+    "textColour": "Textfärg",
+    "swatch": "{{name}} {{color}}",
+    "reset": "Återställ",
+    "fontSans": "Sans serif",
+    "fontSerif": "Serif",
+    "fontFixed": "Fast bredd",
+    "sizeSmall": "Liten",
+    "sizeNormal": "Normal",
+    "sizeLarge": "Stor",
+    "sizeHuge": "Mycket stor"
+  },
+  "bubble": {
+    "selectedText": "Markerad text",
+    "link": "Länk",
+    "change": "Ändra",
+    "linkMismatch": "Texten visar en annan adress än den länken går till.",
+    "table": "Tabell",
+    "rowAbove": "Rad ovanför",
+    "rowBelow": "Rad nedanför",
+    "columnLeft": "Kolumn till vänster",
+    "columnRight": "Kolumn till höger",
+    "headerRow": "Rubrikrad",
+    "deleteRow": "Radera rad",
+    "deleteColumn": "Radera kolumn",
+    "deleteTable": "Radera tabell",
+    "image": "Bild",
+    "imageSmall": "Liten",
+    "imageBestFit": "Bästa passform",
+    "imageOriginal": "Ursprunglig storlek",
+    "removeImage": "Ta bort bild"
+  },
+  "insert": {
+    "label": "Infoga",
+    "table": "Tabell",
+    "image": "Bild",
+    "divider": "Avdelare"
+  },
+  "linkDialog": {
+    "editTitle": "Redigera länk",
+    "insertTitle": "Infoga länk",
+    "textLabel": "Text som visas",
+    "addressLabel": "Webbadress eller e-postadress",
+    "addressPlaceholder": "https://example.com eller name@example.com",
+    "invalid": "Ange en webbadress (https://…) eller en e-postadress.",
+    "test": "Testa länken",
+    "removeLink": "Ta bort länk",
+    "ok": "OK"
+  }
+}

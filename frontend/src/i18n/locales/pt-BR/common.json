@@ -1,0 +1,23 @@
+{
+  "appName": "Mintmail",
+  "loading": "Carregando…",
+  "cancel": "Cancelar",
+  "close": "Fechar",
+  "save": "Salvar",
+  "saving": "Salvando…",
+  "saved": "Salvo.",
+  "delete": "Excluir",
+  "edit": "Editar",
+  "back": "Voltar",
+  "rename": "Renomear",
+  "remove": "Remover",
+  "search": "Pesquisar",
+  "clearSearch": "Limpar pesquisa",
+  "previousPage": "Página anterior",
+  "nextPage": "Próxima página",
+  "firstPage": "Primeira página",
+  "lastPage": "Última página",
+  "pages": "Páginas",
+  "noSubject": "(sem assunto)",
+  "genericError": "Algo deu errado. Tente novamente."
+}
