@@ -356,7 +356,7 @@ export default function Mailbox({ email, onCompose, version }: { email: string; 
       t('quote.forwardedMessage'),
       t('quote.from', { value: msg.from.map(formatAddr).join(', ') }),
       t('quote.date', { value: fullDate(msg.date) }),
-      t('quote.subject', { value: msg.subject }),
+      t('quote.subject', { value: msg.subject || t('common:noSubject') }),
       t('quote.to', { value: msg.to.map(formatAddr).join(', ') }),
       ...(msg.cc.length ? [t('quote.cc', { value: msg.cc.map(formatAddr).join(', ') })] : []),
     ].join('\n');
@@ -372,7 +372,7 @@ export default function Mailbox({ email, onCompose, version }: { email: string; 
   function continueDraft() {
     if (!msg) return;
     const addrs = (a?: { name: string; address: string }[]) => (a ?? []).map((x) => x.address).join(', ');
-    onCompose({ title: t('actions.draft'), to: addrs(msg.to), cc: addrs(msg.cc), bcc: addrs(msg.bcc), subject: msg.subject === '(no subject)' ? '' : msg.subject, initialHtml: quotedHtml(msg), draftId: msg.id });
+    onCompose({ title: t('actions.draft'), to: addrs(msg.to), cc: addrs(msg.cc), bcc: addrs(msg.bcc), subject: msg.subject, initialHtml: quotedHtml(msg), draftId: msg.id });
   }
 
   // ---- Folders ----
@@ -623,8 +623,8 @@ export default function Mailbox({ email, onCompose, version }: { email: string; 
                         onChange={() => undefined}
                         onClick={(e) => toggleCheck(m.id, e)}
                         aria-label={showRecipient
-                          ? t('list.selectMessageTo', { name: displayName(person), subject: m.subject })
-                          : t('list.selectMessageFrom', { name: displayName(person), subject: m.subject })}
+                          ? t('list.selectMessageTo', { name: displayName(person), subject: m.subject || t('common:noSubject') })
+                          : t('list.selectMessageFrom', { name: displayName(person), subject: m.subject || t('common:noSubject') })}
                       />
                       <span className="avatar" style={{ '--h': av.hue } as CSSProperties} aria-hidden="true">{av.letter}</span>
                     </label>
@@ -642,7 +642,7 @@ export default function Mailbox({ email, onCompose, version }: { email: string; 
                           <time className="msg-date" dateTime={m.date ?? undefined}>{shortDate(m.date)}</time>
                         </span>
                         <span className="msg-line">
-                          <span className="msg-subject ellipsis" dir="auto">{m.subject}</span>
+                          <span className="msg-subject ellipsis" dir="auto">{m.subject || t('common:noSubject')}</span>
                           <span className="msg-icons">
                             {allMode && m.folder && <span className="msg-folder" title={m.folder}>{nameOf(m.folder)}</span>}
                             {m.hasAttachment && <span title={t('list.hasAttachments')}>{Icon.paperclip}</span>}

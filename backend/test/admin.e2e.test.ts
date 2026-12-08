@@ -85,7 +85,7 @@ describe.skipIf(!hasPg || !VALKEY)('admin console over HTTP', () => {
       ids[`server${name}`] = s.id;
     }
     const valkeyUrl = new URL(VALKEY);
-    valkeyUrl.pathname = '/15';
+    valkeyUrl.pathname = '/11'; // own database: vault.int flushes /15, and flushes land mid-test when files run in parallel
     Object.assign(process.env, {
       DATABASE_URL: t.appUrl,
       VALKEY_URL: valkeyUrl.toString(),
